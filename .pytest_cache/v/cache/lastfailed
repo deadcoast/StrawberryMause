@@ -1,0 +1,9 @@
+{
+  "tests/test_bayesian_extractor.py": true,
+  "tests/test_event_pipeline.py": true,
+  "tests/test_event_pipeline_accuracy.py": true,
+  "tests/test_mathematic_grid.py": true,
+  "tests/test_maus_data_map.py": true,
+  "tests/test_reasoner.py": true,
+  "tests/test_semantic_config.py": true
+}

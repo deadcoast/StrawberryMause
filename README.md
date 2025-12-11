@@ -43,6 +43,8 @@ PYTHONPATH=src python3 scripts/capture_pipeline.py --capture auto --out out.maus
 
 Permissions UX (macOS): [Docs/support/Permissions-UX.md](Docs/support/Permissions-UX.md)
 
+Examples: see [examples/README.md](examples/README.md)
+
 ## Current Components
 
 - Core
