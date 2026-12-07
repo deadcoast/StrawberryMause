@@ -1,0 +1,542 @@
+{
+  "verified_at": "2026-09-14T14:53:11.131407+00:00",
+  "component": "desktop",
+  "qt_version": "6.11.2",
+  "python_version": "3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)]",
+  "phases": [
+    {
+      "phase": "python_and_core_imports",
+      "memory": {
+        "working_set_bytes": 23961600,
+        "peak_working_set_bytes": 28934144,
+        "private_bytes": 14540800
+      },
+      "working_set_delta_bytes": 23961600,
+      "elapsed_seconds": 0.0002107000327669084,
+      "new_python_modules": [
+        "__future__",
+        "__main__",
+        "_abc",
+        "_ast",
+        "_bisect",
+        "_blake2",
+        "_bz2",
+        "_codecs",
+        "_collections",
+        "_collections_abc",
+        "_compression",
+        "_ctypes",
+        "_datetime",
+        "_decimal",
+        "_distutils_hack",
+        "_frozen_importlib",
+        "_frozen_importlib_external",
+        "_functools",
+        "_hashlib",
+        "_imp",
+        "_io",
+        "_json",
+        "_locale",
+        "_lzma",
+        "_opcode",
+        "_opcode_metadata",
+        "_operator",
+        "_random",
+        "_signal",
+        "_sitebuiltins",
+        "_sre",
+        "_stat",
+        "_struct",
+        "_thread",
+        "_tokenize",
+        "_typing",
+        "_uuid",
+        "_virtualenv",
+        "_warnings",
+        "_weakref",
+        "_weakrefset",
+        "_winapi",
+        "_wmi",
+        "abc",
+        "argparse",
+        "array",
+        "ast",
+        "benchmark_capture",
+        "bisect",
+        "builtins",
+        "bz2",
+        "codecs",
+        "collections",
+        "collections.abc",
+        "contextlib",
+        "copy",
+        "copyreg",
+        "ctypes",
+        "ctypes._endian",
+        "ctypes.wintypes",
+        "dataclasses",
+        "datetime",
+        "decimal",
+        "dis",
+        "encodings",
+        "encodings.aliases",
+        "encodings.utf_8",
+        "encodings.utf_8_sig",
+        "enum",
+        "errno",
+        "fnmatch",
+        "functools",
+        "genericpath",
+        "gettext",
+        "glob",
+        "hashlib",
+        "importlib",
+        "importlib._bootstrap",
+        "importlib._bootstrap_external",
+        "importlib.machinery",
+        "inspect",
+        "io",
+        "itertools",
+        "json",
+        "json.decoder",
+        "json.encoder",
+        "json.scanner",
+        "keyword",
+        "linecache",
+        "locale",
+        "lzma",
+        "marshal",
+        "math",
+        "maus",
+        "maus.application",
+        "maus.application.playback",
+        "maus.application.recording_journal",
+        "maus.domain",
+        "maus.domain.capture",
+        "maus.domain.geometry",
+        "maus.domain.packed",
+        "maus.domain.session",
+        "maus.platforms",
+        "maus.platforms.base",
+        "nt",
+        "ntpath",
+        "numbers",
+        "opcode",
+        "operator",
+        "os",
+        "os.path",
+        "pathlib",
+        "pathlib._abc",
+        "pathlib._local",
+        "platform",
+        "posixpath",
+        "random",
+        "re",
+        "re._casefix",
+        "re._compiler",
+        "re._constants",
+        "re._parser",
+        "reprlib",
+        "rfc8785",
+        "rfc8785._impl",
+        "shutil",
+        "site",
+        "stat",
+        "struct",
+        "sys",
+        "sysconfig",
+        "tempfile",
+        "threading",
+        "time",
+        "token",
+        "tokenize",
+        "types",
+        "typing",
+        "uuid",
+        "warnings",
+        "weakref",
+        "winreg",
+        "zipimport",
+        "zlib"
+      ],
+      "note": "Includes benchmark_capture memory helper imports; not a bare-interpreter measurement"
+    },
+    {
+      "phase": "QtCore_imported",
+      "memory": {
+        "working_set_bytes": 31326208,
+        "peak_working_set_bytes": 31326208,
+        "private_bytes": 19001344
+      },
+      "working_set_delta_bytes": 7364608,
+      "elapsed_seconds": 0.046549700025934726,
+      "new_python_modules": [
+        "PySide6",
+        "PySide6.QtCore",
+        "PySide6.support",
+        "PySide6.support.deprecated",
+        "PySide6.support.feature",
+        "PySide6.support.signature",
+        "PySide6.support.signature.errorhandler",
+        "PySide6.support.signature.importhandler",
+        "PySide6.support.signature.layout",
+        "PySide6.support.signature.lib",
+        "PySide6.support.signature.lib.enum_sig",
+        "PySide6.support.signature.lib.pyi_generator",
+        "PySide6.support.signature.lib.tool",
+        "PySide6.support.signature.mapping",
+        "PySide6.support.signature.parser",
+        "__feature__",
+        "_colorize",
+        "_string",
+        "atexit",
+        "base64",
+        "binascii",
+        "encodings.cp437",
+        "importlib._abc",
+        "importlib.util",
+        "logging",
+        "shiboken6",
+        "shiboken6.Shiboken",
+        "shibokensupport",
+        "shibokensupport.feature",
+        "shibokensupport.signature",
+        "shibokensupport.signature.errorhandler",
+        "shibokensupport.signature.importhandler",
+        "shibokensupport.signature.layout",
+        "shibokensupport.signature.lib",
+        "shibokensupport.signature.lib.enum_sig",
+        "shibokensupport.signature.lib.pyi_generator",
+        "shibokensupport.signature.lib.tool",
+        "shibokensupport.signature.loader",
+        "shibokensupport.signature.mapping",
+        "shibokensupport.signature.parser",
+        "signature_bootstrap",
+        "string",
+        "textwrap",
+        "traceback",
+        "zipfile",
+        "zipfile._path",
+        "zipfile._path.glob"
+      ],
+      "note": ""
+    },
+    {
+      "phase": "QtGui_imported",
+      "memory": {
+        "working_set_bytes": 34463744,
+        "peak_working_set_bytes": 34463744,
+        "private_bytes": 20086784
+      },
+      "working_set_delta_bytes": 3137536,
+      "elapsed_seconds": 0.05133590003242716,
+      "new_python_modules": [
+        "PySide6.QtGui"
+      ],
+      "note": ""
+    },
+    {
+      "phase": "QtWidgets_imported",
+      "memory": {
+        "working_set_bytes": 36044800,
+        "peak_working_set_bytes": 36044800,
+        "private_bytes": 20766720
+      },
+      "working_set_delta_bytes": 1581056,
+      "elapsed_seconds": 0.05364890000782907,
+      "new_python_modules": [
+        "PySide6.QtWidgets"
+      ],
+      "note": ""
+    },
+    {
+      "phase": "native_backend_and_displays",
+      "memory": {
+        "working_set_bytes": 37568512,
+        "peak_working_set_bytes": 37568512,
+        "private_bytes": 21495808
+      },
+      "working_set_delta_bytes": 1523712,
+      "elapsed_seconds": 0.05722980003338307,
+      "new_python_modules": [
+        "maus.platforms.windows"
+      ],
+      "note": "Read-only enumeration establishes DPI awareness"
+    },
+    {
+      "phase": "qapplication_constructed",
+      "memory": {
+        "working_set_bytes": 46665728,
+        "peak_working_set_bytes": 46665728,
+        "private_bytes": 22708224
+      },
+      "working_set_delta_bytes": 9097216,
+      "elapsed_seconds": 0.07223400002112612,
+      "new_python_modules": [],
+      "note": ""
+    },
+    {
+      "phase": "theme_imported",
+      "memory": {
+        "working_set_bytes": 48242688,
+        "peak_working_set_bytes": 48242688,
+        "private_bytes": 24109056
+      },
+      "working_set_delta_bytes": 1576960,
+      "elapsed_seconds": 0.08408490003785118,
+      "new_python_modules": [
+        "maus.ui",
+        "maus.ui.theme"
+      ],
+      "note": ""
+    },
+    {
+      "phase": "theme_applied",
+      "memory": {
+        "working_set_bytes": 49065984,
+        "peak_working_set_bytes": 49065984,
+        "private_bytes": 25292800
+      },
+      "working_set_delta_bytes": 823296,
+      "elapsed_seconds": 0.0873905000044033,
+      "new_python_modules": [],
+      "note": "Segoe UI, Fusion style, palette, source stylesheet"
+    },
+    {
+      "phase": "controller_imported",
+      "memory": {
+        "working_set_bytes": 51486720,
+        "peak_working_set_bytes": 51486720,
+        "private_bytes": 26984448
+      },
+      "working_set_delta_bytes": 2420736,
+      "elapsed_seconds": 0.10356190003221855,
+      "new_python_modules": [
+        "_heapq",
+        "_queue",
+        "heapq",
+        "maus.application.controller",
+        "maus.application.export",
+        "maus.application.extensions",
+        "maus.application.recording",
+        "maus.application.recording_control",
+        "maus.application.storage",
+        "maus.domain.patterns",
+        "maus.domain.timeline",
+        "queue"
+      ],
+      "note": ""
+    },
+    {
+      "phase": "controller_constructed",
+      "memory": {
+        "working_set_bytes": 51953664,
+        "peak_working_set_bytes": 51953664,
+        "private_bytes": 26984448
+      },
+      "working_set_delta_bytes": 466944,
+      "elapsed_seconds": 0.10563840001123026,
+      "new_python_modules": [],
+      "note": ""
+    },
+    {
+      "phase": "main_window_imported",
+      "memory": {
+        "working_set_bytes": 53714944,
+        "peak_working_set_bytes": 53714944,
+        "private_bytes": 28598272
+      },
+      "working_set_delta_bytes": 1761280,
+      "elapsed_seconds": 0.11355539999203756,
+      "new_python_modules": [
+        "maus.ui.event_index",
+        "maus.ui.timeline",
+        "maus.ui.window"
+      ],
+      "note": ""
+    },
+    {
+      "phase": "desktop_imported",
+      "memory": {
+        "working_set_bytes": 55336960,
+        "peak_working_set_bytes": 55336960,
+        "private_bytes": 30035968
+      },
+      "working_set_delta_bytes": 1622016,
+      "elapsed_seconds": 0.12533330003498122,
+      "new_python_modules": [
+        "maus.application.integrity",
+        "maus.domain.conflicts",
+        "maus.ui.app",
+        "maus.ui.extensions",
+        "maus.ui.merge",
+        "maus.ui.overlay",
+        "maus.ui.recovery",
+        "maus.ui.session_details"
+      ],
+      "note": ""
+    },
+    {
+      "phase": "desktop_constructed",
+      "memory": {
+        "working_set_bytes": 69230592,
+        "peak_working_set_bytes": 69230592,
+        "private_bytes": 36581376
+      },
+      "working_set_delta_bytes": 13893632,
+      "elapsed_seconds": 0.36633380001876503,
+      "new_python_modules": [],
+      "note": "Includes actual MainWindow, overlay, menus and view wiring; no constructor replaced"
+    },
+    {
+      "phase": "main_window_shown",
+      "memory": {
+        "working_set_bytes": 82276352,
+        "peak_working_set_bytes": 82276352,
+        "private_bytes": 43405312
+      },
+      "working_set_delta_bytes": 13045760,
+      "elapsed_seconds": 0.6919162999838591,
+      "new_python_modules": [],
+      "note": "First layout/text rasterization and native backing store"
+    },
+    {
+      "phase": "overlay_shown",
+      "memory": {
+        "working_set_bytes": 111915008,
+        "peak_working_set_bytes": 111915008,
+        "private_bytes": 58372096
+      },
+      "working_set_delta_bytes": 29638656,
+      "elapsed_seconds": 0.850697299989406,
+      "new_python_modules": [],
+      "note": "Full selected-display translucent QWidget; no screenshot"
+    },
+    {
+      "phase": "synthetic_recording_state",
+      "memory": {
+        "working_set_bytes": 112001024,
+        "peak_working_set_bytes": 112001024,
+        "private_bytes": 58372096
+      },
+      "working_set_delta_bytes": 86016,
+      "elapsed_seconds": 1.0038857000181451,
+      "new_python_modules": [],
+      "note": "No capture hook, worker, journal, or synthetic events; measures enabled/disabled control cost"
+    },
+    {
+      "phase": "after_window_cleanup",
+      "memory": {
+        "working_set_bytes": 112119808,
+        "peak_working_set_bytes": 117055488,
+        "private_bytes": 58372096
+      },
+      "working_set_delta_bytes": 118784,
+      "elapsed_seconds": 1.0128783999825828,
+      "new_python_modules": [],
+      "note": "No working-set trimming, GC forcing, or unloading"
+    }
+  ],
+  "known_surfaces": {
+    "main_window": {
+      "logical_width": 1020,
+      "logical_height": 560,
+      "device_pixel_ratio": 1.0
+    },
+    "timeline_cache": {
+      "width_pixels": 738,
+      "height_pixels": 280,
+      "depth_bits": 32,
+      "device_pixel_ratio": 1.0,
+      "uncompressed_pixel_bytes": 826560
+    },
+    "overlay": {
+      "logical_width": 2560,
+      "logical_height": 1440,
+      "device_pixel_ratio": 1.0
+    },
+    "overlay_grid_cache": {
+      "width_pixels": 32,
+      "height_pixels": 32,
+      "depth_bits": 32,
+      "device_pixel_ratio": 1.0,
+      "uncompressed_pixel_bytes": 4096
+    }
+  },
+  "source_sha256": {
+    "scripts/startup_memory_probe.py": "c08023f76fb04c3efdfa6a606eb3d762df12d7e6ff09b1033f36335941c8d044",
+    "scripts/benchmark_capture.py": "de2e28fed6e8af3469bbfcea5227068f47ce69e16c7e3e29af03621c0b7b1a70",
+    "pyproject.toml": "3514364645baefebd968a3df39842e3a94119f289e0ff1abcc19ba954a477e5c",
+    "uv.lock": "ce92bee1f1000c36b9edb0f3160599f94376b4ba48f7df5e233a90a1823eb50f",
+    "src/maus/cli.py": "a2dc4db2ae1ade0bbc7730d54e4a13d3d214787170e3168b3ba209c3b9d265b3",
+    "src/maus/__init__.py": "8d256c17ba8374f3443ae14944dbcb94b80b42e2d18d6f809cd2114917a3e0cb",
+    "src/maus/__main__.py": "4399e3251fc710e37923d204a6d69df49a0a2b6b5eb7478befdaed971a478ed5",
+    "src/maus/application/controller.py": "a0c41ff269f5ba37bd38e3d384a9272e1d677d87e2a9ac3da4480521c64f6270",
+    "src/maus/application/export.py": "0c6d5a4c43cd00d92201549b8b1799315a0637af17e16df29c694e9cb3b445ad",
+    "src/maus/application/extensions.py": "2701efbe2ac7614b332e6333ebab9e9fabf0f99ef5d6008e663fa705e079b401",
+    "src/maus/application/integrity.py": "934e0e1048923cb1d6a6235760ea6e33c30710dfd97ba00846a5bf96909e362a",
+    "src/maus/application/playback.py": "c1c72573756d03bb9ede5b2fb6adeabf724c6ce31c96b1b44bf2eb56f2526a3f",
+    "src/maus/application/recording.py": "8faab5f1f6062bcbe63ce34049a94a17614ce76e0a27bbf0fcb58c3457dc46c5",
+    "src/maus/application/recording_control.py": "d1a089929c5bc205d1da4ce40ca297c6bfa5e91928fc74fd4527c31a2804f846",
+    "src/maus/application/recording_journal.py": "80bda7e7a7f4405af6c37f978af603514a2bb4899e83eae535f6f42554491808",
+    "src/maus/application/storage.py": "f573989e583e393446d78204255e6c9f045d3db01251c41988f9a51139f12ff8",
+    "src/maus/application/video.py": "eebd651a99ca1dc4d0c3fdcb629f194437090c68eabc7dfba600a18bf7fe1a00",
+    "src/maus/application/__init__.py": "77904ba2f9e84203c3274b76c36f0e556e86fcea2f775e4a11d8a79fab954bf6",
+    "src/maus/domain/capture.py": "d2232bdd05d50d335f441fafee9bda5e0b6163e369b97d3b763169664e019027",
+    "src/maus/domain/conflicts.py": "ea70845e0e561bd15f543ed3860079873170460c450affe84af78ad2e15062c1",
+    "src/maus/domain/geometry.py": "a5290bbe1ed3e28f540fb6ff4e2cd544bc3856aac5c2f1f2defabf0070a8d76f",
+    "src/maus/domain/packed.py": "1e7e099e473a90a0f0f97a221b286fb7270f4d95b25bbc909c7c52f399a93f59",
+    "src/maus/domain/patterns.py": "008acbd0070075f49cb1c34b00ac3fbba88ab4975e62b57faf74ae459a4cc1f9",
+    "src/maus/domain/session.py": "efb1dbc5efaa93fad3fc09d955c52b2512f1931e6a3c28f9c777cdfd0a91c566",
+    "src/maus/domain/timeline.py": "9f0b5ebbe12750884654e111fd129279ef7e20275e122c4e66b7d7e76c01dd67",
+    "src/maus/domain/__init__.py": "fd410fe3b4d59caebc5836858568014dc632d28a6c58af6ca5324f4d92b5d1c6",
+    "src/maus/platforms/base.py": "1bdf2fc2827d17443ea5c9f5fa7f68b341b407e343eaa1885de75c06591740cb",
+    "src/maus/platforms/macos.py": "40c0d77e461ee249117bfeac7952c05368410cfc5a92b5e5043434be0aa6f692",
+    "src/maus/platforms/windows.py": "cd661a903c93fc989dfda05cde12a225c0ce60084914e3a56171502c875bcd35",
+    "src/maus/platforms/__init__.py": "99fb18b07bb7932af30ea501b7a920b668bbc9901ec44c71c5d57ede8759b9a1",
+    "src/maus/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/maus/resources/bayes_tags.json": "470898606b4e228f8b10f192ecf9fd91754a11c01d043e15a29a472db794d2ac",
+    "src/maus/ui/app.py": "e53dcee5b3d814d6c839702a7ad20d7d7c325c3c429e393bf06f119906b91a48",
+    "src/maus/ui/event_index.py": "740fb0aeba88dffeaf72ef0900cd3bf110f82315419a0d5ca3b203de96b1d34d",
+    "src/maus/ui/extensions.py": "7b3ae429b7896c1e474372815bfb200e5123fcd8c9c568b8c4f0b175742270e8",
+    "src/maus/ui/merge.py": "4e425dc70205304c23a65bacf886ab05dbf6680317a2b9798f18e48f26bc0894",
+    "src/maus/ui/overlay.py": "c48df9b08c6c22a7871676862ba257de8fbdeb90a55a71b4a15eeb9e3c2a70ea",
+    "src/maus/ui/recovery.py": "3dccb023fdd48328be2ee55d5efac6a54ed581ca068c56579b592f1c94dc5857",
+    "src/maus/ui/session_details.py": "e112df87a3bda94513a2a0f28fb2f3959ee5c98357b338d81b9053d59b649f4d",
+    "src/maus/ui/theme.py": "8261a925fc991e6f5c3c663f0926f7f4ff2b8bfac215ab7d3f4261b4e79b2ac8",
+    "src/maus/ui/timeline.py": "8222aa112a7855016253ca95771a578f1c39a2ee1594427f31e4de2ddf109bf1",
+    "src/maus/ui/window.py": "7dc52fc6e45a5d8f7b567d818f8016f8daa6efd671d5e4975fbfe14e844f2028",
+    "src/maus/ui/__init__.py": "e4a9dbe287e30615344dc7c64d2ad71a66704a1f3ee1effa1c1717e44bc748e4",
+    "src/maus/python/analysis/ast_diff.py": "face4f5f06d7782c93dde6698b6947a0d302a9235766e3f426656d4c6e07741a",
+    "src/maus/python/analysis/bayesian_extractor.py": "3f037542d38e56a452b95b3ed14113e7d90d76b69cf945eac2dde6e6204ea3e9",
+    "src/maus/python/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/maus/python/core/event_pipeline.py": "d59001f96f92e10c8887f862fc6b02e5dfcc0316982f0973f2c2f425d581cc8d",
+    "src/maus/python/core/mathematic_grid.py": "f7f7726451cd714a58065658c6cfdd4a5a61b0e25f8f708d243ad16e22233c38",
+    "src/maus/python/core/maus_data_map.py": "91c04176729d30e40e85ad1dd431f9ee1686f0473e2ae7c2c5d1761501dc31e3",
+    "src/maus/python/core/neural_symbolic_reasoner.py": "a35e324018311c2c04056974b69a9448e0608591388a2cb2da1f7247abdb0e5c",
+    "src/maus/python/core/semantic_config.py": "3048313f983eaf4abe87bd5c3e9b7b3e61955a5721bc7618d27dfb4557fb6b54",
+    "src/maus/python/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/maus/python/platform/macos_capture.py": "8e278f31db8a635a918e24638fc5c8dd5b781fb8a13218d5a9372f851b46aac9"
+  },
+  "source_stable": true,
+  "cleanup_ok": true,
+  "unexpected_worker_started": false,
+  "command": [
+    "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Scripts\\python.exe",
+    "scripts/startup_memory_probe.py",
+    "--component",
+    "desktop",
+    "--output",
+    ".PACER/evidence/startup-memory-desktop.json"
+  ],
+  "environment": {
+    "QT_QPA_PLATFORM": "windows"
+  },
+  "limitations": [
+    "Diagnostic startup order isolates dependency costs; production entrypoint imports app/controller modules before creating QApplication",
+    "Phase deltas include allocator/native-library/font/backend effects; they are not an allocation stack trace",
+    "Python module lists do not include native DLL/font mappings",
+    "Working set and peak are actual process counters; private bytes remain separately labelled; no denominator substitution or trimming",
+    "No capture or one-hour/CPU/latency acceptance claim"
+  ]
+}

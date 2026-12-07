@@ -1,0 +1,60 @@
+{
+  "scope": "Python allocations inside diagnostic repair; same preexisting 40k-event input with one invalid coordinate; one baseline and one current run",
+  "input_bytes": 4453207,
+  "input_sha256": "32a0ce0b68903591f3f763467cee3ce119b0905bbae33c81324015721756a956",
+  "source_preserved": true,
+  "baseline": {
+    "recovered_events": 39999,
+    "issues": [
+      "Event 1: excluded invalid segment (Grid coordinates must be finite numbers in 0..1)"
+    ],
+    "header": {
+      "version": "1.0",
+      "created": "allocation-review",
+      "duration": 280000,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "checksum": null
+    },
+    "events_checksum": "sha256:4ddbc5e215f4408ba790d359022da2661df71493694313207255794043eaf197",
+    "retained_bytes": 15565581,
+    "peak_bytes": 37596665,
+    "events_type": "tuple"
+  },
+  "current": {
+    "recovered_events": 39999,
+    "issues": [
+      "Event 1: excluded invalid segment (Grid coordinates must be finite numbers in 0..1)"
+    ],
+    "header": {
+      "version": "1.0",
+      "created": "allocation-review",
+      "duration": 280000,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "checksum": null
+    },
+    "events_checksum": "sha256:4ddbc5e215f4408ba790d359022da2661df71493694313207255794043eaf197",
+    "retained_bytes": 702708,
+    "peak_bytes": 1319009,
+    "events_type": "PackedEvents"
+  },
+  "source_sha256": {
+    "src/maus/application/integrity.py": "ae858414882573f9880405a6357452e6a1b0d6bdb8f0d12ce200933a9b5e439d",
+    "src/maus/application/repair_reader.py": "fa26059584c0541bedd75ec031dc75163912cac940f9fee9ac4a4a7ed3cd6ae0",
+    "src/maus/application/recovery_events.py": "ff973f480039665953e3e15fa91c8481ee3eacdbfaf6cdb5dbe243e27017ba1f",
+    "src/maus/application/recording_journal.py": "1fb47819984f0bffbdfacd36d0730d85da3d3b60b3c1f69ffbe78a2377953db8"
+  }
+}

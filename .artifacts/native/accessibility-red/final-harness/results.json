@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "accessibility-update-text",
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "failed accessibility publication must preserve the complete previous identity and snapshot\n"
+  },
+  {
+    "scenario": "accessibility-update-items",
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "failed accessibility publication must preserve the complete previous identity and snapshot\n"
+  },
+  {
+    "scenario": "accessibility-property-failure",
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "property allocation failure must return HRESULT without crossing COM boundary\n"
+  },
+  {
+    "scenario": "accessibility-notify-failure",
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "focused-child allocation failure must release the notification root provider\n"
+  },
+  {
+    "scenario": "accessibility-request-lifetime",
+    "returncode": 0,
+    "stdout": "accessibility-request-lifetime: source contract passed; no native windows or input\n",
+    "stderr": ""
+  },
+  {
+    "scenario": "accessibility-description-failure",
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "failed contextual description must preserve both committed text fields\n"
+  }
+]

@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "active_task": "PAC-011",
+  "active_nodule": "NDL-001",
+  "scope": "Windows source-flow review continues from PAC-028 through PAC-031 into recording, playback, command entry, dialog values and journal error ownership. Bounded source corrections do not complete PAC-011.",
+  "changes": [
+    {
+      "pac": "PAC-032",
+      "flow": "Native timestamp and pause requests -> recording normalization -> journal/live prefix -> editor adoption",
+      "corrections": [
+        "Snapshot boundaries remain integer milliseconds; no-capture final duration is frozen at the start boundary.",
+        "Pending pause/resume requests merge against monotonic raw-event timestamps; preview state is projected without prematurely publishing adjusted event times.",
+        "Requests are sealed under the shared enqueue lock after capture joins, then the final queue drains outside the lock. Success and final-drain failure both freeze the control at capture end."
+      ],
+      "observed_pre_fix": [
+        "Four zero-duration/pre-stopped live/nonlive cases counted setup latency despite no capture.",
+        "Four integer-millisecond epoch live/nonlive cases failed when seconds roundtrip moved snapshot before start.",
+        "Delayed pre-pause and pre-resume presses violated whole-gesture pause boundaries.",
+        "A pause sampled before capture end but queued during finalization incorrectly returned200ms instead of100ms.",
+        "Two inverse request/sample controls failed when the shared enqueue lock was disabled.",
+        "Independent final-drain callback-failure probe left mode=paused and end=None after the service failed; root added frozen-end cleanup before re-raising."
+      ],
+      "refutations": [
+        "Current Windows callbacks synchronously emit raw samples in monotonic order; pre-capture plugins only drop events. Artificial out-of-order raw backends did not establish a production journal-ordering defect.",
+        "Root end-to-end inert controller tests preserve accepted recovery events and active document on capture failure; successful plugin transforms are undoable and saved exactly.",
+        "No-event/prebind pauses can produce a tentative initial duration larger than final duration; valid journal footer remains authoritative and recovery equals the completed session.",
+        "Equal timestamp FIFO, simultaneous-button boundaries, preview purity, pending/prebind overflow and controls received after capture end were checked."
+      ]
+    },
+    {
+      "pac": "PAC-033",
+      "flow": "Playback worker progress -> owned controller delivery -> preview restore after failure",
+      "corrections": [
+        "Owned progress now updates controller.position before publication. Failure restoration retains last progress and clamps only when restoring the original session."
+      ],
+      "observed_pre_fix": [
+        "Four dispatch/release failure cases across original/transformed preview published200/300/400/600 while controller stored0."
+      ],
+      "refutations": [
+        "Range initialization reconstructs simultaneous buttons at latest prior position with its modifiers; inclusive endpoints preserve source order.",
+        "Loop release, paused stop, trailing silence, negative-origin target selection and idle mutation guards matched their documented behavior."
+      ]
+    },
+    {
+      "pac": "PAC-034",
+      "flow": "CLI/app entry -> argument validation -> backend/bootstrap -> build identity",
+      "corrections": [],
+      "refutations": [
+        "Compatibility launcher routing is an explicit recorded migration choice, rather than an accidental fallback; no entrypoint change justified by this source pass.",
+        "Domain validation rejects tiny invalid time-scale outcomes before capture.",
+        "24 isolated CLI/native-bootstrap/build-contract tests passed; read-only artifact verification accepted24 sources/x64/ABI65536 without loading the library."
+      ]
+    },
+    {
+      "pac": "PAC-035",
+      "flow": "Immutable packed source -> full playback preflight -> selected range -> repeated dispatch",
+      "corrections": [
+        "Preparation retains a private immutable ordinal view of the source; loops chain reconstructed presses and the view without materializing all selected Event objects.",
+        "The existing full-session semantic validation and both inclusive range boundaries remain."
+      ],
+      "observed_pre_fix": [
+        "Two packed-retention representation cases and per-loop allocation regression failed before correction;12 behavioral/full-validation controls passed."
+      ],
+      "allocation_evidence": ".artifacts/source-flows-review/playback-allocation.json",
+      "refutations": [
+        "Tuple and packed inputs dispatch equivalent selected events, preserve source identity and reconstruct held state.",
+        "Invalid gestures outside the selected range still fail before any backend operation."
+      ]
+    },
+    {
+      "pac": "PAC-036",
+      "flow": "Python dialog values/revisions -> native controls/blob references -> reply -> one continuation",
+      "corrections": [
+        "Window cancellation is accepted even when a form has no visible Cancel button.",
+        "After a successful continuation, later cancel/change replies retry native cleanup without invoking the workflow again.",
+        "Native dialog input and reply token tracking is established before ownership changes can be lost to allocation failure."
+      ],
+      "observed_pre_fix": [
+        "Help window cancellation left an allocated hidden dialog.",
+        "Two failed-close follow-up cases invoked cancellation or reopened preview after successful commit.",
+        "Two inert native token-tracking allocation failures left blob references outside rollback."
+      ],
+      "refutations": [
+        "Unavailable Save/Discard remain rejected.",
+        "Exact production numeric formatting/parsing round-trips finite extremes, subnormal doubles, signed zero and64-bit integers.",
+        "Escaped text-list codecs retain duplicates, empty values, control characters, quotes/backslashes and UTF16 units."
+      ]
+    },
+    {
+      "pac": "PAC-037",
+      "flow": "Journal write/flush -> close/abort -> controller failure publication -> recovery inspection",
+      "corrections": [
+        "Journal constructor, finalization and abort preserve the original write/flush exception and attach secondary close failures.",
+        "Controller recording errors include abort errors and attached cleanup diagnostics while retaining the current document."
+      ],
+      "observed_pre_fix": [
+        "Three primary flush failures were replaced by close failures; close-only controls passed.",
+        "Controller discarded journal abort OSError from its emitted capture-failure message."
+      ],
+      "refutations": [
+        "Independent source review confirmed primary exception identity and close-only behavior; current eight fault-injection regressions passed.",
+        "Successful recording/plugin/adoption/save and failed capture with retained accepted-prefix recovery remain covered."
+      ]
+    }
+  ],
+  "native_source_evidence": ".artifacts/native/dialog-proof.json",
+  "native_build": {
+    "manifest": ".artifacts/native/dialog-final-build/build.json",
+    "verified_current_source_files": 24,
+    "verified_proof_sources": 5,
+    "architecture": "win_amd64",
+    "abi_version": 65536,
+    "dll_sha256": "fb60cc454795fa5bffec50b6e90541b1648162916ddd50fdefaaed0a0fad8396",
+    "dll_loaded": false
+  },
+  "historical_evidence_preserved": ".PACER/evidence/2026-09-14-source-flows-review.json",
+  "checkpoints": [
+    {
+      "scope": "recording plugin/journal/adoption and controller/capture-view integration",
+      "passed": 39
+    },
+    {
+      "scope": "playback/journal/controller/patterns after PAC-037 correction",
+      "passed": 141,
+      "junit": ".artifacts/source-flows-review/playback-journal.xml"
+    },
+    {
+      "scope": "CLI/app entry/build contract subset",
+      "passed": 24,
+      "deselected": 6,
+      "junit": ".artifacts/source-flows-review/entry.xml",
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_cli.py tests/test_cli_smoke.py tests/test_native_app.py tests/test_build_contract.py -o addopts= -m 'not macos_legacy and not native' -k 'not export_cli_creates_real_artifact_outside_checkout' -q --junitxml=.artifacts/source-flows-review/entry.xml"
+    },
+    {
+      "scope": "PACER implementation and documentation links",
+      "passed": 41,
+      "junit": ".artifacts/source-flows-review/registry.xml",
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_pacer.py tests/test_docs_links.py -o addopts= -m 'not macos_legacy and not native' -q --junitxml=.artifacts/source-flows-review/registry.xml"
+    },
+    {
+      "scope": "pure video scene transition and cancellation review",
+      "passed": 3
+    }
+  ],
+  "limitations": [
+    "Read-only command-entry and renderer-ownership inspections are recorded as source review, not rendered behavior.",
+    "Raw capture ordering is established from the current Windows producer; the generic EventPipeline still supports late insertion independently.",
+    "Playback allocation values measure Python preparation/iteration beyond the existing packed source and are not process memory or whole-application performance."
+  ],
+  "recorded_at_utc": "2026-09-15 05:17:59 UTC",
+  "validation": {
+    "passed": 544,
+    "deselected": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "inert_cpp_scenarios": 20,
+    "python_static_check_files": 51,
+    "junit": ".artifacts/source-flows-review/combined-final.xml",
+    "checks": [
+      {
+        "kind": "pytest",
+        "command": ".venv/Scripts/python.exe -m pytest tests/test_storage.py tests/test_session_contract.py tests/test_maus_data_map.py tests/test_exports.py tests/test_timeline.py tests/test_packed_events.py tests/test_patterns.py tests/test_playback.py tests/test_extensions.py tests/test_conflicts.py tests/test_controller_operations.py tests/test_native_workflows.py tests/test_native_presenter.py tests/test_native_packets.py tests/test_native_source_review.py tests/test_video_backend.py tests/test_recording_pause.py tests/test_recording_service.py tests/test_capture_view.py tests/test_native_dialogs.py tests/test_video_scene.py tests/test_cli.py tests/test_cli_smoke.py tests/test_native_app.py tests/test_build_contract.py tests/test_event_pipeline_accuracy.py -o addopts= -m 'not macos_legacy and not native' -k 'not export_cli_creates_real_artifact_outside_checkout' -q --junitxml=.artifacts/source-flows-review/combined-final.xml",
+        "exit_code": 0,
+        "output": "........................................................................ [ 13%]\r\n........................................................................ [ 26%]\r\n........................................................................ [ 39%]\r\n........................................................................ [ 52%]\r\n........................................................................ [ 66%]\r\n........................................................................ [ 79%]\r\n........................................................................ [ 92%]\r\n........................................                                 [100%]\r\n544 passed, 11 deselected in 15.41s\r\n"
+      },
+      {
+        "kind": "ruff",
+        "command": ".venv/Scripts/ruff.exe check src/maus/application/controller.py src/maus/application/export.py src/maus/application/integrity.py src/maus/application/publication.py src/maus/application/recording_journal.py src/maus/application/storage.py src/maus/application/video.py src/maus/domain/session.py src/maus/domain/timeline.py src/maus/domain/patterns.py src/maus/ui/windows/bridge.py src/maus/ui/windows/presenter.py src/maus/ui/windows/workflows.py tests/test_storage.py tests/test_session_contract.py tests/test_maus_data_map.py tests/test_exports.py tests/test_timeline.py tests/test_packed_events.py tests/test_patterns.py tests/test_playback.py tests/test_extensions.py tests/test_conflicts.py tests/test_controller_operations.py tests/test_native_workflows.py tests/test_native_presenter.py tests/test_native_packets.py tests/test_native_source_review.py tests/test_video_backend.py src/maus/application/recording.py src/maus/application/recording_control.py src/maus/application/capture_view.py src/maus/domain/capture.py src/maus/application/playback.py src/maus/ui/windows/dialogs.py src/maus/ui/windows/blob.py tests/test_recording_pause.py tests/test_recording_service.py tests/test_capture_view.py tests/test_native_dialogs.py src/maus/application/video_scene.py tests/test_video_scene.py src/maus/cli.py src/maus/ui/windows/app.py src/maus/ui/windows/loader.py tests/test_cli.py tests/test_cli_smoke.py tests/test_native_app.py tests/test_build_contract.py tests/test_event_pipeline_accuracy.py src/maus/python/core/event_pipeline.py",
+        "exit_code": 0,
+        "output": "All checks passed!\n"
+      },
+      {
+        "kind": "format",
+        "command": ".venv/Scripts/ruff.exe format --check src/maus/application/controller.py src/maus/application/export.py src/maus/application/integrity.py src/maus/application/publication.py src/maus/application/recording_journal.py src/maus/application/storage.py src/maus/application/video.py src/maus/domain/session.py src/maus/domain/timeline.py src/maus/domain/patterns.py src/maus/ui/windows/bridge.py src/maus/ui/windows/presenter.py src/maus/ui/windows/workflows.py tests/test_storage.py tests/test_session_contract.py tests/test_maus_data_map.py tests/test_exports.py tests/test_timeline.py tests/test_packed_events.py tests/test_patterns.py tests/test_playback.py tests/test_extensions.py tests/test_conflicts.py tests/test_controller_operations.py tests/test_native_workflows.py tests/test_native_presenter.py tests/test_native_packets.py tests/test_native_source_review.py tests/test_video_backend.py src/maus/application/recording.py src/maus/application/recording_control.py src/maus/application/capture_view.py src/maus/domain/capture.py src/maus/application/playback.py src/maus/ui/windows/dialogs.py src/maus/ui/windows/blob.py tests/test_recording_pause.py tests/test_recording_service.py tests/test_capture_view.py tests/test_native_dialogs.py src/maus/application/video_scene.py tests/test_video_scene.py src/maus/cli.py src/maus/ui/windows/app.py src/maus/ui/windows/loader.py tests/test_cli.py tests/test_cli_smoke.py tests/test_native_app.py tests/test_build_contract.py tests/test_event_pipeline_accuracy.py src/maus/python/core/event_pipeline.py",
+        "exit_code": 0,
+        "output": "51 files already formatted\n"
+      },
+      {
+        "kind": "pyright",
+        "command": ".venv/Scripts/pyright.exe src/maus/application/controller.py src/maus/application/export.py src/maus/application/integrity.py src/maus/application/publication.py src/maus/application/recording_journal.py src/maus/application/storage.py src/maus/application/video.py src/maus/domain/session.py src/maus/domain/timeline.py src/maus/domain/patterns.py src/maus/ui/windows/bridge.py src/maus/ui/windows/presenter.py src/maus/ui/windows/workflows.py tests/test_storage.py tests/test_session_contract.py tests/test_maus_data_map.py tests/test_exports.py tests/test_timeline.py tests/test_packed_events.py tests/test_patterns.py tests/test_playback.py tests/test_extensions.py tests/test_conflicts.py tests/test_controller_operations.py tests/test_native_workflows.py tests/test_native_presenter.py tests/test_native_packets.py tests/test_native_source_review.py tests/test_video_backend.py src/maus/application/recording.py src/maus/application/recording_control.py src/maus/application/capture_view.py src/maus/domain/capture.py src/maus/application/playback.py src/maus/ui/windows/dialogs.py src/maus/ui/windows/blob.py tests/test_recording_pause.py tests/test_recording_service.py tests/test_capture_view.py tests/test_native_dialogs.py src/maus/application/video_scene.py tests/test_video_scene.py src/maus/cli.py src/maus/ui/windows/app.py src/maus/ui/windows/loader.py tests/test_cli.py tests/test_cli_smoke.py tests/test_native_app.py tests/test_build_contract.py tests/test_event_pipeline_accuracy.py src/maus/python/core/event_pipeline.py",
+        "exit_code": 0,
+        "output": "0 errors, 0 warnings, 0 informations\n"
+      }
+    ]
+  },
+  "sources": {
+    "src/maus/application/controller.py": "25773755ebd73056f31c22dbadf3548da670917b585a6264195ed6ba0a1ce703",
+    "src/maus/application/export.py": "29526fd8f0245a2bbc2c59f8cd6188bf4a80b1e1275ea380d6f940cb9d2704e1",
+    "src/maus/application/integrity.py": "058411e4a64a6f117458a9da79e820fb99ddacdf2c523fddd7abe12ef4d71046",
+    "src/maus/application/publication.py": "084abaf33425444f246f47fcdf645b8b692c03e455165c6f7348a82227363fd4",
+    "src/maus/application/recording_journal.py": "ad105973d5e6b8e6a0184196c965d1a5fe922b4b43ca7a0524fa57bee2169491",
+    "src/maus/application/storage.py": "57e1a313d34e1a570f337533b9fe828de8a627def7cf25b9596b118d01495af1",
+    "src/maus/application/video.py": "4e22fb4a12969e314c2d38a5c6c87e12a83497ecf1b319e132dc98b94cde6df0",
+    "src/maus/domain/session.py": "64a5037060db9489f507d68c7f999a23d9dcbc5671225c6d6a39c4718f46b2f6",
+    "src/maus/domain/timeline.py": "9076cacd3a2ca5738eee98c96a0d1693d4828cbcfed9e558027d788d298b78c9",
+    "src/maus/domain/patterns.py": "d7d915598cbf61443e897235f596a0d5519b2d3d4516b37c9d18eb9a85b6b955",
+    "src/maus/ui/windows/bridge.py": "e5ed596781fa2ac9473b13c44d55037fbd4468b86a0ff725a18c113c0fe559ef",
+    "src/maus/ui/windows/presenter.py": "2dff6c3cfa6037470505b482f04b7066dc9a8cd3e7ae353ce27309e13b01eb61",
+    "src/maus/ui/windows/workflows.py": "c33e08be8faf9250ae66a438bf06a64bf506e9a12368c09b1c874c9042b86c29",
+    "tests/test_storage.py": "df66b5359e943fe6f154abbd90734873db72f55af9a4944dac8f1953853ea16d",
+    "tests/test_session_contract.py": "cbf54603557c3584137720c06eaef474506429a8b36ebef532de83b2f723248f",
+    "tests/test_maus_data_map.py": "5db49d8ac0da2b88031a418019be0145eb24b51a54d53c4d8d1d62271d012ef7",
+    "tests/test_exports.py": "96a026d76f01206c4e0a2ae65e477b451ebdbf0c3b5d3548fba2f1fcc7e35704",
+    "tests/test_timeline.py": "1709cff02577d80c4bc0026dcf36009117ca1048b87c5cbc6b42d0a879f9ecd1",
+    "tests/test_packed_events.py": "267c4b89e944558701a1db2d960436e32e4c9047b3f8998399614c4cdbdccaff",
+    "tests/test_patterns.py": "e6cbd4d57c0812bad362ab698b0b346234865730cd6e07a5a24e632c2ba4c43c",
+    "tests/test_playback.py": "d06fe6cebc28ade5805868ca128e309979cde0d6a56d92a4c2fcafa98212bbe6",
+    "tests/test_extensions.py": "892129e41159819c8ed4fb5a1de450c45cc506cc746f17fee9d438f0d6b4c9e6",
+    "tests/test_conflicts.py": "08e30777d18649b931763e45219cd8e3440136769fda8fb692de1f184da0de4a",
+    "tests/test_controller_operations.py": "19311c2286539e8faff502609b2ab90e17f8b157eb4ff5afaebe6e24fc629be2",
+    "tests/test_native_workflows.py": "90969adfa40058de8e5f72272254b9f7d9bfd8965a11ca7542ccc4461c58f61c",
+    "tests/test_native_presenter.py": "337c016ed72e57c94398e396b1fe0ded2603946764bc91cdb36243dc3d68b907",
+    "tests/test_native_packets.py": "d80f42478ced0ed0ce29bcabb450c0ddac932d26a62a7ff609e1e5356e8194c5",
+    "tests/test_native_source_review.py": "653175c07d555821cb0f9e2d87cf7ee3d847a4bdd8fadedbb4e1e6cb8bb97252",
+    "tests/test_video_backend.py": "90ed55aa0d5395617a6f7297a9c24a0fcf1e8469e6fb47ccc99c06963ff99825",
+    "src/maus/application/recording.py": "334230a48bb52d6368ec9faa74e6eeabcc5e7c06a70cb05431d0891918cf6ad4",
+    "src/maus/application/recording_control.py": "8534b6ddbe2571795039e833ba7f62a2c5f44fd50757c34045088def84a5a919",
+    "src/maus/application/capture_view.py": "80608189a48953063826e2edbe7e8ef060b3b710cffcb82f622e4e9f596018d5",
+    "src/maus/domain/capture.py": "9ba76ca6d83e4d4e45df710ca59f5927758e71d755fa977132e2887c2ade6c8c",
+    "src/maus/application/playback.py": "02a8cf61f6a9f321195cf1ab380269562b1d19cf5027286f44793acb5c176abd",
+    "src/maus/ui/windows/dialogs.py": "a247e70f6c114eef0a3a59f356e28fc7d4c73882973a07e0f75ce12001b22a67",
+    "src/maus/ui/windows/blob.py": "28958cedcda4002c8c762c14b01ca60b0a2e30a50de3a1c9f8c3f12b51b54cab",
+    "src/maus/native/windows/dialogs.cpp": "bdf2db789129f4ad588c29a3edabab975b7188414f58607f7f1244c1050c78c7",
+    "tests/test_recording_pause.py": "72ef84e80f7e3744fd8e77712ef288ec7a053c43c103fdb6ff2b41d6d1a28747",
+    "tests/test_recording_service.py": "7fec4985ee30e0d1509482e24790d9e01f28484f3a026e1a5f499ae425dc49d0",
+    "tests/test_capture_view.py": "32612380849dd5e692cbcf91725e938d184b28b3c3085419fd6224b5d0272025",
+    "tests/test_native_dialogs.py": "cf6db3ad4bd33b7381fbf6eceae637b66d6258700a9b8cf046b16294adbdd82d",
+    "tests/native/source_review_probe.cpp": "c0812656063b7c48ff0b125822e17b41633801530649d6a02ad167295368523a",
+    "src/maus/application/video_scene.py": "bab020a345624d95cbdb889700c5d45cb096cef0eedb67dcdbe7552139bf6ae1",
+    "tests/test_video_scene.py": "f1b7095779503e9b3784c580368cbe44ffebd96e6aa253b26af1e7bdb1af18f5",
+    "src/maus/cli.py": "a2dc4db2ae1ade0bbc7730d54e4a13d3d214787170e3168b3ba209c3b9d265b3",
+    "src/maus/ui/windows/app.py": "f85683d5ce417d511c97d8ac29000272fc9eac5e99e0467c72f520429dfe3edd",
+    "src/maus/ui/windows/loader.py": "eb40a2c2964402c54dcf5bd3e46dd6034b698ef4cc69e87162613ef3e6224e69",
+    "tests/test_cli.py": "9714853aaac185b25648da20eab6353382dfbfdb97c02faa3753c546dccd5338",
+    "tests/test_cli_smoke.py": "158e973dff4fd2a2dc08c45274d4010f5af3cead0c06a8436e38864270c8204e",
+    "tests/test_native_app.py": "9da8f7d34b3b294cc8b5d1c4e0352756f9278c1f15cec3b76731fd248abe74b4",
+    "tests/test_build_contract.py": "e0a375a35cd699a87180214108ef0e6d3d38cb4dd2a16652892669167249f41c",
+    "tests/test_event_pipeline_accuracy.py": "4352114b36e3caa249d10815a73b6c22a20547d44d8d81f74fcfaf5275a05cec",
+    "src/maus/python/core/event_pipeline.py": "d59001f96f92e10c8887f862fc6b02e5dfcc0316982f0973f2c2f425d581cc8d",
+    ".artifacts/source-flows-review/combined-final.xml": "475e7323145aae4703c0312841d09f6d019bccf70261850d67401a797851c105",
+    ".artifacts/source-flows-review/playback-allocation.json": "b3a418c652a5828b462a7dc2c069f9b62e434b6d613b57ebf6cc15e229ae4b43",
+    ".artifacts/native/dialog-proof.json": "d9eded701fa1f52d3408e0c25e9fcb93aff9d0bf72be91db374bb182333a9644",
+    ".artifacts/native/dialog-final-build/build.json": "6c963e67b06d66d31218e6b6726eedac53ee17449fabc3a9c263a4556003aae1",
+    ".artifacts/source-flows-review/entry.xml": "84f45c3339c98a543a26ef3cfb762cc1378b136a55ad04f82ffb00cf0953e820",
+    ".artifacts/source-flows-review/registry.xml": "53b4eba262ebd8da0cca9930fe3a4c00f8e26de8023cd23118f3be91f5493c7e"
+  },
+  "registry_intent": {
+    "complete_bounded_pacs": [
+      "PAC-032",
+      "PAC-033",
+      "PAC-034",
+      "PAC-035",
+      "PAC-036",
+      "PAC-037"
+    ],
+    "remain_active": [
+      "PAC-011",
+      "NDL-001"
+    ],
+    "requirements": "Append scoped evidence without promoting whole-application acceptance statuses."
+  }
+}

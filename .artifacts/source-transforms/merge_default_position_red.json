@@ -1,0 +1,15 @@
+{
+  "scope": "Real controller/presenter/dialog service; inert bridge; temporary local file; no desktop or native input",
+  "command": ".venv/Scripts/python.exe .artifacts/source-transforms/merge_default_position_probe.py",
+  "duration_after_undo": 100,
+  "controller_position": 1000,
+  "displayed_position": 100,
+  "initial_values": {
+    "alignment": 0,
+    "source_ms": 100,
+    "target_ms": 1000,
+    "policy": 0
+  },
+  "initial_valid": false,
+  "form_explanation": "Target anchor (ms): above maximum 100"
+}

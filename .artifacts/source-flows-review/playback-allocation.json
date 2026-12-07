@@ -1,0 +1,10 @@
+{
+  "events": 40000,
+  "prepared_retained_bytes": 116381,
+  "prepared_peak_bytes": 199237,
+  "decoded_selection_retained_bytes": 9820166,
+  "decoded_selection_peak_bytes": 9820510,
+  "same_source_identity": true,
+  "same_events": true,
+  "scope": "isolated Python allocations during playback preparation; existing packed source excluded"
+}

@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-09-14T23:17:27.302140+00:00",
+  "scope": "PAC-021 through PAC-027: bounded Windows source review and corrections; PAC-011 and NDL-001 remain active for the broader rebuild.",
+  "findings": [
+    {
+      "pac": "PAC-021",
+      "correction": "Startup decision gates cancel delayed worker bodies after start failure; confirmed owners remain until exit. Every worker notification passes an owner-checked dispatcher. Terminal state publishes after worker exit and document/error publication. Recording initialization failures close live state and capture cleanup retains ownership.",
+      "regressions": "Constructor/start failures; running and unacknowledged bootstrap; stale state/batch/terminal messages; completion ordering; processing cleanup timeout. Final focused subset:43 passed."
+    },
+    {
+      "pac": "PAC-022",
+      "correction": "Failed saves retain retry confirmation and continuation. Range submission rechecks idle. CLI routing has fake-entry coverage and actual desktop tests carry native markers.",
+      "regressions": "Real DialogService with fake bridge reproduces failed save followed by successful retry; presenter range submission rejects mid-startup mutation; four fake CLI routing cases."
+    },
+    {
+      "pac": "PAC-023",
+      "correction": "Dialog cancel retains blobs consumed by earlier queued changes. Accessibility caches retain focus and selections by evicting unselected fillers. Busy timeline Tab retains adjacent-control routing.",
+      "regressions": "Five initial failing-before/passing-after exact C++ source scenarios."
+    },
+    {
+      "pac": "PAC-024",
+      "correction": "Repair and journal recovery report duplicate fields while retaining first values. Decimal exponent failures become validation errors. Plugins accept equivalent version spellings and check actual session compatibility. Native export streams packed events while retaining lazy artifact text.",
+      "regressions": "Nested/header/footer duplicates; malformed exponents with later valid events; plugin schema compatibility; bounded packed export.",
+      "native_export_10000_events_peak_bytes": {
+        "before": 13401308,
+        "after": 754798
+      }
+    },
+    {
+      "pac": "PAC-025",
+      "correction": "Host snapshot membership and ownership are checked under lock, including address reuse. Timeline construction rolls back acquired resources. Dialog dispatch retains lifetime through nested chooser closure and exceptions. Transactions pin duration and source count before mutation.",
+      "regressions": "Nine additional C++ source scenarios; 14 total with PAC-023. All original failing outputs retained in ownership-proof.json."
+    },
+    {
+      "pac": "PAC-026",
+      "correction": "Gesture extraction carries known button ownership; packed lookup avoids decoded-event maps. Sorted-neighbor checks and prefix-max interval queries replace pairwise scans. Changed packed previews stay packed.",
+      "semantic_comparisons": 320,
+      "move_only_20000_events_extraction_peak_bytes": {
+        "before": 5281425,
+        "after": 206653
+      },
+      "sequential_1000_gestures_overlap_comparisons": {
+        "before": 499500,
+        "after": 999
+      }
+    },
+    {
+      "pac": "PAC-027",
+      "correction": "Encoder cleanup owns the process through watcher startup failure, always signals watcher completion and closes pipes on reaping failures, joins a confirmed running watcher, and reports both primary and cleanup errors.",
+      "regressions": "Six inert process failures plus injected RGB/QtCore encoding checks:18 passed."
+    }
+  ],
+  "verification": {
+    "isolated_checks": 346,
+    "reports": [
+      {
+        "path": ".artifacts/source-review/unit.xml",
+        "tests": 329,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "path": ".artifacts/source-review/cli.xml",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "cpp_source_scenarios": 14,
+    "cpp_evidence": ".artifacts/native/ownership-proof.json",
+    "full_cpp_compile_manifest": ".artifacts/native/ownership-final-build/build.json",
+    "verified_build_source_hashes": 24,
+    "dll_sha256": "634f01c6acda83a20176053cd76e440200b975bc2f5d701a2ff08ecda3f3088a",
+    "ruff": "Pass on 23 changed Python files",
+    "pyright": "0 errors, 0 warnings on the same 23 files"
+  },
+  "selection_error": {
+    "description": "An earlier marker-filtered selection ran two hidden-HWND presenter tests because their native markers were missing. The error was reported and markers corrected; the earlier 62-case result is not isolated-source evidence. A separate unmarked CLI GUI subprocess was found by inspection, not run, and marked native.",
+    "affected_tests": [
+      "test_hidden_native_presenter_edits_and_tears_down_without_input",
+      "test_recording_worker_reaches_hidden_native_presenter_and_journal"
+    ],
+    "final_selection": "Explicit source-only suites; actual desktop/platform cases excluded."
+  },
+  "scope_limits": [
+    "These results cover the listed source boundaries and do not establish completion of the entire application or exhaustive source review.",
+    "Earlier delivery artifacts retain their historical source snapshots and were not rebuilt in this review."
+  ],
+  "source_sha256": {
+    "src/maus/application/controller.py": "bdbb3f66078d22e841e2426ba2066a40769fee9f7756ca8b1d760b3ea9be0397",
+    "src/maus/application/recording.py": "60b1c8788360ea0097558fe5c1ac481a478e35c89f450927c10932abe2ae4359",
+    "src/maus/application/export.py": "4cf644f0009db945626dac32f516ba4230e8e0fa9999da26d976147ea5e8066d",
+    "src/maus/application/extensions.py": "b7745a5f2ae24949c90d22fd47fae6578c0e8a278ce4b2976757e69cc809fd60",
+    "src/maus/application/integrity.py": "bb49b10826c00b5e175976b97e1aecf641f8e4d81d64325412c909d6f4a068a6",
+    "src/maus/application/recording_journal.py": "dd49f72a252626e935b7201e1ffdd1cf338ed7f509d4b340250053e40bf00072",
+    "src/maus/application/video.py": "90f847bee3cea5a6c02cab69a968958b8a2ed40407f7ebc39295268aec042006",
+    "src/maus/domain/session.py": "7ee6de9ebf73f8619afaadfeaaa025f249c6337eddeef9ff9ebd45a679ea4e14",
+    "src/maus/domain/conflicts.py": "91fb45d0352fedf748483005877952158d22f0c6af1a75ca2f6ecc59e4efb34f",
+    "src/maus/ui/windows/workflows.py": "8277feb8a67f1427bf4d2d5d391843e84c6befda602a00cd776fe77b23953da5",
+    "src/maus/ui/windows/presenter.py": "6ce283c6df0077ae6a60c2ff4435955ab9bd870f5513f7684965fd96bbc6da31",
+    "src/maus/native/windows/accessibility.h": "1dbd6d4e72cf1f18165d5f06ca42a9c24a9ffe69e4b6eaf6fecf4e82b5b8d3a3",
+    "src/maus/native/windows/dialogs.cpp": "75c9d67862dbb0d0a1b619e8a58f613cf546e6ef025cfddef75ea55801d24f64",
+    "src/maus/native/windows/host.cpp": "8e49c6c2faafe73239a6a6a0036598b8c28e49de1b11da91ec717239f96c3e31",
+    "src/maus/native/windows/timeline.cpp": "76af2f007ac1f7e404cec7efd5e27a56db2fc5b5c2142a94a55809a9cc80d214",
+    "src/maus/native/windows/overlay.cpp": "1c21a5f4237cf757c4f432d818bd3bdc4a362bff7b1732bf283661ab8bc5069a",
+    "tests/test_controller_operations.py": "1f97e09cd578457a270550eabff88f90afe366855887f0b521acee446bbf97c7",
+    "tests/test_recording_service.py": "4eb894a444fcb1fb3b146abe8bc5037301de9bbe97687d269f23b20bbbe75b20",
+    "tests/test_storage.py": "4b95b0b83a48569f9dd5677f49357767e16a5c0b9f79d82cbace4b299840322a",
+    "tests/test_exports.py": "562f0f52561b2bd5e0c524a65786d11c99df7e2ff9ae9b29bcb24997fff70eff",
+    "tests/test_extensions.py": "892129e41159819c8ed4fb5a1de450c45cc506cc746f17fee9d438f0d6b4c9e6",
+    "tests/test_session_contract.py": "cbf54603557c3584137720c06eaef474506429a8b36ebef532de83b2f723248f",
+    "tests/test_native_dialogs.py": "ba949056cca4cdfbb19079ccb158d09542f576462a6e7847ab3a5b50c9f67810",
+    "tests/test_native_presenter.py": "744ac3f03d9addb926676dc911d63ab7a01580b3fd5e523e7ffc6fc64d9b4cb7",
+    "tests/test_cli.py": "9714853aaac185b25648da20eab6353382dfbfdb97c02faa3753c546dccd5338",
+    "tests/test_conflicts.py": "08e30777d18649b931763e45219cd8e3440136769fda8fb692de1f184da0de4a",
+    "tests/test_video_backend.py": "98f0c541fff3cea38fcee00450421634bfbb194dbf5eeb106c2e2b1162f6e7a8",
+    "tests/test_native_source_review.py": "4b3694e45f86013b5bcbdbfcb38be67e32f0272baa15dc1f6be0298b176cead8",
+    "tests/native/source_review_probe.cpp": "93864fe1690c8a0f5ca689a6d42d00a3cbdd2b1372003006e731016e16b7daf0"
+  }
+}

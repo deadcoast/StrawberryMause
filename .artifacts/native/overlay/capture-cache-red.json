@@ -1,0 +1,8 @@
+{
+  "phase": "test-first red",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/native/build_overlay_probe.ps1",
+  "compile_exit_code": 0,
+  "probe_exit_code": 1,
+  "failure": "identical configuration must retain raster",
+  "scope": "Offscreen raster probe; no HWNDs or input. Preserves failure observed before implementation, source snapshot not retained."
+}

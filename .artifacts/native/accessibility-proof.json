@@ -1,0 +1,100 @@
+{
+  "task": "PAC-038",
+  "scope": "Exact-production C++ excerpts with inert dependencies; static SDK declarations; full Windows C++ compile only. No native DLL loading, HWND creation, COM/UIAutomation activation, hooks, input, desktop or Mac execution.",
+  "fixes": [
+    {
+      "name": "Partial accessibility cache publication on allocation failure",
+      "source": "src/maus/native/windows/accessibility.cpp:505",
+      "trigger": "Publishing replacement identity/state succeeds before a later allocating name/help/item copy fails.",
+      "before": "Readers can observe old node entries and strings under the replacement document identity.",
+      "after": "Prepare all allocating copies before mutation; swap complete values under cache mutex.",
+      "red_scenarios": [
+        "accessibility-update-text",
+        "accessibility-update-items"
+      ]
+    },
+    {
+      "name": "C++ allocation exception crosses property HRESULT boundary",
+      "source": "src/maus/native/windows/accessibility.cpp:193",
+      "trigger": "Snapshot succeeds but GetPropertyValue copies or composes an allocating string.",
+      "before": "std::bad_alloc leaves GetPropertyValue rather than returning a COM failure code.",
+      "after": "Function exception boundary returns E_OUTOFMEMORY.",
+      "red_scenarios": [
+        "accessibility-property-failure"
+      ]
+    },
+    {
+      "name": "Notification root reference leaks when focused-child allocation fails",
+      "source": "src/maus/native/windows/accessibility.cpp:460",
+      "trigger": "Root provider allocation succeeds and subsequent focused-child provider allocation fails.",
+      "before": "catch bypasses root Release; provider retains its shared cache indefinitely.",
+      "after": "Release-aware unique_ptr guards both temporary providers.",
+      "red_scenarios": [
+        "accessibility-notify-failure"
+      ]
+    },
+    {
+      "name": "Contextual description partially commits name and help",
+      "source": "src/maus/native/windows/accessibility.cpp:667",
+      "trigger": "Contextual name assignment succeeds but help assignment fails allocating.",
+      "before": "Function reports E_OUTOFMEMORY with new name and old help still committed.",
+      "after": "Prepare replacement text and prior notification text before swapping both committed fields.",
+      "red_scenarios": [
+        "accessibility-description-failure"
+      ]
+    }
+  ],
+  "red": {
+    "original_source": ".artifacts/native/accessibility-red/accessibility.cpp",
+    "original_source_sha256": "de0035249bcdbbb78e97e5b3e6c0192e49364550a8a77609054ae8a3cff52a87",
+    "initial_failures_tool_chunk": "dbc344",
+    "description_failure_tool_chunks": [
+      "7f87fa",
+      "076eba"
+    ],
+    "final_harness_original_source_results": ".artifacts/native/accessibility-red/final-harness/results.json",
+    "final_harness_original_source_tool_chunk": "9b0513",
+    "final_harness_original_source_result": "All five fault scenarios fail against preserved baseline; request lifetime control passes.",
+    "note": "Failure injection replaces throwing string/vector/provider allocation dependencies. Property snapshot strings exceed inline storage. Production function bodies are extracted unchanged."
+  },
+  "refuted_and_controls": [
+    "SDK UIAutomationCore.h declares IRawElementProviderFragmentRoot and IRawElementProviderFragment independently derived from IUnknown; explicit multiple inheritance/QI branches match static declarations.",
+    "describe_accessibility releases the registry mutex before locking Cache; suspected registry/cache lock inversion was not present.",
+    "Child identities include document/view/edit and source index; inert snapshot rejects a replaced view. Root providers intentionally follow current cache identity.",
+    "Exact enqueue/drain control preserves identity and accessibility source; invoke enqueues select then properties, and focus remains separate from selection.",
+    "Stale revision queue entries, disabled/unrepresented targets, failed wake-post rollback, and bounded mailbox overflow pass inert controls.",
+    "Close clears queue/items/callbacks/registry and invalidates retained shared Cache; late drain produces no commands.",
+    "Update and contextual-description successful retries publish complete replacement values after injected allocation failure.",
+    "Timeline/overlay current producers maintain bounded represented entries; append capture is not an editable selected-node publication path."
+  ],
+  "validation": {
+    "pytest_command": ".venv/Scripts/python.exe -m pytest tests/test_native_source_review.py -q --basetemp=.artifacts/native/accessibility-green-pytest",
+    "passed": 26,
+    "accessibility_scenarios": 6,
+    "pytest_tool_chunk": "a40452",
+    "ruff_check": "passed on tests/test_native_source_review.py",
+    "ruff_format": "passed on tests/test_native_source_review.py",
+    "pyright": "0 errors, 0 warnings, 0 informations on tests/test_native_source_review.py",
+    "lint_type_tool_chunk": "09f539",
+    "compile_command": ".venv/Scripts/python.exe scripts/build_native.py --output .artifacts/native/accessibility-final-build",
+    "compile_tool_chunk": "d38f9b",
+    "compile_manifest": ".artifacts/native/accessibility-final-build/build.json",
+    "compile_manifest_sha256": "28c73c3f1413ebb97b034ae78e29546202dc7e60732c700b4595d9044766dc80",
+    "matched_manifest_sources": 24,
+    "source_fingerprint": "570fa1b63dbaa4f4788fb4eb4214164a820d43accf6f05964dcb181f0b558813",
+    "dll_sha256": "ec795b1c6c053c75b56d235b3b67db7565e6985dc4f187fdb51cf8b403d2e2e5",
+    "toolchain": {
+      "msvc": "14.44.35207",
+      "sdk": "10.0.26100.0",
+      "compiler_sha256": "edfde23829794777a8f4872cdefe1d569546ff4bf0fa49f5af872b6da7b8eabb",
+      "linker_sha256": "27c21d5d9f1c44952ec038d8acdeebb0f90af670908b48ba858d268c0fca0978"
+    },
+    "dll_loaded": false
+  },
+  "changed_sources": {
+    "src/maus/native/windows/accessibility.cpp": "eafd4f765250121687ac8f108712e6def266e6695c6ae583092d8af5084f08f3",
+    "tests/test_native_source_review.py": "23d7f52d05790526ab671aaebc7c5247eb161892bd41dcd5820d58177f60c2c2",
+    "tests/native/source_review_probe.cpp": "694fbedf3b730ccb547d16e62dbdf8e2b70e4f1f1d6bf5550b27ce8f2ceb6b76"
+  },
+  "unchanged_interface_sha256": "1dbd6d4e72cf1f18165d5f06ca42a9c24a9ffe69e4b6eaf6fecf4e82b5b8d3a3"
+}

@@ -1,86 +1,74 @@
+"""Legacy capture arguments translated to the packaged maus record command.
+
+--capture stub is explicitly synthetic. auto and real require native capture.
+Dimensions apply to demos; native display geometry must come from the OS.
+--grid is retained for compatibility but never quantizes stored coordinates.
+"""
+
 from __future__ import annotations
 
 import argparse
 import logging
-from pathlib import Path
+import time
+from threading import Event as StopEvent
 
-from maus.python.core.event_pipeline import EventPipeline, RawMouseEvent
-from maus.python.core.mathematic_grid import ScreenSpec
-from maus.python.platform.macos_capture import MacOSCaptureConfig, MacOSMouseCapture
+from maus.cli import demo_events
+from maus.cli import main as cli_main
+from maus.domain.capture import RawMouseEvent
+from maus.domain.geometry import ScreenSpec
+from maus.domain.session import MausDataMap
 
 
 def setup_logger(verbose: bool) -> None:
-    level = logging.DEBUG if verbose else logging.INFO
-    logging.basicConfig(level=level, format="%(levelname)s %(message)s")
+    logging.basicConfig(
+        level=logging.DEBUG if verbose else logging.INFO,
+        format='%(levelname)s %(message)s',
+    )
 
 
 def capture_events(verbose: bool, mode: str) -> list[RawMouseEvent]:
-    cap = MacOSMouseCapture(logging if verbose else None)
-    cfg = MacOSCaptureConfig()
-    if mode == "stub":
-        cap.available = False
-    elif mode == "real":
-        if not cap.available:
-            logging.error("Quartz not available for real capture")
-            return []
-    # auto: uses real if available & trusted; else stub
-    return cap.capture(cfg)
+    """Compatibility collector; native modes require an actual desktop backend."""
+    setup_logger(verbose)
+    if mode == 'stub':
+        return list(demo_events(ScreenSpec(1920, 1080), int(time.monotonic() * 1000)))
+    if mode not in ('auto', 'real'):
+        raise ValueError('capture mode must be auto, real, or stub')
+    from maus.platforms import get_backend
+
+    result: list[RawMouseEvent] = []
+    get_backend().capture(result.append, StopEvent(), duration_ms=1000)
+    return result
 
 
 def round_trip_validate(text: str) -> bool:
     try:
-        from maus.python.core.maus_data_map import MausDataMap
-
-        m1 = MausDataMap.from_json(text)
-        text2 = m1.to_json(indent=2)
-        m2 = MausDataMap.from_json(text2)
-        return m1.header.version == m2.header.version and len(m1.events) == len(
-            m2.events
-        )
-    except Exception as exc:  # pragma: no cover
-        logging.error("Validation failed: %s", exc)
+        original = MausDataMap.from_json(text)
+        return MausDataMap.from_json(original.to_json()) == original
+    except (TypeError, ValueError) as error:
+        logging.error('Validation failed: %s', error)
         return False
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Capture stub producing .maus JSON")
-    parser.add_argument("--width", type=int, default=1920)
-    parser.add_argument("--height", type=int, default=1080)
-    parser.add_argument("--grid", type=int, default=100)
-    parser.add_argument("--scale", type=float, default=1.0)
-    parser.add_argument("--out", type=str, default="out.maus.json")
-    parser.add_argument(
-        "--capture", type=str, choices=["auto", "stub", "real"], default="auto"
-    )
-    parser.add_argument("--verbose", action="store_true")
-    args = parser.parse_args()
-
-    setup_logger(args.verbose)
-
-    try:
-        pipeline = EventPipeline(
-            ScreenSpec(args.width, args.height), args.grid, args.scale
-        )
-        evts = capture_events(args.verbose, args.capture)
-        if not evts:
-            logging.error("No events captured")
-            return 3
-        for evt in evts:
-            pipeline.process(evt)
-        mdm = pipeline.snapshot()
-        text = mdm.to_json(indent=2)
-        ok = round_trip_validate(text)
-        if not ok:
-            logging.error("Round-trip validation failed")
-            return 2
-        out_path = Path(args.out)
-        out_path.write_text(text, encoding="utf-8")
-        logging.info("Wrote %s (%d bytes)", out_path, len(text.encode("utf-8")))
-        return 0
-    except Exception as exc:
-        logging.exception("Capture failed: %s", exc)
-        return 1
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--capture', choices=('auto', 'stub', 'real'), default='auto')
+    parser.add_argument('--verbose', action='store_true')
+    parser.add_argument('--scale')
+    known, rest = parser.parse_known_args()
+    setup_logger(known.verbose)
+    args = ['record', *rest]
+    if not any(arg == '--out' or arg.startswith('--out=') for arg in rest):
+        args.extend(('--out', 'out.maus.json'))
+    if known.capture == 'stub':
+        args.append('--demo')
+        if not any(
+            arg == '--duration' or arg.startswith('--duration=') for arg in rest
+        ):
+            args.extend(('--duration', '0.3'))
+    if known.scale is not None:
+        args.extend(('--time-scale', known.scale))
+    return cli_main(args)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     raise SystemExit(main())

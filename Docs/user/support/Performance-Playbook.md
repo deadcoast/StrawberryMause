@@ -1,5 +1,7 @@
 # Performance Playbook
 
+> Retained profiling design. The debug HUD, rAF, and buffer/grid-density controls below are proposals from the earlier implementation plan, not current desktop settings. Use [current performance guidance](Performance.md); CPU, latency, memory, and long-session budgets require measured acceptance in PACER.
+
 ## Metrics
 
 - Capture rate (Hz): target ≥120

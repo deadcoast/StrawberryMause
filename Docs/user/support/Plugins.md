@@ -1,26 +1,26 @@
-# Plugins & Extensions
+# Plugins and Extensions
 
-## Overview
+## Current extension contract
 
-Extend StrawberryMaus with pre/post-capture hooks, playback transforms, and custom exporters.
+The local extension implementation accepts declarative JSON manifests with a name,
+version, compatible app/schema versions, priority, capabilities, and hook operations.
+Directory loading requires explicit host opt-in. Unsupported capabilities and
+incompatible versions produce diagnostics.
 
-## Plugin Capabilities
+Supported operations include button filtering before capture, adding tags,
+mirroring normalized X/Y coordinates, scaling playback time, compressing stationary
+samples, and choosing a built-in export format. Hooks are pre-capture, post-capture,
+pre-playback, and export. Review any enabled transformation before using its result.
 
-- Pre-capture processing
-- Post-capture optimization
-- Playback modification
-- Custom export formats (e.g., AppleScript, JSON)
+The restricted interpreter does not load arbitrary Python/JavaScript plugins,
+perform network operations, or grant plugin filesystem access. Enabling a manifest
+directory permits the host to read bounded manifest files, not to execute their
+contents as code. Runtime errors are reported and invalid outputs are not adopted.
 
-## Structure
+## Retained extension design
 
-- Plugins are loaded from a designated directory
-- Each plugin registers hooks with names and priorities
-
-## Safety
-
-- Only install plugins from trusted sources
-- Review plugin code for data handling practices
-
-## Related
-
-- Architecture plugin spec: [../../sys-architecture.md](../../sys-architecture.md#extension_capabilities)
+The original project also describes general-purpose processors, playback modifiers,
+and custom exporters registered by name/priority. The current declarative operations
+implement a limited local subset; the broader plugin API remains design intent.
+See the [original plugin reference](../../project_design/reference/Plugin-API.md)
+and [architecture scope](../../sys-architecture.md#extension_capabilities).

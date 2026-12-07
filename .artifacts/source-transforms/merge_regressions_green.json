@@ -1,0 +1,11 @@
+{
+  "suite": "tests/test_timeline.py tests/test_timeline_merge.py tests/test_conflicts.py",
+  "passed": 71,
+  "seconds": 12.69,
+  "ruff": "2 files clean",
+  "pyright": "2 files clean",
+  "tuple_base_400_incoming_400": {
+    "base_id_reads": 1200,
+    "before_base_id_reads": 160800
+  }
+}

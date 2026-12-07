@@ -1,26 +1,31 @@
-PY=python3
-VENV=.venv
+UV ?= uv
 
-.PHONY: venv lint test capture validate playback
+.PHONY: sync lint test build capture validate playback examples pacer
 
-venv:
-	$(PY) -m venv $(VENV)
-	. $(VENV)/bin/activate; python -m pip install --upgrade pip ruff pytest
+sync:
+	$(UV) sync --locked
 
 lint:
-	. $(VENV)/bin/activate; PYTHONPATH=src ruff check src scripts tests
+	$(UV) run --no-sync ruff check src scripts tests
 
 test:
-	. $(VENV)/bin/activate; PYTHONPATH=src pytest -q
+	$(UV) run --no-sync pytest
+
+build:
+	$(UV) build
+	npm run build
 
 capture:
-	. $(VENV)/bin/activate; PYTHONPATH=src $(PY) scripts/capture_pipeline.py --capture auto --out out.maus.json --verbose
+	$(UV) run --no-sync python scripts/capture_pipeline.py --capture real --out out.maus.json
 
 validate:
-	. $(VENV)/bin/activate; PYTHONPATH=src $(PY) scripts/maus_validate.py out.maus.json --verbose
+	$(UV) run --no-sync python scripts/maus_validate.py out.maus.json
 
 playback:
-	. $(VENV)/bin/activate; PYTHONPATH=src $(PY) scripts/maus_playback.py out.maus.json --speed 1.0 --verbose
+	$(UV) run --no-sync python scripts/maus_playback.py out.maus.json
 
 examples:
-	. $(VENV)/bin/activate; PYTHONPATH=src $(PY) scripts/capture_pipeline.py --capture stub --out examples/out.maus.json --verbose
+	$(UV) run --no-sync python scripts/capture_pipeline.py --capture stub --out examples/out.maus.json
+
+pacer:
+	$(UV) run --no-sync python scripts/pacer.py validate

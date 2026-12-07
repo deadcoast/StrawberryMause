@@ -1,0 +1,14 @@
+{
+  "events": 40000,
+  "file_bytes": 4453210,
+  "retained_bytes": 683376,
+  "peak_bytes": 1295864,
+  "events_type": "PackedEvents",
+  "scope": "isolated Python allocations inside load_session; source file already exists",
+  "source_sha256": {
+    "src/maus/application/session_reader.py": "598e502c4f40d1eaebee03711cdfb3e90dc987e91e576fbe64483d475eeebce9",
+    "src/maus/application/storage.py": "2425ed2d868e14c0d568b9fb7bc40e9e152331a60d6b9b2c99e16f2cd31be7a7",
+    "src/maus/domain/session.py": "9e783f2db81d7407e4d4cf70103641a888189a23409774fcf6f129e83d488181",
+    "src/maus/domain/packed.py": "d2226450ee9e82a311b4d2e467bb2337e32ae8bc24183ff92f385a253d224a24"
+  }
+}

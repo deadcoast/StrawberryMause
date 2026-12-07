@@ -1,0 +1,7 @@
+{
+  "same_checkout_two_output_directories": true,
+  "dll_sha256": "ae7d0489cb95a3906c4fb757f592bf72dc423b648b88995084740a5a936cd402",
+  "native_windows_created": false,
+  "input_dispatched": false,
+  "scope": "Byte equality in this checkout and installed toolchain; not a cross-path or cross-toolchain reproducibility claim."
+}

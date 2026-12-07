@@ -1,0 +1,3 @@
+win32_host.cpp
+C:\Users\ryanf\github\_new\StrawberryMause\scripts\native\win32_host.cpp(191): error C3313: 'result': variable cannot have the type 'void'
+C:\Users\ryanf\github\_new\StrawberryMause\scripts\native\win32_host.cpp(192): error C3536: 'result': cannot be used before it is initialized

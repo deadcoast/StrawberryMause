@@ -1,0 +1,47 @@
+{
+  "compiler": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+  "compiler_version": "14.44.35207",
+  "sdk": "10.0.26100.0",
+  "compile_only": true,
+  "results": [
+    {
+      "language": "cpp",
+      "arguments": [
+        "/nologo",
+        "/c",
+        "/W4",
+        "/WX",
+        "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207/include",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10/Include/10.0.26100.0/ucrt",
+        "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\scripts\\native\\abi_layout_probe.cpp",
+        "/FoC:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.artifacts\\native\\abi/abi-cpp.obj",
+        "/TP",
+        "/std:c++17"
+      ],
+      "exit_code": 0
+    },
+    {
+      "language": "c",
+      "arguments": [
+        "/nologo",
+        "/c",
+        "/W4",
+        "/WX",
+        "/IC:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207/include",
+        "/IC:\\Program Files (x86)\\Windows Kits\\10/Include/10.0.26100.0/ucrt",
+        "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\scripts\\native\\abi_layout_probe.cpp",
+        "/FoC:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.artifacts\\native\\abi/abi-c.obj",
+        "/TC",
+        "/std:c11"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "scripts/native/abi_layout_probe.cpp": "27c735bfa08a6b361c67e16ba022d355e57d70be624e4f77074be35230e57e89",
+    "src/maus/native/windows/abi.h": "5ee8c4c7d1aa2c075b103303a2d8bf6dd8194ee4070a0ab9c42cff167e1ac23c",
+    "scripts/native/build_abi_probe.ps1": "6592d3ead23008947440cf58b93098146ec5cb4803a91b5c9f5884d6aec99417",
+    ".artifacts/native/abi/ctypes-layout.inc": "676937428a20a3e4f374bd5504a1b073d4b7fa4a5882456373c7cdcf25f15396",
+    "scripts/native/abi_layout_probe.py": "9da15e649dbf6ad6f18b23cb2513529c33011efeb1a0f2710fe63a594caafc20"
+  }
+}

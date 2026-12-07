@@ -1,0 +1,86 @@
+{
+  "scope": "Pure Python tracemalloc after prebuilding both packed sources; not RSS/hour/native acceptance",
+  "source_hashes": {
+    "src\\maus\\domain\\timeline.py": "e9303dba717996dce9ec7d59eeddbd03e5c6bbae90acd07958262489f92f63b0",
+    "src\\maus\\domain\\conflicts.py": "91fb45d0352fedf748483005877952158d22f0c6af1a75ca2f6ecc59e4efb34f"
+  },
+  "source_events_each": 40000,
+  "results": [
+    {
+      "label": "packed_merge_40k_into_40k_append",
+      "retained_bytes": 6320888,
+      "peak_bytes": 8313026,
+      "elapsed_seconds": 6.620437100005802,
+      "output_events": 80000,
+      "id_map_entries": 40000
+    },
+    {
+      "label": "packed_keep_all_proposal_40k_into_40k_append",
+      "retained_bytes": 2262594,
+      "peak_bytes": 8312460,
+      "elapsed_seconds": 7.549936900031753,
+      "output_events": 80000,
+      "diagnostics": 0
+    }
+  ],
+  "staging": {
+    "changes_type": "generator",
+    "changes_count": null,
+    "retained_bytes_before_commit": 5530,
+    "peak_bytes_before_commit": 5536,
+    "top_staging_allocations": [
+      {
+        "location": "C:\\Python313\\Lib\\contextlib.py:486",
+        "bytes": 760,
+        "allocations": 2
+      },
+      {
+        "location": "C:\\Python313\\Lib\\unittest\\mock.py:1703",
+        "bytes": 560,
+        "allocations": 3
+      },
+      {
+        "location": "C:\\Python313\\Lib\\dataclasses.py:1596",
+        "bytes": 400,
+        "allocations": 5
+      },
+      {
+        "location": "C:\\Python313\\Lib\\unittest\\mock.py:1608",
+        "bytes": 328,
+        "allocations": 1
+      },
+      {
+        "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src\\maus\\domain\\timeline.py:324",
+        "bytes": 312,
+        "allocations": 1
+      },
+      {
+        "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.artifacts\\source-transforms\\merge_allocations_after.py:80",
+        "bytes": 312,
+        "allocations": 1
+      },
+      {
+        "location": "C:\\Python313\\Lib\\dataclasses.py:1630",
+        "bytes": 304,
+        "allocations": 4
+      },
+      {
+        "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src\\maus\\domain\\timeline.py:346",
+        "bytes": 288,
+        "allocations": 1
+      }
+    ]
+  },
+  "tuple_membership_work": [
+    {
+      "base_events": 100,
+      "incoming_events": 100,
+      "identifier_comparisons": 0
+    },
+    {
+      "base_events": 200,
+      "incoming_events": 200,
+      "identifier_comparisons": 0
+    }
+  ]
+}

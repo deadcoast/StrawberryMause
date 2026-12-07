@@ -1,0 +1,141 @@
+{
+  "renderer": "opengl",
+  "qt_version": "6.11.2",
+  "verified_at": "2026-09-14T14:24:19.815106+00:00",
+  "memory": {
+    "before_app": {
+      "working_set_bytes": 41975808,
+      "peak_working_set_bytes": 41975808,
+      "private_bytes": 26103808
+    },
+    "before_overlay": {
+      "working_set_bytes": 54657024,
+      "peak_working_set_bytes": 54657024,
+      "private_bytes": 27799552
+    },
+    "after_renderer_import_and_creation": {
+      "working_set_bytes": 57270272,
+      "peak_working_set_bytes": 57270272,
+      "private_bytes": 28426240
+    },
+    "after_30_paints": {
+      "working_set_bytes": 153272320,
+      "peak_working_set_bytes": 153272320,
+      "private_bytes": 144195584
+    },
+    "after_four_byte_pixel_diagnostics": {
+      "working_set_bytes": 155561984,
+      "peak_working_set_bytes": 155561984,
+      "private_bytes": 146296832
+    },
+    "after_preview": {
+      "working_set_bytes": 156528640,
+      "peak_working_set_bytes": 156528640,
+      "private_bytes": 146878464
+    }
+  },
+  "paint_count": 31,
+  "elapsed_seconds": 0.6062519000261091,
+  "geometry": [
+    0,
+    0,
+    2560,
+    1440
+  ],
+  "logical_screen": [
+    0,
+    0,
+    2560,
+    1440
+  ],
+  "device_pixel_ratio": 1.0,
+  "gl": {
+    "vendor": "NVIDIA Corporation",
+    "renderer": "NVIDIA GeForce RTX 5090/PCIe/SSE2",
+    "version": "4.6.0 NVIDIA 616.64",
+    "alpha_bits": 8,
+    "framebuffer": 0,
+    "context_valid": true
+  },
+  "framebuffer_rgba": {
+    "blank": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "half_alpha": [
+      120,
+      20,
+      30,
+      128
+    ],
+    "opaque": [
+      40,
+      220,
+      80,
+      255
+    ]
+  },
+  "compositor_samples": {
+    "blank": {
+      "physical_point": [
+        153,
+        153
+      ],
+      "get_pixel_valid": false,
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "hit_underlay": true
+    },
+    "half_alpha": {
+      "physical_point": [
+        220,
+        220
+      ],
+      "get_pixel_valid": false,
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "hit_underlay": true
+    },
+    "opaque": {
+      "physical_point": [
+        360,
+        220
+      ],
+      "get_pixel_valid": false,
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "hit_underlay": true
+    }
+  },
+  "gates": {
+    "all_samples_pass_input": true,
+    "transparent_background": false,
+    "half_alpha_composited": false,
+    "opaque_node_visible": false,
+    "screen_pixel_reads_valid": false
+  },
+  "source_sha256": {
+    "scripts\\opengl_overlay_poc.py": "3180a59fa06997b739af558e94b14e9ef57cd106e6475631dd135a29670ee307",
+    "pyproject.toml": "3514364645baefebd968a3df39842e3a94119f289e0ff1abcc19ba954a477e5c",
+    "uv.lock": "ce92bee1f1000c36b9edb0f3160599f94376b4ba48f7df5e233a90a1823eb50f"
+  },
+  "source_stable": true,
+  "preview": ".PACER\\evidence\\opengl-overlay-poc-opengl.png",
+  "limitations": [
+    "Standalone renderer POC, not full application acceptance",
+    "No mouse, key, focus or capture input is injected",
+    "GPU memory is not measured; process working set is not adjusted",
+    "Frame count is not a latency or sustained-rate benchmark"
+  ]
+}

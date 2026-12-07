@@ -1,0 +1,58 @@
+{
+  "sent": 750,
+  "hooked": 750,
+  "recorded": 823,
+  "painted": 750,
+  "missing_hook_coordinates": [],
+  "missing_paint_coordinates": [],
+  "observed_capture_hz": 150.04587717801408,
+  "send_to_paint_ms": {
+    "count": 750,
+    "max": 29.4987,
+    "p50": 13.2496,
+    "p95": 25.5441,
+    "p99": 27.8431
+  },
+  "callback_to_paint_ms": {
+    "count": 750,
+    "max": 24.0743,
+    "p50": 10.617,
+    "p95": 21.1226,
+    "p99": 22.6443
+  },
+  "capture_cpu_percent_one_core": 88.45074106973485,
+  "process_cpu_seconds": 4.4375,
+  "measured_wall_seconds": 5.016916699998546,
+  "gates": {
+    "complete_delivery": false,
+    "sustained_120hz": false,
+    "cpu_under_5_percent": false,
+    "send_to_paint_under_10ms": false
+  },
+  "verified_at": "2026-09-14T12:08:45.419610+00:00",
+  "source_sha256": {
+    "scripts/native_performance.py": "f6dadd8dfba7a65a088f00c786c6921d63ac70e0ce0e79d0d6da4902924a5da5",
+    "src/maus/platforms/windows.py": "dd57cc580abbc911483013d825c1d623dc419cb90136e8f24dea25fd179b4aa8",
+    "src/maus/application/recording.py": "8faab5f1f6062bcbe63ce34049a94a17614ce76e0a27bbf0fcb58c3457dc46c5",
+    "src/maus/application/recording_control.py": "d1a089929c5bc205d1da4ce40ca297c6bfa5e91928fc74fd4527c31a2804f846",
+    "src/maus/domain/capture.py": "d2232bdd05d50d335f441fafee9bda5e0b6163e369b97d3b763169664e019027",
+    "src/maus/domain/packed.py": "c6b034ab61600d91c1fbe26bb21ce27e76f8cd540e973f13c9529e18ecdd3d7c",
+    "src/maus/domain/session.py": "efb1dbc5efaa93fad3fc09d955c52b2512f1931e6a3c28f9c777cdfd0a91c566",
+    "src/maus/ui/timeline.py": "be855b0e108348ded032d69da219accb6067a3d19078e26b0ba6ab043c0668d9",
+    "src/maus/ui/event_index.py": "740fb0aeba88dffeaf72ef0900cd3bf110f82315419a0d5ca3b203de96b1d34d",
+    "src/maus/ui/theme.py": "86354320f4a55602bdf9940e9a1064942d34eb06ad25258e6cf7d10860d7b331"
+  },
+  "source_stable": true,
+  "requested_rate_hz": 150,
+  "requested_duration_seconds": 5,
+  "limitations": [
+    "Programmatic Windows SendInput, not physical-device timing",
+    "PaintEvent completion, not compositor or physical pixel latency",
+    "Hook/recording/TimelineView process; excludes child stimulus CPU",
+    "Short sustained trial; separate one-hour memory evidence required",
+    "No macOS native performance evidence"
+  ],
+  "pointer_restored": true,
+  "capture_worker_stopped": true,
+  "hook_removed": true
+}

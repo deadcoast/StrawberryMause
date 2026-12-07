@@ -1,0 +1,23 @@
+{
+  "scope": "Python allocations inside select or shift of all40000 events; packed input and requested IDs prebuilt; no process-memory or runtime-performance claim.",
+  "source_sha256": "e9303dba717996dce9ec7d59eeddbd03e5c6bbae90acd07958262489f92f63b0",
+  "source": "src/maus/domain/timeline.py",
+  "preserved_source": ".artifacts/source-transforms/batch-timeline-before.py",
+  "event_count": 40000,
+  "results": [
+    {
+      "operation": "select",
+      "retained_bytes": 5296573,
+      "peak_bytes": 15938293,
+      "output_events": 40000,
+      "selection_count": 40000
+    },
+    {
+      "operation": "shift_all",
+      "retained_bytes": 1206421,
+      "peak_bytes": 22360483,
+      "output_events": 40000,
+      "selection_count": 0
+    }
+  ]
+}

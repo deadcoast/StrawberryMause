@@ -1,0 +1,37 @@
+{
+  "scope": "Python Windows workflow/controller/presenter/dialog continuations with inert bridge and temporary local files; no desktop/native input/macOS execution",
+  "baseline": {
+    "path": ".artifacts/source-transforms/pac045-workflows-before.py",
+    "sha256": "c33e08be8faf9250ae66a438bf06a64bf506e9a12368c09b1c874c9042b86c29",
+    "reproduction": "Incoming event uses existing shared ID; aligned preview reports UUID2 collision; acceptance recalculates UUID3 during validation and UUID4 during application. Accepted candidate differs from displayed UUID2 proposal.",
+    "corrected_red": "4 failed, 4 passed in test_merge_proposal_review.py",
+    "red_output": ".artifacts/source-transforms/pac045-red.xml",
+    "initial_harness_correction": "Busy workflow refusal is published through presenter.status, not presenter.error. Corrected assertion before preserved RED run; corrected run then fails the intended exact-proposal retry assertion."
+  },
+  "correction": "Keep one successful proposal keyed by copied scalar form values inside immutable base/incoming closure. Same-value validation and acceptance reuse candidate; failed inputs preserve prior successful cache; different successful values replace it. Existing current-session apply and controller idle checks retained.",
+  "validation": {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_merge_proposal_review.py tests/test_native_workflows.py tests/test_native_dialogs.py -m 'not native' -q -o addopts= --tb=short --junitxml=.artifacts/source-transforms/pac045-green.xml",
+    "passed": 48,
+    "native_deselected": 1,
+    "new_inert_cases": 8,
+    "new_scope": "Exact displayed remapped ID/diagnostic/candidate and computation count; changed values; caller dictionary mutation; invalid negative placement and retry; picker/form cancellation; stale edit/identical document replacement; busy acceptance and idle retry; source bytes and one undo.",
+    "static": "Ruff check, Ruff format check and Pyright passed on both changed files"
+  },
+  "bounded_refutations": {
+    "stale_document": "Actual NativePresenter session publication closes outstanding merge dialogs on edits and even equal-value file reopen; later reply cannot edit.",
+    "busy": "Held playback startup does not publish preview but controller.edit rejects acceptance without mutating editor/history; idle retry applies original reviewed candidate.",
+    "cancellation": "Picker and proposal cancellation leave document, source bytes and history untouched.",
+    "valid_alignment_probes": [
+      {"placement": "append", "incoming_first_ms": 50, "base_duration_ms": 100, "incoming_duration_ms": 300, "result_first_incoming_ms": 150, "result_duration_ms": 400},
+      {"placement": "starts", "incoming_first_ms": 50, "base_duration_ms": 100, "incoming_duration_ms": 300, "result_first_incoming_ms": 50, "result_duration_ms": 300},
+      {"placement": "anchors", "source_anchor_ms": 50, "target_anchor_ms": 20, "result_first_incoming_ms": 20, "result_duration_ms": 270},
+      {"placement": "anchors", "source_anchor_ms": 20, "target_anchor_ms": 80, "result_first_incoming_ms": 110, "result_duration_ms": 360}
+    ],
+    "alignment_scope": "Four additional pure NativeWorkflows/controller probes preserve source bytes and restore original session with one undo; these are separate from the 48 pytest cases."
+  },
+  "separate_supported_finding": "PAC046 root owns controller playhead normalization after duration-shrinking undo; exact inert repro and output saved in merge_default_position_probe.py and merge_default_position_red.json.",
+  "source_sha256": {
+    "src/maus/ui/windows/workflows.py": "37fbf5d742b2b8d393e52d8bb563cbe8d0c0cd1cd57cab61cbeb379a910d1a62",
+    "tests/test_merge_proposal_review.py": "3e8b578adb5380901854120951cd22f8c03d9e82564ebcd34ff92901d2fe67d3"
+  }
+}

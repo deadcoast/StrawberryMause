@@ -1,0 +1,111 @@
+{
+  "count": 40000,
+  "scope": "Traced Python allocations for simple plugin transforms; preconstructed source excluded; no native or desktop runtime",
+  "source_sha256": "ec74ed5ba86cdbb1d68b10643e9338801d067f7f6110f03f7da0404c8b7ff9f7",
+  "results": [
+    {
+      "implementation": "prior_tuple_algorithm",
+      "operation": "mirror_x",
+      "factor": null,
+      "hook": "post_capture",
+      "retained_bytes": 11199468,
+      "peak_bytes": 13821580,
+      "result_events": "tuple",
+      "equal_to_source": false,
+      "same_session_object": false,
+      "adopted_events": "tuple",
+      "undo_redo_verified": true
+    },
+    {
+      "implementation": "current",
+      "operation": "mirror_x",
+      "factor": null,
+      "hook": "post_capture",
+      "retained_bytes": 1209522,
+      "peak_bytes": 2096419,
+      "result_events": "PackedEvents",
+      "equal_to_source": false,
+      "same_session_object": false,
+      "adopted_events": "PackedEvents",
+      "undo_redo_verified": true
+    },
+    {
+      "implementation": "prior_tuple_algorithm",
+      "operation": "mirror_y",
+      "factor": null,
+      "hook": "pre_playback",
+      "retained_bytes": 11198586,
+      "peak_bytes": 13820698,
+      "result_events": "tuple",
+      "equal_to_source": false,
+      "same_session_object": false,
+      "adopted_events": "tuple",
+      "undo_redo_verified": true
+    },
+    {
+      "implementation": "current",
+      "operation": "mirror_y",
+      "factor": null,
+      "hook": "pre_playback",
+      "retained_bytes": 1209244,
+      "peak_bytes": 2096590,
+      "result_events": "PackedEvents",
+      "equal_to_source": false,
+      "same_session_object": false,
+      "adopted_events": "PackedEvents",
+      "undo_redo_verified": true
+    },
+    {
+      "implementation": "prior_tuple_algorithm",
+      "operation": "time_scale",
+      "factor": 2,
+      "hook": "pre_playback",
+      "retained_bytes": 11190442,
+      "peak_bytes": 13812554,
+      "result_events": "tuple",
+      "equal_to_source": false,
+      "same_session_object": false,
+      "adopted_events": "tuple",
+      "undo_redo_verified": true
+    },
+    {
+      "implementation": "current",
+      "operation": "time_scale",
+      "factor": 2,
+      "hook": "pre_playback",
+      "retained_bytes": 1189382,
+      "peak_bytes": 2092489,
+      "result_events": "PackedEvents",
+      "equal_to_source": false,
+      "same_session_object": false,
+      "adopted_events": "PackedEvents",
+      "undo_redo_verified": true
+    },
+    {
+      "implementation": "prior_tuple_algorithm",
+      "operation": "time_scale",
+      "factor": 1,
+      "hook": "pre_playback",
+      "retained_bytes": 11198666,
+      "peak_bytes": 13820778,
+      "result_events": "tuple",
+      "equal_to_source": true,
+      "same_session_object": false,
+      "adopted_events": "PackedEvents",
+      "undo_redo_verified": false
+    },
+    {
+      "implementation": "current",
+      "operation": "time_scale",
+      "factor": 1,
+      "hook": "pre_playback",
+      "retained_bytes": 142496,
+      "peak_bytes": 2092473,
+      "result_events": "PackedEvents",
+      "equal_to_source": true,
+      "same_session_object": true,
+      "adopted_events": "PackedEvents",
+      "undo_redo_verified": false
+    }
+  ]
+}

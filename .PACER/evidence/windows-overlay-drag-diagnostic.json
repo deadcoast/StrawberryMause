@@ -1,0 +1,657 @@
+{
+  "verified_at": "2026-09-14T14:19:54.237292+00:00",
+  "pid": 73116,
+  "trial_nonce": "c55f0f178fc085a117a0d2d1a94344ea",
+  "source_sha256": {
+    "scripts/native_overlay_check.py": "4dab05e639829f5c7a2b74548d76a259611e9665480ee71b45373de6cbe586ae",
+    "pyproject.toml": "3514364645baefebd968a3df39842e3a94119f289e0ff1abcc19ba954a477e5c",
+    "uv.lock": "ce92bee1f1000c36b9edb0f3160599f94376b4ba48f7df5e233a90a1823eb50f",
+    "src/maus/__init__.py": "8d256c17ba8374f3443ae14944dbcb94b80b42e2d18d6f809cd2114917a3e0cb",
+    "src/maus/__main__.py": "4399e3251fc710e37923d204a6d69df49a0a2b6b5eb7478befdaed971a478ed5",
+    "src/maus/application/__init__.py": "77904ba2f9e84203c3274b76c36f0e556e86fcea2f775e4a11d8a79fab954bf6",
+    "src/maus/application/controller.py": "a0c41ff269f5ba37bd38e3d384a9272e1d677d87e2a9ac3da4480521c64f6270",
+    "src/maus/application/export.py": "0c6d5a4c43cd00d92201549b8b1799315a0637af17e16df29c694e9cb3b445ad",
+    "src/maus/application/extensions.py": "2701efbe2ac7614b332e6333ebab9e9fabf0f99ef5d6008e663fa705e079b401",
+    "src/maus/application/integrity.py": "934e0e1048923cb1d6a6235760ea6e33c30710dfd97ba00846a5bf96909e362a",
+    "src/maus/application/playback.py": "c1c72573756d03bb9ede5b2fb6adeabf724c6ce31c96b1b44bf2eb56f2526a3f",
+    "src/maus/application/recording.py": "8faab5f1f6062bcbe63ce34049a94a17614ce76e0a27bbf0fcb58c3457dc46c5",
+    "src/maus/application/recording_control.py": "d1a089929c5bc205d1da4ce40ca297c6bfa5e91928fc74fd4527c31a2804f846",
+    "src/maus/application/recording_journal.py": "80bda7e7a7f4405af6c37f978af603514a2bb4899e83eae535f6f42554491808",
+    "src/maus/application/storage.py": "f573989e583e393446d78204255e6c9f045d3db01251c41988f9a51139f12ff8",
+    "src/maus/application/video.py": "eebd651a99ca1dc4d0c3fdcb629f194437090c68eabc7dfba600a18bf7fe1a00",
+    "src/maus/cli.py": "a2dc4db2ae1ade0bbc7730d54e4a13d3d214787170e3168b3ba209c3b9d265b3",
+    "src/maus/domain/__init__.py": "fd410fe3b4d59caebc5836858568014dc632d28a6c58af6ca5324f4d92b5d1c6",
+    "src/maus/domain/capture.py": "d2232bdd05d50d335f441fafee9bda5e0b6163e369b97d3b763169664e019027",
+    "src/maus/domain/conflicts.py": "ea70845e0e561bd15f543ed3860079873170460c450affe84af78ad2e15062c1",
+    "src/maus/domain/geometry.py": "a5290bbe1ed3e28f540fb6ff4e2cd544bc3856aac5c2f1f2defabf0070a8d76f",
+    "src/maus/domain/packed.py": "1e7e099e473a90a0f0f97a221b286fb7270f4d95b25bbc909c7c52f399a93f59",
+    "src/maus/domain/patterns.py": "008acbd0070075f49cb1c34b00ac3fbba88ab4975e62b57faf74ae459a4cc1f9",
+    "src/maus/domain/session.py": "efb1dbc5efaa93fad3fc09d955c52b2512f1931e6a3c28f9c777cdfd0a91c566",
+    "src/maus/domain/timeline.py": "9f0b5ebbe12750884654e111fd129279ef7e20275e122c4e66b7d7e76c01dd67",
+    "src/maus/platforms/__init__.py": "99fb18b07bb7932af30ea501b7a920b668bbc9901ec44c71c5d57ede8759b9a1",
+    "src/maus/platforms/base.py": "1bdf2fc2827d17443ea5c9f5fa7f68b341b407e343eaa1885de75c06591740cb",
+    "src/maus/platforms/macos.py": "40c0d77e461ee249117bfeac7952c05368410cfc5a92b5e5043434be0aa6f692",
+    "src/maus/platforms/windows.py": "dd57cc580abbc911483013d825c1d623dc419cb90136e8f24dea25fd179b4aa8",
+    "src/maus/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/maus/python/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/maus/python/analysis/ast_diff.py": "face4f5f06d7782c93dde6698b6947a0d302a9235766e3f426656d4c6e07741a",
+    "src/maus/python/analysis/bayesian_extractor.py": "3f037542d38e56a452b95b3ed14113e7d90d76b69cf945eac2dde6e6204ea3e9",
+    "src/maus/python/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/maus/python/core/event_pipeline.py": "d59001f96f92e10c8887f862fc6b02e5dfcc0316982f0973f2c2f425d581cc8d",
+    "src/maus/python/core/mathematic_grid.py": "f7f7726451cd714a58065658c6cfdd4a5a61b0e25f8f708d243ad16e22233c38",
+    "src/maus/python/core/maus_data_map.py": "91c04176729d30e40e85ad1dd431f9ee1686f0473e2ae7c2c5d1761501dc31e3",
+    "src/maus/python/core/neural_symbolic_reasoner.py": "a35e324018311c2c04056974b69a9448e0608591388a2cb2da1f7247abdb0e5c",
+    "src/maus/python/core/semantic_config.py": "3048313f983eaf4abe87bd5c3e9b7b3e61955a5721bc7618d27dfb4557fb6b54",
+    "src/maus/python/platform/macos_capture.py": "8e278f31db8a635a918e24638fc5c8dd5b781fb8a13218d5a9372f851b46aac9",
+    "src/maus/ui/__init__.py": "e4a9dbe287e30615344dc7c64d2ad71a66704a1f3ee1effa1c1717e44bc748e4",
+    "src/maus/ui/app.py": "af46d4acb0d35647d93df12153fdefdc41d51edad4cd12e4feb47d5f34a6b620",
+    "src/maus/ui/event_index.py": "740fb0aeba88dffeaf72ef0900cd3bf110f82315419a0d5ca3b203de96b1d34d",
+    "src/maus/ui/extensions.py": "7b3ae429b7896c1e474372815bfb200e5123fcd8c9c568b8c4f0b175742270e8",
+    "src/maus/ui/merge.py": "4e425dc70205304c23a65bacf886ab05dbf6680317a2b9798f18e48f26bc0894",
+    "src/maus/ui/overlay.py": "14a12e29da49ac3b8f1769c2747a3c976779cccd445fdadb8b4145f1f28fcfe5",
+    "src/maus/ui/recovery.py": "3dccb023fdd48328be2ee55d5efac6a54ed581ca068c56579b592f1c94dc5857",
+    "src/maus/ui/session_details.py": "e112df87a3bda94513a2a0f28fb2f3959ee5c98357b338d81b9053d59b649f4d",
+    "src/maus/ui/theme.py": "8261a925fc991e6f5c3c663f0926f7f4ff2b8bfac215ab7d3f4261b4e79b2ac8",
+    "src/maus/ui/timeline.py": "8222aa112a7855016253ca95771a578f1c39a2ee1594427f31e4de2ddf109bf1",
+    "src/maus/ui/window.py": "7dc52fc6e45a5d8f7b567d818f8016f8daa6efd671d5e4975fbfe14e844f2028"
+  },
+  "monitors": [
+    {
+      "qt_name": "MPG271QX OLED",
+      "qt_dpr": 1.0,
+      "qt_geometry": [
+        0,
+        0,
+        2560,
+        1440
+      ],
+      "native_identifier": "\\\\.\\DISPLAY2",
+      "native_spec": {
+        "width": 2560,
+        "height": 1440,
+        "origin_x": 0,
+        "origin_y": 0,
+        "coordinate_space": "physical-pixels"
+      },
+      "overlay_get_window_rect": {
+        "width": 2560,
+        "height": 1440,
+        "origin_x": 0,
+        "origin_y": 0,
+        "coordinate_space": "physical-pixels"
+      },
+      "aligned": true,
+      "projection_matches": true
+    },
+    {
+      "qt_name": "VG259QM",
+      "qt_dpr": 1.0,
+      "qt_geometry": [
+        2560,
+        0,
+        1920,
+        1080
+      ],
+      "native_identifier": "\\\\.\\DISPLAY1",
+      "native_spec": {
+        "width": 1920,
+        "height": 1080,
+        "origin_x": 2560,
+        "origin_y": 0,
+        "coordinate_space": "physical-pixels"
+      },
+      "overlay_get_window_rect": {
+        "width": 1920,
+        "height": 1080,
+        "origin_x": 2560,
+        "origin_y": 0,
+        "coordinate_space": "physical-pixels"
+      },
+      "aligned": true,
+      "projection_matches": true
+    }
+  ],
+  "hits": [
+    {
+      "hwnd": 3083310,
+      "root_hwnd": 3083310,
+      "owner_pid": 73116,
+      "title": "Maus owned target c55f0f178fc085a117a0d2d1a94344ea",
+      "physical_point": [
+        200,
+        200
+      ],
+      "mode": "record",
+      "point": "press_center",
+      "expected_hwnd": 3083310,
+      "visual_alpha": 191,
+      "matched": true
+    },
+    {
+      "hwnd": 3083310,
+      "root_hwnd": 3083310,
+      "owner_pid": 73116,
+      "title": "Maus owned target c55f0f178fc085a117a0d2d1a94344ea",
+      "physical_point": [
+        209,
+        200
+      ],
+      "mode": "record",
+      "point": "press_halo",
+      "expected_hwnd": 3083310,
+      "visual_alpha": 48,
+      "matched": true
+    },
+    {
+      "hwnd": 3083310,
+      "root_hwnd": 3083310,
+      "owner_pid": 73116,
+      "title": "Maus owned target c55f0f178fc085a117a0d2d1a94344ea",
+      "physical_point": [
+        400,
+        200
+      ],
+      "mode": "record",
+      "point": "release_center",
+      "expected_hwnd": 3083310,
+      "visual_alpha": 0,
+      "matched": true
+    },
+    {
+      "hwnd": 3083310,
+      "root_hwnd": 3083310,
+      "owner_pid": 73116,
+      "title": "Maus owned target c55f0f178fc085a117a0d2d1a94344ea",
+      "physical_point": [
+        132,
+        132
+      ],
+      "mode": "record",
+      "point": "grid_dot",
+      "expected_hwnd": 3083310,
+      "visual_alpha": 22,
+      "matched": true
+    },
+    {
+      "hwnd": 3083310,
+      "root_hwnd": 3083310,
+      "owner_pid": 73116,
+      "title": "Maus owned target c55f0f178fc085a117a0d2d1a94344ea",
+      "physical_point": [
+        221,
+        200
+      ],
+      "mode": "record",
+      "point": "path",
+      "expected_hwnd": 3083310,
+      "visual_alpha": 96,
+      "matched": true
+    },
+    {
+      "hwnd": 3083310,
+      "root_hwnd": 3083310,
+      "owner_pid": 73116,
+      "title": "Maus owned target c55f0f178fc085a117a0d2d1a94344ea",
+      "physical_point": [
+        120,
+        120
+      ],
+      "mode": "record",
+      "point": "empty",
+      "expected_hwnd": 3083310,
+      "visual_alpha": 0,
+      "matched": true
+    },
+    {
+      "hwnd": 3083310,
+      "root_hwnd": 3083310,
+      "owner_pid": 73116,
+      "title": "Maus owned target c55f0f178fc085a117a0d2d1a94344ea",
+      "physical_point": [
+        220,
+        200
+      ],
+      "mode": "record",
+      "point": "outside_halo",
+      "expected_hwnd": 3083310,
+      "visual_alpha": 0,
+      "matched": true
+    },
+    {
+      "hwnd": 3737428,
+      "root_hwnd": 3737428,
+      "owner_pid": 73116,
+      "title": "Maus node hit surface c55f0f178fc085a117a0d2d1a94344ea",
+      "physical_point": [
+        200,
+        200
+      ],
+      "mode": "edit",
+      "point": "press_center",
+      "expected_hwnd": 3737428,
+      "visual_alpha": 191,
+      "matched": true
+    },
+    {
+      "hwnd": 3737428,
+      "root_hwnd": 3737428,
+      "owner_pid": 73116,
+      "title": "Maus node hit surface c55f0f178fc085a117a0d2d1a94344ea",
+      "physical_point": [
+        209,
+        200
+      ],
+      "mode": "edit",
+      "point": "press_halo",
+      "expected_hwnd": 3737428,
+      "visual_alpha": 48,
+      "matched": true
+    },
+    {
+      "hwnd": 3737428,
+      "root_hwnd": 3737428,
+      "owner_pid": 73116,
+      "title": "Maus node hit surface c55f0f178fc085a117a0d2d1a94344ea",
+      "physical_point": [
+        400,
+        200
+      ],
+      "mode": "edit",
+      "point": "release_center",
+      "expected_hwnd": 3737428,
+      "visual_alpha": 0,
+      "matched": true
+    },
+    {
+      "hwnd": 3083310,
+      "root_hwnd": 3083310,
+      "owner_pid": 73116,
+      "title": "Maus owned target c55f0f178fc085a117a0d2d1a94344ea",
+      "physical_point": [
+        132,
+        132
+      ],
+      "mode": "edit",
+      "point": "grid_dot",
+      "expected_hwnd": 3083310,
+      "visual_alpha": 22,
+      "matched": true
+    },
+    {
+      "hwnd": 3083310,
+      "root_hwnd": 3083310,
+      "owner_pid": 73116,
+      "title": "Maus owned target c55f0f178fc085a117a0d2d1a94344ea",
+      "physical_point": [
+        221,
+        200
+      ],
+      "mode": "edit",
+      "point": "path",
+      "expected_hwnd": 3083310,
+      "visual_alpha": 96,
+      "matched": true
+    },
+    {
+      "hwnd": 3083310,
+      "root_hwnd": 3083310,
+      "owner_pid": 73116,
+      "title": "Maus owned target c55f0f178fc085a117a0d2d1a94344ea",
+      "physical_point": [
+        120,
+        120
+      ],
+      "mode": "edit",
+      "point": "empty",
+      "expected_hwnd": 3083310,
+      "visual_alpha": 0,
+      "matched": true
+    },
+    {
+      "hwnd": 3083310,
+      "root_hwnd": 3083310,
+      "owner_pid": 73116,
+      "title": "Maus owned target c55f0f178fc085a117a0d2d1a94344ea",
+      "physical_point": [
+        220,
+        200
+      ],
+      "mode": "edit",
+      "point": "outside_halo",
+      "expected_hwnd": 3083310,
+      "visual_alpha": 0,
+      "matched": true
+    }
+  ],
+  "native_monitor_count": 2,
+  "native_monitor_identifiers": [
+    "\\\\.\\DISPLAY1",
+    "\\\\.\\DISPLAY2"
+  ],
+  "stimulus_requested": true,
+  "limitations": [
+    "WindowFromPoint is native hit evidence, not a physical click.",
+    "No performance or assistive-technology claim.",
+    "Actual mixed-DPI hardware was not available.",
+    "Actual negative-origin hardware was not available."
+  ],
+  "stimulus": {
+    "native_packet_nonce": 954866157,
+    "packets": [
+      {
+        "flags": 57347,
+        "dx": 5858,
+        "dy": 9124,
+        "nonce": 954866157,
+        "accepted": true,
+        "sent_at_ns": 297674108701700
+      },
+      {
+        "flags": 57345,
+        "dx": 6443,
+        "dy": 10945,
+        "nonce": 954866157,
+        "accepted": true,
+        "sent_at_ns": 297674155756700
+      },
+      {
+        "flags": 57349,
+        "dx": 6443,
+        "dy": 10945,
+        "nonce": 954866157,
+        "accepted": true,
+        "sent_at_ns": 297674198753400
+      }
+    ],
+    "qt_events": [
+      {
+        "event": "WindowActivate",
+        "hwnd": 3737428,
+        "title": "Maus node hit surface c55f0f178fc085a117a0d2d1a94344ea",
+        "observed_at_ns": 297674120831100
+      },
+      {
+        "event": "WindowDeactivate",
+        "hwnd": 3083310,
+        "title": "Maus owned target c55f0f178fc085a117a0d2d1a94344ea",
+        "observed_at_ns": 297674120855400
+      },
+      {
+        "event": "FocusIn",
+        "hwnd": 3737428,
+        "title": "Maus node hit surface c55f0f178fc085a117a0d2d1a94344ea",
+        "observed_at_ns": 297674121397900
+      },
+      {
+        "event": "MouseButtonPress",
+        "hwnd": 3737428,
+        "title": "Maus node hit surface c55f0f178fc085a117a0d2d1a94344ea",
+        "observed_at_ns": 297674122616900,
+        "position": [
+          212.0,
+          12.0
+        ],
+        "button": "LeftButton",
+        "buttons": 1
+      },
+      {
+        "event": "MouseMove",
+        "hwnd": 3737428,
+        "title": "Maus node hit surface c55f0f178fc085a117a0d2d1a94344ea",
+        "observed_at_ns": 297674158659700,
+        "position": [
+          252.0,
+          52.0
+        ],
+        "button": "NoButton",
+        "buttons": 1
+      },
+      {
+        "event": "MouseButtonRelease",
+        "hwnd": 3737428,
+        "title": "Maus node hit surface c55f0f178fc085a117a0d2d1a94344ea",
+        "observed_at_ns": 297674202556800,
+        "position": [
+          252.0,
+          52.0
+        ],
+        "button": "LeftButton",
+        "buttons": 0
+      },
+      {
+        "event": "WindowDeactivate",
+        "hwnd": 3737428,
+        "title": "Maus node hit surface c55f0f178fc085a117a0d2d1a94344ea",
+        "observed_at_ns": 297674241535500
+      },
+      {
+        "event": "FocusOut",
+        "hwnd": 3737428,
+        "title": "Maus node hit surface c55f0f178fc085a117a0d2d1a94344ea",
+        "observed_at_ns": 297674241550800
+      },
+      {
+        "event": "WindowActivate",
+        "hwnd": 3148846,
+        "title": "Maus owned target c55f0f178fc085a117a0d2d1a94344ea",
+        "observed_at_ns": 297674255965400
+      },
+      {
+        "event": "WindowDeactivate",
+        "hwnd": 3148846,
+        "title": "Maus owned target c55f0f178fc085a117a0d2d1a94344ea",
+        "observed_at_ns": 297674256010600
+      }
+    ],
+    "guards": [
+      {
+        "hwnd": 3737428,
+        "root_hwnd": 3737428,
+        "owner_pid": 73116,
+        "title": "Maus node hit surface c55f0f178fc085a117a0d2d1a94344ea",
+        "physical_point": [
+          400,
+          200
+        ]
+      },
+      {
+        "hwnd": 3083310,
+        "root_hwnd": 3083310,
+        "owner_pid": 73116,
+        "title": "Maus owned target c55f0f178fc085a117a0d2d1a94344ea",
+        "physical_point": [
+          440,
+          240
+        ]
+      },
+      {
+        "hwnd": 3083310,
+        "root_hwnd": 3083310,
+        "owner_pid": 73116,
+        "title": "Maus owned target c55f0f178fc085a117a0d2d1a94344ea",
+        "physical_point": [
+          440,
+          240
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "phase": "before_click",
+        "capture_hwnd": 0,
+        "expected_capture_hwnd": 3737428,
+        "qt_grabber_hwnd": null,
+        "qt_focus_hwnd": null,
+        "foreground_hwnd": 3083310,
+        "active_hwnd": 3083310,
+        "left_down": false,
+        "owned_buttons": [],
+        "overlay_drag_id": null
+      },
+      {
+        "phase": "after_click",
+        "capture_hwnd": 3737428,
+        "expected_capture_hwnd": 3737428,
+        "qt_grabber_hwnd": null,
+        "qt_focus_hwnd": 3737428,
+        "foreground_hwnd": 3737428,
+        "active_hwnd": 3737428,
+        "left_down": true,
+        "owned_buttons": [
+          "left"
+        ],
+        "overlay_drag_id": "release"
+      },
+      {
+        "phase": "before_drag",
+        "capture_hwnd": 3737428,
+        "expected_capture_hwnd": 3737428,
+        "qt_grabber_hwnd": null,
+        "qt_focus_hwnd": 3737428,
+        "foreground_hwnd": 3737428,
+        "active_hwnd": 3737428,
+        "left_down": true,
+        "owned_buttons": [
+          "left"
+        ],
+        "overlay_drag_id": "release"
+      },
+      {
+        "phase": "after_drag",
+        "capture_hwnd": 3737428,
+        "expected_capture_hwnd": 3737428,
+        "qt_grabber_hwnd": null,
+        "qt_focus_hwnd": 3737428,
+        "foreground_hwnd": 3737428,
+        "active_hwnd": 3737428,
+        "left_down": true,
+        "owned_buttons": [
+          "left"
+        ],
+        "overlay_drag_id": "release"
+      },
+      {
+        "phase": "before_release",
+        "capture_hwnd": 3737428,
+        "expected_capture_hwnd": 3737428,
+        "qt_grabber_hwnd": null,
+        "qt_focus_hwnd": 3737428,
+        "foreground_hwnd": 3737428,
+        "active_hwnd": 3737428,
+        "left_down": true,
+        "owned_buttons": [
+          "left"
+        ],
+        "overlay_drag_id": "release"
+      },
+      {
+        "phase": "after_release",
+        "capture_hwnd": 0,
+        "expected_capture_hwnd": 3737428,
+        "qt_grabber_hwnd": null,
+        "qt_focus_hwnd": 3737428,
+        "foreground_hwnd": 3737428,
+        "active_hwnd": 3737428,
+        "left_down": false,
+        "owned_buttons": [],
+        "overlay_drag_id": null
+      }
+    ],
+    "selection": [
+      [
+        "release"
+      ]
+    ],
+    "moves": [
+      [
+        "release",
+        {
+          "x": 0.68,
+          "y": 0.28
+        }
+      ]
+    ],
+    "underlying_target_button_events": [],
+    "passed": true,
+    "packets_sent": 3,
+    "roundtrip_matches": true,
+    "owned_button_released": true
+  },
+  "cursor_restored": true,
+  "cursor_before": [
+    1035,
+    629
+  ],
+  "cursor_after": [
+    1035,
+    629
+  ],
+  "cleanup": {
+    "hit_surface_released": true,
+    "windows_hidden": true,
+    "owned_buttons": [],
+    "owned_modifiers": [],
+    "input_keys_released": true
+  },
+  "cleanup_passed": true,
+  "source_sha256_after": {
+    "scripts/native_overlay_check.py": "4dab05e639829f5c7a2b74548d76a259611e9665480ee71b45373de6cbe586ae",
+    "pyproject.toml": "3514364645baefebd968a3df39842e3a94119f289e0ff1abcc19ba954a477e5c",
+    "uv.lock": "ce92bee1f1000c36b9edb0f3160599f94376b4ba48f7df5e233a90a1823eb50f",
+    "src/maus/__init__.py": "8d256c17ba8374f3443ae14944dbcb94b80b42e2d18d6f809cd2114917a3e0cb",
+    "src/maus/__main__.py": "4399e3251fc710e37923d204a6d69df49a0a2b6b5eb7478befdaed971a478ed5",
+    "src/maus/application/__init__.py": "77904ba2f9e84203c3274b76c36f0e556e86fcea2f775e4a11d8a79fab954bf6",
+    "src/maus/application/controller.py": "a0c41ff269f5ba37bd38e3d384a9272e1d677d87e2a9ac3da4480521c64f6270",
+    "src/maus/application/export.py": "0c6d5a4c43cd00d92201549b8b1799315a0637af17e16df29c694e9cb3b445ad",
+    "src/maus/application/extensions.py": "2701efbe2ac7614b332e6333ebab9e9fabf0f99ef5d6008e663fa705e079b401",
+    "src/maus/application/integrity.py": "934e0e1048923cb1d6a6235760ea6e33c30710dfd97ba00846a5bf96909e362a",
+    "src/maus/application/playback.py": "c1c72573756d03bb9ede5b2fb6adeabf724c6ce31c96b1b44bf2eb56f2526a3f",
+    "src/maus/application/recording.py": "8faab5f1f6062bcbe63ce34049a94a17614ce76e0a27bbf0fcb58c3457dc46c5",
+    "src/maus/application/recording_control.py": "d1a089929c5bc205d1da4ce40ca297c6bfa5e91928fc74fd4527c31a2804f846",
+    "src/maus/application/recording_journal.py": "80bda7e7a7f4405af6c37f978af603514a2bb4899e83eae535f6f42554491808",
+    "src/maus/application/storage.py": "f573989e583e393446d78204255e6c9f045d3db01251c41988f9a51139f12ff8",
+    "src/maus/application/video.py": "eebd651a99ca1dc4d0c3fdcb629f194437090c68eabc7dfba600a18bf7fe1a00",
+    "src/maus/cli.py": "a2dc4db2ae1ade0bbc7730d54e4a13d3d214787170e3168b3ba209c3b9d265b3",
+    "src/maus/domain/__init__.py": "fd410fe3b4d59caebc5836858568014dc632d28a6c58af6ca5324f4d92b5d1c6",
+    "src/maus/domain/capture.py": "d2232bdd05d50d335f441fafee9bda5e0b6163e369b97d3b763169664e019027",
+    "src/maus/domain/conflicts.py": "ea70845e0e561bd15f543ed3860079873170460c450affe84af78ad2e15062c1",
+    "src/maus/domain/geometry.py": "a5290bbe1ed3e28f540fb6ff4e2cd544bc3856aac5c2f1f2defabf0070a8d76f",
+    "src/maus/domain/packed.py": "1e7e099e473a90a0f0f97a221b286fb7270f4d95b25bbc909c7c52f399a93f59",
+    "src/maus/domain/patterns.py": "008acbd0070075f49cb1c34b00ac3fbba88ab4975e62b57faf74ae459a4cc1f9",
+    "src/maus/domain/session.py": "efb1dbc5efaa93fad3fc09d955c52b2512f1931e6a3c28f9c777cdfd0a91c566",
+    "src/maus/domain/timeline.py": "9f0b5ebbe12750884654e111fd129279ef7e20275e122c4e66b7d7e76c01dd67",
+    "src/maus/platforms/__init__.py": "99fb18b07bb7932af30ea501b7a920b668bbc9901ec44c71c5d57ede8759b9a1",
+    "src/maus/platforms/base.py": "1bdf2fc2827d17443ea5c9f5fa7f68b341b407e343eaa1885de75c06591740cb",
+    "src/maus/platforms/macos.py": "40c0d77e461ee249117bfeac7952c05368410cfc5a92b5e5043434be0aa6f692",
+    "src/maus/platforms/windows.py": "dd57cc580abbc911483013d825c1d623dc419cb90136e8f24dea25fd179b4aa8",
+    "src/maus/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/maus/python/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/maus/python/analysis/ast_diff.py": "face4f5f06d7782c93dde6698b6947a0d302a9235766e3f426656d4c6e07741a",
+    "src/maus/python/analysis/bayesian_extractor.py": "3f037542d38e56a452b95b3ed14113e7d90d76b69cf945eac2dde6e6204ea3e9",
+    "src/maus/python/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/maus/python/core/event_pipeline.py": "d59001f96f92e10c8887f862fc6b02e5dfcc0316982f0973f2c2f425d581cc8d",
+    "src/maus/python/core/mathematic_grid.py": "f7f7726451cd714a58065658c6cfdd4a5a61b0e25f8f708d243ad16e22233c38",
+    "src/maus/python/core/maus_data_map.py": "91c04176729d30e40e85ad1dd431f9ee1686f0473e2ae7c2c5d1761501dc31e3",
+    "src/maus/python/core/neural_symbolic_reasoner.py": "a35e324018311c2c04056974b69a9448e0608591388a2cb2da1f7247abdb0e5c",
+    "src/maus/python/core/semantic_config.py": "3048313f983eaf4abe87bd5c3e9b7b3e61955a5721bc7618d27dfb4557fb6b54",
+    "src/maus/python/platform/macos_capture.py": "8e278f31db8a635a918e24638fc5c8dd5b781fb8a13218d5a9372f851b46aac9",
+    "src/maus/ui/__init__.py": "e4a9dbe287e30615344dc7c64d2ad71a66704a1f3ee1effa1c1717e44bc748e4",
+    "src/maus/ui/app.py": "af46d4acb0d35647d93df12153fdefdc41d51edad4cd12e4feb47d5f34a6b620",
+    "src/maus/ui/event_index.py": "740fb0aeba88dffeaf72ef0900cd3bf110f82315419a0d5ca3b203de96b1d34d",
+    "src/maus/ui/extensions.py": "7b3ae429b7896c1e474372815bfb200e5123fcd8c9c568b8c4f0b175742270e8",
+    "src/maus/ui/merge.py": "4e425dc70205304c23a65bacf886ab05dbf6680317a2b9798f18e48f26bc0894",
+    "src/maus/ui/overlay.py": "14a12e29da49ac3b8f1769c2747a3c976779cccd445fdadb8b4145f1f28fcfe5",
+    "src/maus/ui/recovery.py": "3dccb023fdd48328be2ee55d5efac6a54ed581ca068c56579b592f1c94dc5857",
+    "src/maus/ui/session_details.py": "e112df87a3bda94513a2a0f28fb2f3959ee5c98357b338d81b9053d59b649f4d",
+    "src/maus/ui/theme.py": "8261a925fc991e6f5c3c663f0926f7f4ff2b8bfac215ab7d3f4261b4e79b2ac8",
+    "src/maus/ui/timeline.py": "8222aa112a7855016253ca95771a578f1c39a2ee1594427f31e4de2ddf109bf1",
+    "src/maus/ui/window.py": "7dc52fc6e45a5d8f7b567d818f8016f8daa6efd671d5e4975fbfe14e844f2028"
+  },
+  "source_stable": true,
+  "hardware_coverage": {
+    "monitor_count": 2,
+    "mixed_dpi": false,
+    "negative_origin": false
+  },
+  "acceptance_passed": true
+}

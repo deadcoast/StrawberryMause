@@ -1,0 +1,25 @@
+{
+  "scope": "Pure generated-text acceptance and decoded-value differential",
+  "seed": 40040,
+  "generated_documents": 14054,
+  "duplicate_prefix_documents": 54,
+  "mutated_documents": 14000,
+  "accepted_by_both": 910,
+  "rejected_by_both": 13144,
+  "mismatches": 0,
+  "chunk_sizes": [
+    1,
+    2,
+    3,
+    7,
+    64,
+    65536
+  ],
+  "wire_and_chunk_sha256": "f9d2c632c9367171a6e535d4e1fea1d786a669920efc66fd938ece20de424463",
+  "source_sha256": {
+    "src/maus/application/session_reader.py": "04e06d8280cf17b008357c654607321d026ada190771906555f05c37800ec1fc",
+    "src/maus/domain/session.py": "9e783f2db81d7407e4d4cf70103641a888189a23409774fcf6f129e83d488181",
+    "src/maus/domain/packed.py": "d2226450ee9e82a311b4d2e467bb2337e32ae8bc24183ff92f385a253d224a24"
+  },
+  "limits": "Acceptance and values only; exception text/type equivalence, filesystem IO, allocations, and native behavior are not tested."
+}

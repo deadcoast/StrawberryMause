@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-09-15T12:43:35.420789+00:00",
+  "active_task": "PAC-011",
+  "active_nodule": "NDL-001",
+  "scope": "Bounded declarative transform and exact pattern analysis corrections; PAC-043 diagnostic repair is ongoing.",
+  "changes": [
+    {
+      "pac": "PAC-041",
+      "flow": "Packed capture/file session -> enabled mirror/time-scale hook -> controller recording adoption/undo or playback preview -> engine",
+      "corrections": [
+        "Transform generators materialize according to source storage: packed input stays packed; tuple public callers keep tuple results.",
+        "Exact unchanged events reuse original storage; unchanged duration and events reuse original session. Duration-only transforms retain event checksum.",
+        "Existing per-plugin transaction rollback, diagnostics, ordering, ties, IDs and metadata remain."
+      ],
+      "previous_attempts": "19 focused regressions initially14 failed/5 passed: no-op identity, packed representation, duration-only reuse and allocation failures.",
+      "allocation_evidence": ".artifacts/source-transforms/simple_transform_allocations.json"
+    },
+    {
+      "pac": "PAC-042",
+      "flow": "Complete source gestures -> exact repeated groups and stationary proposals -> preview/apply/undo or compression plugin",
+      "corrections": [
+        "Gesture iteration yields source index spans. Masked64bit fingerprints narrow candidates; exact relative-time/Grid/Action comparisons decide equivalence. Global first-seen group order is independent of bucket order.",
+        "Streaming original-neighbor triples preserve stationary-removal conditions. A packed preview builder begins only on first removal and streams its prior prefix; original source and returned public ID tuples remain."
+      ],
+      "previous_attempts": "Four40k memory cases failed before correction; a late-first-removal archived-source probe also failed with29,186,826B peak.",
+      "controls": [
+        "Forced fingerprint collisions cannot merge distinct grid/modifier/timing sequences or reorder groups.",
+        "Signed zero, multi-button and incomplete gesture boundaries remain; previous selected-range cursor equivalence and reversible proposals pass."
+      ],
+      "allocation_evidence": ".artifacts/source-transforms/pac042-patterns-memory.json",
+      "differential": {
+        "seed": 42042,
+        "cases": 5000,
+        "accepted": 1813,
+        "rejected": 3187,
+        "mismatches": 0,
+        "input_sha256": "84c95ba7b394dce956f55cbe6b9175ca79efec4537bfa7dd3806d1979fdacc1c",
+        "source_sha256": {
+          "src/maus/domain/patterns.py": "860b0cf05db3b433c3ceff83505fd653a958f686e0a51ab045cf57b33e3d197d",
+          ".artifacts/source-transforms/pac042-patterns-before.py": "d7d915598cbf61443e897235f596a0d5519b2d3d4516b37c9d18eb9a85b6b955"
+        },
+        "scope": "Pure exact result/error comparison on generated short sessions; alternating packed/tuple inputs, signed zero, ties, modifiers, buttons, incomplete/invalid gestures and repeated patterns. No performance or desktop claim."
+      }
+    }
+  ],
+  "validation": [
+    {
+      "report": ".artifacts/source-transforms/pace041.xml",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "77",
+      "time": "11.180",
+      "timestamp": "2026-09-15T05:29:24.728645-07:00",
+      "hostname": "homeone"
+    },
+    {
+      "report": ".artifacts/source-transforms/pace041-042.xml",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "134",
+      "time": "40.869",
+      "timestamp": "2026-09-15T05:41:42.667116-07:00",
+      "hostname": "homeone"
+    }
+  ],
+  "static_checks": "Ruff check/format and Pyright clean across extensions.py/patterns.py and their two test files.",
+  "limits": [
+    "Two overlapping test scopes are reported separately, not summed as unique tests.",
+    "Tracemalloc measurements exclude preconstructed input and do not establish process-memory/CPU/desktop acceptance.",
+    "Public repeated-workflow ID tuples and removed IDs remain proportional to the reported result."
+  ],
+  "source_sha256": {
+    "src/maus/application/extensions.py": "ec74ed5ba86cdbb1d68b10643e9338801d067f7f6110f03f7da0404c8b7ff9f7",
+    "src/maus/domain/patterns.py": "860b0cf05db3b433c3ceff83505fd653a958f686e0a51ab045cf57b33e3d197d",
+    "src/maus/domain/packed.py": "d2226450ee9e82a311b4d2e467bb2337e32ae8bc24183ff92f385a253d224a24",
+    "src/maus/domain/session.py": "9e783f2db81d7407e4d4cf70103641a888189a23409774fcf6f129e83d488181",
+    "src/maus/domain/timeline.py": "9076cacd3a2ca5738eee98c96a0d1693d4828cbcfed9e558027d788d298b78c9",
+    "src/maus/application/controller.py": "25773755ebd73056f31c22dbadf3548da670917b585a6264195ed6ba0a1ce703",
+    "src/maus/application/playback.py": "02a8cf61f6a9f321195cf1ab380269562b1d19cf5027286f44793acb5c176abd",
+    "src/maus/ui/windows/workflows.py": "c33e08be8faf9250ae66a438bf06a64bf506e9a12368c09b1c874c9042b86c29",
+    "src/maus/ui/windows/view.py": "1c5531940faa916a5e5a8a8226da14c72a81a94c5e64e451d354598400225eb1",
+    "tests/test_extensions.py": "c4975962c1abc438b868e047d34731e254a906d1447c4c9d56188457105ebaf5",
+    "tests/test_patterns.py": "11842a1df205320403835916096cdbf28864dcef6d924a5136dcaf71af08c077",
+    "tests/test_controller_operations.py": "19311c2286539e8faff502609b2ab90e17f8b157eb4ff5afaebe6e24fc629be2",
+    "tests/test_native_view.py": "ccd8b72fec4f2df02850f8c74b618daaf01eebe922cabd099a0f34b64d9fa541",
+    "tests/test_timeline.py": "1709cff02577d80c4bc0026dcf36009117ca1048b87c5cbc6b42d0a879f9ecd1",
+    "tests/test_playback.py": "d06fe6cebc28ade5805868ca128e309979cde0d6a56d92a4c2fcafa98212bbe6"
+  },
+  "evidence_sha256": {
+    ".artifacts/source-transforms/pace041.xml": "46e65a500cca23523bc824e56d59c26c7862e7377e8272e5bcfadcaf7e336d74",
+    ".artifacts/source-transforms/pace041-042.xml": "6e67e1a711a2cbd1abad2869603864eddd0c11793d4f7ce9f8e33756b7a6825c",
+    ".artifacts/source-transforms/simple_transform_allocations.py": "4c2d6fb6f814454f4eed3051edcdf7bc0e12a51ce4acc3a4e7a7069ab4b54e82",
+    ".artifacts/source-transforms/simple_transform_allocations.json": "926394f42a42affd462fa4ca2f63e9ed068c5cdccfe995bd0b765e473ab62999",
+    ".artifacts/source-transforms/pac042-patterns-before.py": "d7d915598cbf61443e897235f596a0d5519b2d3d4516b37c9d18eb9a85b6b955",
+    ".artifacts/source-transforms/pac042-patterns-memory.json": "66abf111cd321453c461148c2a404d15b05ec8f993128bdd456f45e544dc6fa0",
+    ".artifacts/source-transforms/patterns_differential.py": "4f5555bf51b59d88c025793bb0dd6e763b65cdd8abb31ae5da90f6ffaaea28ae",
+    ".artifacts/source-transforms/patterns_differential.json": "e8c4fedf1e81a27339391cc876e4700abbcd2f861d2f73c7f87bed62d5d6dd3e"
+  }
+}

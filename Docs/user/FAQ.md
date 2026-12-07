@@ -1,25 +1,36 @@
 # FAQ
 
-## Does StrawberryMaus work on Windows/Linux?
+## Which platforms are supported?
 
-- Current target is macOS 11+.
+Native desktop backends are implemented for Windows and macOS. Linux supports
+portable data and offscreen tests, not native mouse capture/playback. macOS native
+acceptance requires macOS execution and remains separately tracked in PACER.
 
-## Why does the app need Accessibility and Screen Recording?
+## Which permissions are needed?
 
-- Accessibility enables event capture and playback automation; Screen Recording helps align overlay visuals.
+macOS capture uses Input Monitoring; playback uses Accessibility. The current
+overlay draws its own markers without screen recording. See
+[Installation and Permissions](Installation-Permissions.md).
 
-## What is a `.maus` file?
+## What is saved?
 
-- A portable timeline of mouse events with metadata and normalized coordinates.
+A `.maus` file stores elapsed mouse events, normalized coordinates, display
+geometry, and metadata. It does not contain screenshots or typed keyboard text.
+Recordings and recovery journals stay local; review them before sharing.
 
-## Can I anonymize recordings?
+## Can I recover interrupted work?
 
-- Avoid sensitive content during capture; `.maus` stores only event data and metadata you provide.
+Use **File → Recover recording** for local journals, inspect the recovery
+observations, and save a new session. See [recovery](Troubleshooting.md#recording-recovery).
 
-## How precise is timing?
+## How accurate is playback?
 
-- Millisecond accuracy, with playback speed controls for verification.
+Events use millisecond timestamps and a monotonic scheduler. Native target response
+and the source performance budgets require measured acceptance; portable tests
+alone do not prove those budgets.
 
-## Can I script automation from `.maus`?
+## What happened to the research concepts?
 
-- Yes, via export plugins (e.g., AppleScript, JSON). See [Plugins.md](../support/Plugins.md).
+The original scientific/documentation concepts and cloud collaboration roadmap
+are retained. The [research guide](../../research/README.md) distinguishes them
+from the local application. Their names and source meaning have not been erased.

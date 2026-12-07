@@ -1,31 +1,25 @@
 # StrawberryMaus Examples
 
-This folder contains a canonical `.maus` example and quick commands for new contributors.
+Generate a labeled synthetic session to inspect the format without native input:
 
-## Generate a canonical out.maus.json
-
-Uses the stub capture (no system permissions required):
-
-```bash
-make venv
-make examples
+```sh
+uv sync --locked
+uv run --no-sync maus record --demo --duration 0.3 --out examples/out.maus.json
+uv run --no-sync maus validate examples/out.maus.json
+uv run --no-sync maus summary examples/out.maus.json
+uv run --no-sync maus play examples/out.maus.json --dry-run
 ```
 
-This will write `examples/out.maus.json`.
+`--demo` is explicit synthetic data. It does not exercise native capture or prove
+permissions. `--dry-run` schedules and logs without posting mouse input.
 
-## Validate and Playback
+To record an actual five-second session on Windows or macOS:
 
-```bash
-PYTHONPATH=src python3 scripts/maus_validate.py examples/out.maus.json --verbose
-PYTHONPATH=src python3 scripts/maus_playback.py examples/out.maus.json --speed 5.0 --verbose
+```sh
+uv run --no-sync maus record --duration 5 --out examples/recording.maus
 ```
 
-## Real Capture (macOS)
-
-If you want to try real CGEventTap capture (requires Accessibility permission):
-
-```bash
-PYTHONPATH=src python3 scripts/capture_pipeline.py --capture real --out examples/out.maus.json --verbose
-```
-
-See the permissions instructions in `Docs/support/Permissions-UX.md` if prompted.
+Use `--display` to select a native display ID. Prepare the receiving application
+before real playback, and keep Escape available to stop it. See
+[permissions](../Docs/user/Installation-Permissions.md) and
+[playback](../Docs/user/Playback-Guide.md).

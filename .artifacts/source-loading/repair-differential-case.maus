@@ -1,0 +1,1 @@
+{"header":null,"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left","modifiers":[]}},{"id":"two","time":20,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left","modifiers":[]}}],"metadata":{}}

@@ -1,0 +1,5 @@
+{
+  "success": false,
+  "input_dispatched": false,
+  "error": "Native build is stale for src/maus/native/windows/host.cpp"
+}

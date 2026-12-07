@@ -1,0 +1,38 @@
+{
+  "header": {
+    "version": "1.0.0",
+    "created": "2026-09-14T00:00:00Z",
+    "duration": 9007199254740991,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "origin": [
+      0,
+      0
+    ],
+    "checksum": "sha256:36f1cd919cf3517b0ef80e24fcf29b21b915d483e95490df4fbb419ab9306718"
+  },
+  "events": [
+    {
+      "id": "mouse-\ud83d\udc2d",
+      "time": 9007199254740991,
+      "grid": {
+        "x": 1e-07,
+        "y": -0.0
+      },
+      "action": {
+        "type": "drag",
+        "button": "left",
+        "modifiers": [
+          "ctrl"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "tags": [],
+    "description": "RFC8785 exponent, negative zero, non-BMP text and safe integer boundary",
+    "author": ""
+  }
+}

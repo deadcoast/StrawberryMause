@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-09-15T12:27:13.058534+00:00",
+  "active_task": "PAC-011",
+  "active_nodule": "NDL-001",
+  "scope": "Windows source review: bounded saved-session loading, compact journal recovery and accessibility publication/request lifetimes. Bounded pace closures do not close PAC-011.",
+  "changes": [
+    {
+      "pac": "PAC-038",
+      "flow": "Timeline/overlay cache publication -> provider snapshots -> queued selection/invoke/focus -> stale identity and detach",
+      "corrections": [
+        {
+          "name": "Partial accessibility cache publication on allocation failure",
+          "source": "src/maus/native/windows/accessibility.cpp:505",
+          "trigger": "Publishing replacement identity/state succeeds before a later allocating name/help/item copy fails.",
+          "before": "Readers can observe old node entries and strings under the replacement document identity.",
+          "after": "Prepare all allocating copies before mutation; swap complete values under cache mutex.",
+          "red_scenarios": [
+            "accessibility-update-text",
+            "accessibility-update-items"
+          ]
+        },
+        {
+          "name": "C++ allocation exception crosses property HRESULT boundary",
+          "source": "src/maus/native/windows/accessibility.cpp:193",
+          "trigger": "Snapshot succeeds but GetPropertyValue copies or composes an allocating string.",
+          "before": "std::bad_alloc leaves GetPropertyValue rather than returning a COM failure code.",
+          "after": "Function exception boundary returns E_OUTOFMEMORY.",
+          "red_scenarios": [
+            "accessibility-property-failure"
+          ]
+        },
+        {
+          "name": "Notification root reference leaks when focused-child allocation fails",
+          "source": "src/maus/native/windows/accessibility.cpp:460",
+          "trigger": "Root provider allocation succeeds and subsequent focused-child provider allocation fails.",
+          "before": "catch bypasses root Release; provider retains its shared cache indefinitely.",
+          "after": "Release-aware unique_ptr guards both temporary providers.",
+          "red_scenarios": [
+            "accessibility-notify-failure"
+          ]
+        },
+        {
+          "name": "Contextual description partially commits name and help",
+          "source": "src/maus/native/windows/accessibility.cpp:667",
+          "trigger": "Contextual name assignment succeeds but help assignment fails allocating.",
+          "before": "Function reports E_OUTOFMEMORY with new name and old help still committed.",
+          "after": "Prepare replacement text and prior notification text before swapping both committed fields.",
+          "red_scenarios": [
+            "accessibility-description-failure"
+          ]
+        }
+      ],
+      "refutations": [
+        "SDK UIAutomationCore.h declares IRawElementProviderFragmentRoot and IRawElementProviderFragment independently derived from IUnknown; explicit multiple inheritance/QI branches match static declarations.",
+        "describe_accessibility releases the registry mutex before locking Cache; suspected registry/cache lock inversion was not present.",
+        "Child identities include document/view/edit and source index; inert snapshot rejects a replaced view. Root providers intentionally follow current cache identity.",
+        "Exact enqueue/drain control preserves identity and accessibility source; invoke enqueues select then properties, and focus remains separate from selection.",
+        "Stale revision queue entries, disabled/unrepresented targets, failed wake-post rollback, and bounded mailbox overflow pass inert controls.",
+        "Close clears queue/items/callbacks/registry and invalidates retained shared Cache; late drain produces no commands.",
+        "Update and contextual-description successful retries publish complete replacement values after injected allocation failure.",
+        "Timeline/overlay current producers maintain bounded represented entries; append capture is not an editable selected-node publication path."
+      ],
+      "detailed_evidence": ".artifacts/native/accessibility-proof.json"
+    },
+    {
+      "pac": "PAC-039",
+      "flow": "Journal raw records -> validation/first-valid IDs -> stable recovery -> compact editor adoption",
+      "corrections": [
+        "Ordered records append directly to PackedEventBuilder.",
+        "First disorder switches to compact sorted runs, exact compact duplicate tracking and a bounded4096-event tail, merged stably once.",
+        "Raw-line digest/count, first-valid ID occurrence, stable ties, footer metadata/duration, diagnostics and source preservation remain."
+      ],
+      "allocation_evidence": ".artifacts/source-review/pac039-recovery-memory.json"
+    },
+    {
+      "pac": "PAC-040",
+      "flow": "Saved UTF-8 file -> incremental JSON members -> shared entity schema -> packed ordered storage -> final duration/checksum -> controller document",
+      "corrections": [
+        "Standard JSON decoding applies to complete values framed across bounded64KiB reads; events validate incrementally into PackedEvents.",
+        "Event/Header/Metadata decoded-object validators are shared with MausDataMap.from_dict; public string/object APIs retain tuple-backed results.",
+        "Last root property occurrence wins; schema errors can be superseded, JSON/numeric errors cannot. Retained schema errors carry no traceback; superseded collections and consumed raw events are released."
+      ],
+      "before": {
+        "events": 40000,
+        "file_bytes": 4453210,
+        "retained_bytes": 15526093,
+        "peak_bytes": 47608940,
+        "events_type": "tuple",
+        "scope": "isolated allocations inside load_session; source file already exists"
+      },
+      "after": {
+        "events": 40000,
+        "file_bytes": 4453210,
+        "retained_bytes": 683376,
+        "peak_bytes": 1295864,
+        "events_type": "PackedEvents",
+        "scope": "isolated Python allocations inside load_session; source file already exists",
+        "source_sha256": {
+          "src/maus/application/session_reader.py": "598e502c4f40d1eaebee03711cdfb3e90dc987e91e576fbe64483d475eeebce9",
+          "src/maus/application/storage.py": "2425ed2d868e14c0d568b9fb7bc40e9e152331a60d6b9b2c99e16f2cd31be7a7",
+          "src/maus/domain/session.py": "9e783f2db81d7407e4d4cf70103641a888189a23409774fcf6f129e83d488181",
+          "src/maus/domain/packed.py": "d2226450ee9e82a311b4d2e467bb2337e32ae8bc24183ff92f385a253d224a24"
+        }
+      },
+      "differential": {
+        "scope": "Pure generated-text acceptance and decoded-value differential",
+        "seed": 40040,
+        "generated_documents": 14054,
+        "duplicate_prefix_documents": 54,
+        "mutated_documents": 14000,
+        "accepted_by_both": 910,
+        "rejected_by_both": 13144,
+        "mismatches": 0,
+        "chunk_sizes": [
+          1,
+          2,
+          3,
+          7,
+          64,
+          65536
+        ],
+        "wire_and_chunk_sha256": "f9d2c632c9367171a6e535d4e1fea1d786a669920efc66fd938ece20de424463",
+        "source_sha256": {
+          "src/maus/application/session_reader.py": "04e06d8280cf17b008357c654607321d026ada190771906555f05c37800ec1fc",
+          "src/maus/domain/session.py": "9e783f2db81d7407e4d4cf70103641a888189a23409774fcf6f129e83d488181",
+          "src/maus/domain/packed.py": "d2226450ee9e82a311b4d2e467bb2337e32ae8bc24183ff92f385a253d224a24"
+        },
+        "limits": "Acceptance and values only; exception text/type equivalence, filesystem IO, allocations, and native behavior are not tested."
+      },
+      "semantic_controls": [
+        "BOM and UTF-8;1-character through64KiB chunk boundaries; values larger than chunks; exact numeric validation; escaped keys/IDs and lone surrogates; JSON-only whitespace; missing/unknown fields; malformed/truncated tokens; final duration/checksum; duplicates and simultaneous event order."
+      ],
+      "previous_attempts": "51 newly added tests failed before the reader existed, including the file loader retaining tuple storage. Initial lint/type errors in test literals and StringIO signature were corrected; final7-file checks pass."
+    }
+  ],
+  "validation": {
+    "pytest_command": ".venv/Scripts/python.exe -m pytest tests/test_session_reader.py tests/test_journal_recovery.py tests/test_storage.py tests/test_session_contract.py tests/test_maus_data_map.py tests/test_native_source_review.py -o addopts= -m 'not native and not macos_legacy' -q --tb=short --junitxml=.artifacts/source-loading/pace038-040.xml",
+    "pytest": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "192",
+      "time": "27.948",
+      "timestamp": "2026-09-15T05:25:17.945061-07:00",
+      "hostname": "homeone"
+    },
+    "ruff_check": "passed",
+    "ruff_format": "7 files already formatted",
+    "pyright": "0 errors,0 warnings,0 informations on7 changed Python files",
+    "native_build": ".artifacts/native/accessibility-final-build/build.json",
+    "native_sources_verified": 24,
+    "native_abi": 65536,
+    "native_dll_sha256": "ec795b1c6c053c75b56d235b3b67db7565e6985dc4f187fdb51cf8b403d2e2e5",
+    "native_dll_loaded": false
+  },
+  "limitations": [
+    "Allocation measurements cover specified generated files and Python allocations inside loading/recovery; they are not process-memory, one-hour or desktop acceptance.",
+    "Packed recovery encoding increased elapsed time under tracemalloc; no speedup claim.",
+    "Inert C++ probes preserve exact production bodies but replace external dependencies; full C++ compilation is separate evidence."
+  ],
+  "source_sha256": {
+    "src/maus/native/windows/accessibility.cpp": "eafd4f765250121687ac8f108712e6def266e6695c6ae583092d8af5084f08f3",
+    "tests/test_native_source_review.py": "23d7f52d05790526ab671aaebc7c5247eb161892bd41dcd5820d58177f60c2c2",
+    "tests/native/source_review_probe.cpp": "694fbedf3b730ccb547d16e62dbdf8e2b70e4f1f1d6bf5550b27ce8f2ceb6b76",
+    "src/maus/application/recording_journal.py": "436032020e0a0331c4a608ae2bda6577a0d6cc065c6230de04b93a14fbaf0d83",
+    "tests/test_journal_recovery.py": "f0ff3ba5671c1cceae475490ca93cf223add631035eafd5afd767a836ba69742",
+    "src/maus/application/session_reader.py": "598e502c4f40d1eaebee03711cdfb3e90dc987e91e576fbe64483d475eeebce9",
+    "src/maus/application/storage.py": "2425ed2d868e14c0d568b9fb7bc40e9e152331a60d6b9b2c99e16f2cd31be7a7",
+    "src/maus/domain/session.py": "9e783f2db81d7407e4d4cf70103641a888189a23409774fcf6f129e83d488181",
+    "src/maus/domain/packed.py": "d2226450ee9e82a311b4d2e467bb2337e32ae8bc24183ff92f385a253d224a24",
+    "tests/test_session_reader.py": "dbc10a0b3a58b322693106f87c616ce1271f25ada5052194751223d5938ec58d",
+    "tests/test_storage.py": "df66b5359e943fe6f154abbd90734873db72f55af9a4944dac8f1953853ea16d",
+    "tests/test_session_contract.py": "cbf54603557c3584137720c06eaef474506429a8b36ebef532de83b2f723248f",
+    "tests/test_maus_data_map.py": "5db49d8ac0da2b88031a418019be0145eb24b51a54d53c4d8d1d62271d012ef7",
+    "Docs/user/support/Performance.md": "74b92ebffceffe962e0152a76b4fcaec538fa5858b069b88bafff3894ccdb642"
+  },
+  "evidence_sha256": {
+    ".artifacts/native/accessibility-proof.json": "ee85ff905215b8997533efd1b6ed5c3a3f8ed91c2c3fd3fa4e2cd29cc03c06a2",
+    ".artifacts/native/accessibility-final-build/build.json": "28c73c3f1413ebb97b034ae78e29546202dc7e60732c700b4595d9044766dc80",
+    ".artifacts/source-review/pac039-recovery-memory.json": "8aa311f084b2a90c4adf43d0770b0b863db3759b0d7eb916c45422229093a635",
+    ".artifacts/source-loading/baseline.json": "514963c31b48c7c3e829eae475fdc1ed64f8866ebfc6a995ff9cb7f1557a8f2e",
+    ".artifacts/source-loading/after.json": "f6f800555785a9b168c0d88e2058ad6d15e205837361b474a291f00cb3751d02",
+    ".artifacts/source-loading/after-final.json": "13701a5eee893ffa6ab67b5a9fbed28f89e4625178650c797efc62933ba911f6",
+    ".artifacts/source-loading/session_reader_differential.py": "e9a24b86cc12db81dd601a8da38ce7144614222b8b130d1a1c5c7ce4480710a7",
+    ".artifacts/source-loading/session_reader_differential.json": "4f631723b0895372ad098dba11183255ebdc0507c5d9ebe065e42b36061fec5c",
+    ".artifacts/source-loading/reader-red.xml": "421346db96d64b8cb9c129daa4d4ec5518fb904835d125e333b866ad71a2b77b",
+    ".artifacts/source-loading/pace038-040.xml": "e203b77dca5dc28d092217f8e4f12d186399a95e8bf5abfa108452b62577c060"
+  }
+}

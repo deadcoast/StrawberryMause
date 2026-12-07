@@ -1,0 +1,59 @@
+{
+  "workload": "synthetic pipeline with fsynced journal; no native capture",
+  "qt_desktop": true,
+  "qt_platform": "windows",
+  "overlay_visible": true,
+  "overlay_geometry": [
+    2560,
+    1440
+  ],
+  "trusted_journal": true,
+  "events": 432000,
+  "simulated_rate_hz": 120,
+  "simulated_duration_seconds": 3600.0,
+  "wall_seconds": 43.33532730001025,
+  "process_cpu_seconds": 36.984375,
+  "memory_before_qt": {
+    "working_set_bytes": 23977984,
+    "peak_working_set_bytes": 23977984,
+    "private_bytes": 14831616
+  },
+  "memory_before": {
+    "working_set_bytes": 108244992,
+    "peak_working_set_bytes": 108244992,
+    "private_bytes": 53350400
+  },
+  "memory_before_snapshot": {
+    "working_set_bytes": 127623168,
+    "peak_working_set_bytes": 129257472,
+    "private_bytes": 72695808
+  },
+  "memory_after": {
+    "working_set_bytes": 125530112,
+    "peak_working_set_bytes": 129257472,
+    "private_bytes": 70815744
+  },
+  "memory_immediately_after_snapshot": {
+    "working_set_bytes": 127635456,
+    "peak_working_set_bytes": 129257472,
+    "private_bytes": 72695808
+  },
+  "journal_bytes": 83578105,
+  "python": "3.13.12",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "source_sha256": {
+    "src/maus/domain/capture.py": "d2232bdd05d50d335f441fafee9bda5e0b6163e369b97d3b763169664e019027",
+    "src/maus/domain/session.py": "efb1dbc5efaa93fad3fc09d955c52b2512f1931e6a3c28f9c777cdfd0a91c566",
+    "src/maus/domain/packed.py": "1e7e099e473a90a0f0f97a221b286fb7270f4d95b25bbc909c7c52f399a93f59",
+    "src/maus/application/recording_journal.py": "80bda7e7a7f4405af6c37f978af603514a2bb4899e83eae535f6f42554491808",
+    "scripts/benchmark_capture.py": "de2e28fed6e8af3469bbfcea5227068f47ce69e16c7e3e29af03621c0b7b1a70",
+    "src/maus/application/controller.py": "a0c41ff269f5ba37bd38e3d384a9272e1d677d87e2a9ac3da4480521c64f6270",
+    "src/maus/ui/app.py": "e53dcee5b3d814d6c839702a7ad20d7d7c325c3c429e393bf06f119906b91a48",
+    "src/maus/ui/window.py": "7dc52fc6e45a5d8f7b567d818f8016f8daa6efd671d5e4975fbfe14e844f2028",
+    "src/maus/ui/timeline.py": "8222aa112a7855016253ca95771a578f1c39a2ee1594427f31e4de2ddf109bf1",
+    "src/maus/ui/overlay.py": "c48df9b08c6c22a7871676862ba257de8fbdeb90a55a71b4a15eeb9e3c2a70ea",
+    "src/maus/ui/event_index.py": "740fb0aeba88dffeaf72ef0900cd3bf110f82315419a0d5ca3b203de96b1d34d",
+    "src/maus/platforms/windows.py": "cd661a903c93fc989dfda05cde12a225c0ce60084914e3a56171502c875bcd35"
+  },
+  "acceptance_limitations": "Accelerated synthetic input, not native capture or sustained CPU/latency acceptance. Qt renderer is identified by qt_platform; the Windows renderer includes native fonts and widgets. The overlay is visible. No mouse input is injected."
+}

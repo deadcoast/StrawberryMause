@@ -1,0 +1,53 @@
+{
+  "recorded_at": "2026-09-14T11:03:12.687436+00:00",
+  "commit_before_rebuild": "385bb233b7ed5bc1c00d0f0398340cbfba360f76",
+  "platform": "Windows x64",
+  "baseline": {
+    "command": "PYTHONPATH=src python -m pytest -q -p no:cacheprovider",
+    "python": "3.14.3",
+    "exit_code": 0,
+    "passed": 13,
+    "interpretation": "Original tests pass but cover demonstrations and enforce some behavior contrary to the source specification."
+  },
+  "original_asset_sha256": {
+    "src/maus/python/core/event_pipeline.py": "4680475a92bfff13e8ba31d3fc282f808eb6a1688ec52708da9cec19f4a82dd6",
+    "src/maus/python/platform/macos_capture.py": "dde0b858d3dba63152d2ae21f08a02997e6114f0668b26eadf54a8576d75a172",
+    "scripts/maus_playback.py": "11d92fc4e656c76a648f9cb835f92dd9c8f3e24e16938ae40ca853816e91c6fe",
+    "ts/maus/schema.ts": "fd4eb104af92bc9ebd48c76cc7946bb62b31644f6866331d02d4e77c764cda09",
+    ".github/workflows/ci.yml": "a00a3abe11efcab2d47eb76c7f879d79a930f688cfc64de2fc194bd7917a2cbf"
+  },
+  "observations": [
+    {
+      "requirement": "OGM-004",
+      "finding": "EventPipeline stores quantized grid integers (center=50 with grid_size=100) rather than source-defined normalized coordinates (center=0.5).",
+      "path": "src/maus/python/core/event_pipeline.py"
+    },
+    {
+      "requirement": "OGM-008",
+      "finding": "Missing Quartz or denied trust returns fabricated events; default event tap is active rather than listen-only.",
+      "path": "src/maus/python/platform/macos_capture.py"
+    },
+    {
+      "requirement": "OGM-010",
+      "finding": "Playback sleeps and logs; no native output implementation.",
+      "path": "scripts/maus_playback.py"
+    },
+    {
+      "requirement": "OGM-006",
+      "finding": "TypeScript expects width/height/t/tuple grid whereas Python writes resolution/time/object grid.",
+      "path": "ts/maus/schema.ts"
+    },
+    {
+      "requirement": "OGM-003",
+      "finding": "CI YAML defines name/on/jobs twice and has no Windows runner or reliable Python-to-TS artifact handoff.",
+      "path": ".github/workflows/ci.yml"
+    },
+    {
+      "requirement": "OGM-016",
+      "finding": "BerryTimeline and BerryWindow specified in source documentation; no implemented desktop UI found in baseline inventory.",
+      "path": "Docs/project_design/architecture/BerryTimeline.md"
+    }
+  ],
+  "scope_decision": "User confirmed complete local Windows/macOS application; preserve later roadmap requirements and experimental source.",
+  "native_acceptance": "No native playback, capture fidelity, macOS runtime, UI, or performance acceptance is claimed by this baseline."
+}

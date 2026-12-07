@@ -77,9 +77,9 @@ Support resources for system optimization, security, and accessibility.
 
 ### Related
 
-- Parent: [../INDEX.md](../INDEX.md)
-- User Support: [../user/INDEX.md](../user/INDEX.md)
-- Reference: [../reference/INDEX.md](../reference/INDEX.md)
+- Parent: [../INDEX.md](../INDEX.maus.md)
+- User Support: [../user/INDEX.md](../INDEX.maus.md)
+- Reference: [../reference/INDEX.md](../../project_design/reference/INDEX.maus.md)
 
 ### Tags
 

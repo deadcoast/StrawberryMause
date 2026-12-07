@@ -1,0 +1,117 @@
+win32_host.cpp
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusImaging.h(84): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusImaging.h(84): error C2440: 'initializing': cannot convert from 'const char [37]' to 'int'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusImaging.h(84): note: There is no context in which this conversion is possible
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusImaging.h(85): error C2146: syntax error: missing ';' before identifier 'IImageBytes'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusImaging.h(85): error C2059: syntax error: 'public'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusImaging.h(86): error C2143: syntax error: missing ';' before '{'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusImaging.h(86): error C2447: '{': missing function header (old-style formal list?)
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusImaging.h(291): error C3646: 'id': unknown override specifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusImaging.h(291): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(397): error C2061: syntax error: identifier 'IStream'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(407): error C2061: syntax error: identifier 'IStream'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(417): error C2061: syntax error: identifier 'IStream'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(455): error C2061: syntax error: identifier 'PROPID'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(456): error C2061: syntax error: identifier 'PROPID'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(457): error C2061: syntax error: identifier 'PROPID'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(465): error C2061: syntax error: identifier 'PROPID'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(483): error C2535: 'Gdiplus::Image::Image(void)': member function already defined or declared
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(396): note: see declaration of 'Gdiplus::Image::Image'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(519): error C2061: syntax error: identifier 'IStream'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(529): error C2061: syntax error: identifier 'IStream'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(773): error C2061: syntax error: identifier 'IStream'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(829): error C2061: syntax error: identifier 'IStream'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(828): error C2535: 'Gdiplus::Metafile::Metafile(void)': member function already defined or declared
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(773): note: see declaration of 'Gdiplus::Metafile::Metafile'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(836): error C2061: syntax error: identifier 'IStream'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(835): error C2535: 'Gdiplus::Metafile::Metafile(void)': member function already defined or declared
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(773): note: see declaration of 'Gdiplus::Metafile::Metafile'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(845): error C2061: syntax error: identifier 'IStream'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(844): error C2535: 'Gdiplus::Metafile::Metafile(void)': member function already defined or declared
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(773): note: see declaration of 'Gdiplus::Metafile::Metafile'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(870): error C2061: syntax error: identifier 'IStream'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(938): error C2535: 'Gdiplus::Metafile::Metafile(void)': member function already defined or declared
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusHeaders.h(773): note: see declaration of 'Gdiplus::Metafile::Metafile'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1145): error C2065: 'IStream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1145): error C2065: 'stream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1145): error C2065: 'image': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1145): error C2275: 'Gdiplus::GpImage': expected an expression instead of a type
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1145): warning C4229: anachronism used: modifiers on data are ignored
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1151): error C2065: 'IStream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1151): error C2065: 'stream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1151): error C2065: 'image': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1151): error C2275: 'Gdiplus::GpImage': expected an expression instead of a type
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1151): warning C4229: anachronism used: modifiers on data are ignored
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1168): error C2061: syntax error: identifier 'IStream'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1256): error C2061: syntax error: identifier 'PROPID'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1259): error C2061: syntax error: identifier 'PROPID'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1262): error C2061: syntax error: identifier 'PROPID'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1274): error C2061: syntax error: identifier 'PROPID'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1298): error C2065: 'IStream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1298): error C2065: 'stream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1298): error C2065: 'bitmap': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1298): error C2275: 'Gdiplus::GpBitmap': expected an expression instead of a type
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1298): warning C4229: anachronism used: modifiers on data are ignored
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1304): error C2065: 'IStream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1304): error C2065: 'stream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1304): error C2065: 'bitmap': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1304): error C2275: 'Gdiplus::GpBitmap': expected an expression instead of a type
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(1304): warning C4229: anachronism used: modifiers on data are ignored
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2235): error C2065: 'IStream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2235): error C2065: 'stream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2236): error C2065: 'header': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2236): error C2275: 'Gdiplus::MetafileHeader': expected an expression instead of a type
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2234): warning C4229: anachronism used: modifiers on data are ignored
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2255): error C2061: syntax error: identifier 'IStream'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2275): error C2065: 'IStream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2275): error C2065: 'stream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2275): error C2065: 'metafile': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2275): error C2275: 'Gdiplus::GpMetafile': expected an expression instead of a type
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2275): warning C4229: anachronism used: modifiers on data are ignored
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2322): error C2065: 'IStream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2322): error C2065: 'stream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2323): error C2275: 'HDC': expected an expression instead of a type
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2323): error C2146: syntax error: missing ')' before identifier 'referenceHdc'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2333): error C2065: 'IStream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2333): error C2065: 'stream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2334): error C2275: 'HDC': expected an expression instead of a type
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusFlat.h(2334): error C2146: syntax error: missing ')' before identifier 'referenceHdc'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusPath.h(145): error C2061: syntax error: identifier 'byte'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(80): error C2065: 'IStream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(80): error C2065: 'stream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(80): error C7550: 'Gdiplus::Metafile::{ctor}': the qualified name in this context names a constructor, not a type
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(81): error C2143: syntax error: missing ';' before '{'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(81): error C2447: '{': missing function header (old-style formal list?)
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(199): error C2065: 'IStream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(199): error C2065: 'stream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(200): error C2275: 'HDC': expected an expression instead of a type
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(200): error C2146: syntax error: missing ')' before identifier 'referenceHdc'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(204): error C2143: syntax error: missing ';' before '{'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(204): error C2447: '{': missing function header (old-style formal list?)
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(216): error C2065: 'IStream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(216): error C2065: 'stream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(217): error C2275: 'HDC': expected an expression instead of a type
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(217): error C2146: syntax error: missing ')' before identifier 'referenceHdc'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(223): error C2143: syntax error: missing ';' before '{'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(223): error C2447: '{': missing function header (old-style formal list?)
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(235): error C2065: 'IStream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(235): error C2065: 'stream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(236): error C2275: 'HDC': expected an expression instead of a type
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(236): error C2146: syntax error: missing ')' before identifier 'referenceHdc'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(242): error C2143: syntax error: missing ';' before '{'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(242): error C2447: '{': missing function header (old-style formal list?)
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(284): error C2065: 'IStream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(284): error C2065: 'stream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(285): error C2065: 'header': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(285): error C2275: 'Gdiplus::MetafileHeader': expected an expression instead of a type
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(283): error C2761: 'GetMetafileHeader': redeclaration of member is not allowed
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(287): error C2143: syntax error: missing ';' before '{'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusMetafile.h(287): error C2447: '{': missing function header (old-style formal list?)
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusBitmap.h(50): error C2065: 'IStream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusBitmap.h(50): error C2065: 'stream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusBitmap.h(51): error C2275: 'BOOL': expected an expression instead of a type
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusBitmap.h(51): error C2146: syntax error: missing ')' before identifier 'useEmbeddedColorManagement'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusBitmap.h(53): error C2143: syntax error: missing ';' before '{'
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusBitmap.h(53): error C2447: '{': missing function header (old-style formal list?)
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusBitmap.h(85): error C2065: 'IStream': undeclared identifier
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\GdiplusBitmap.h(85): fatal error C1003: error count exceeds 100; stopping compilation

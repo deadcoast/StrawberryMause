@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "architecture": "win_amd64",
+  "msvc": "14.44.35207",
+  "sdk": "10.0.26100.0",
+  "sources": ["host.cpp", "controls.cpp", "timeline.cpp", "dialogs.cpp", "frame.cpp", "overlay.cpp", "accessibility.cpp"],
+  "libraries": ["user32", "gdi32", "gdiplus", "comctl32", "comdlg32", "ole32", "shell32", "uiautomationcore", "oleacc", "oleaut32", "uuid"],
+  "compile_flags": ["/nologo", "/std:c++17", "/EHsc", "/O2", "/W4", "/LD", "/MT", "/Brepro", "/DUNICODE", "/D_UNICODE", "/DMAUS_NATIVE_BUILD"],
+  "link_flags": ["/INCREMENTAL:NO", "/Brepro", "/DYNAMICBASE", "/NXCOMPAT"]
+}

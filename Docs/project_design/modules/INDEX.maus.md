@@ -51,9 +51,9 @@ User-facing guides for StrawberryMaus modules.
 
 ### Related
 
-- Parent: [../INDEX.md](../INDEX.md)
-- Architecture: [../architecture/INDEX.md](../architecture/INDEX.md)
-- User Guides: [../user/INDEX.md](../user/INDEX.md)
+- Parent: [../INDEX.md](../../INDEX.maus.md)
+- Architecture: [../architecture/INDEX.md](../architecture/INDEX.maus.md)
+- User Guides: [../user/INDEX.md](../../user/INDEX.maus.md)
 
 ### Tags
 

@@ -2,24 +2,29 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 from typing import Any
 
+from maus.python.analysis.ast_diff import (
+    ASTNode,
+    compute_delta,
+    hash_content,
+    prioritize_insertions,
+)
 
-def _load_nodes(data: dict) -> list[dict[str, Any]]:
-    nodes = data.get("nodes")
-    if isinstance(nodes, list):
-        return [n for n in nodes if isinstance(n, dict)]
+
+def _load_nodes(data: object) -> list[dict[str, Any]]:
     # Backward-compat: allow top-level list
     if isinstance(data, list):
         return [n for n in data if isinstance(n, dict)]
+    if isinstance(data, dict):
+        nodes = data.get("nodes")
+        if isinstance(nodes, list):
+            return [n for n in nodes if isinstance(n, dict)]
     return []
 
 
-def _to_ast_nodes(nodes_raw: list[dict[str, Any]]) -> list[Any]:
-    from maus_doc.ast_diff import ASTNode, hash_content
-
+def _to_ast_nodes(nodes_raw: list[dict[str, Any]]) -> list[ASTNode]:
     ast_nodes: list[ASTNode] = []
     for d in nodes_raw:
         node_id = str(d.get("id", ""))
@@ -52,11 +57,6 @@ def main() -> int:
         "--json", action="store_true", help="Output results as JSON"
     )
     args = parser.parse_args()
-
-    repo_root = Path(__file__).resolve().parents[1]
-    sys.path.insert(0, str(repo_root / "src"))
-
-    from maus_doc.ast_diff import compute_delta, prioritize_insertions
 
     old_path = Path(args.old)
     new_path = Path(args.new)

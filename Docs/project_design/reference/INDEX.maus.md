@@ -90,8 +90,8 @@ Technical reference materials for developers and advanced users.
 
 ### Related
 
-- Parent: [../INDEX.md](../INDEX.md)
-- Architecture: [../architecture/INDEX.md](../architecture/INDEX.md)
+- Parent: [../INDEX.md](../../INDEX.maus.md)
+- Architecture: [../architecture/INDEX.md](../architecture/INDEX.maus.md)
 - Implementation: [../json/implementation_guide.md](../json/implementation_guide.md)
 
 ### Tags

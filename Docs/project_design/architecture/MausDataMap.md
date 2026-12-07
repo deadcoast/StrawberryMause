@@ -38,5 +38,5 @@ Tag: [#MausDataMap]
 
 ## Related
 
-- File format reference: [../File-Format.md](../File-Format.md)
+- File format reference: [../File-Format.md](../reference/File-Format.md)
 - System architecture: [../../sys-architecture.md](../../sys-architecture.md#file_format_spec)

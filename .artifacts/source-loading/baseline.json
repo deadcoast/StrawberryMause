@@ -1,0 +1,8 @@
+{
+  "events": 40000,
+  "file_bytes": 4453210,
+  "retained_bytes": 15526093,
+  "peak_bytes": 47608940,
+  "events_type": "tuple",
+  "scope": "isolated allocations inside load_session; source file already exists"
+}

@@ -1,8 +1,10 @@
 from __future__ import annotations
 
-import time
 from pathlib import Path
 
+import pytest
+
+from maus.platforms.base import NativeUnavailable
 from maus.python.core.event_pipeline import EventPipeline, RawMouseEvent
 from maus.python.core.mathematic_grid import ScreenSpec
 from maus.python.platform.macos_capture import MacOSCaptureConfig, MacOSMouseCapture
@@ -10,10 +12,10 @@ from maus.python.platform.macos_capture import MacOSCaptureConfig, MacOSMouseCap
 
 def test_event_pipeline_snapshot_roundtrip(tmp_path: Path) -> None:
     screen = ScreenSpec(1920, 1080)
-    pipe = EventPipeline(screen, grid_size=100, time_scale=1.0)
-    now = int(time.time() * 1000)
+    pipe = EventPipeline(screen, grid_size=100, time_scale=1.0, clock=lambda: 1.0)
+    now = 1000
     raw = RawMouseEvent(
-        x=960, y=540, button='left', type='click', modifiers=['cmd'], timestamp_ms=now
+        x=960, y=540, button='left', type='click', modifiers=('cmd',), timestamp_ms=now
     )
     pipe.process(raw)
     mdm = pipe.snapshot()
@@ -23,14 +25,13 @@ def test_event_pipeline_snapshot_roundtrip(tmp_path: Path) -> None:
     mdm2 = MausDataMap.from_json(text)
     assert len(mdm2.events) == 1
     assert mdm2.header.resolution == (1920, 1080)
+    assert mdm2.events[0].time == 0
+    assert mdm2.header.duration == 0
 
 
-def test_macos_capture_fallback(monkeypatch) -> None:
-    # Force capture to fallback by simulating no Quartz and not trusted
+@pytest.mark.macos_legacy
+def test_macos_capture_missing_platform_never_fabricates_events() -> None:
     cap = MacOSMouseCapture(logger=None)
     cap.available = False
-    evts = cap.capture(MacOSCaptureConfig(duration_ms=50, poll_ms=10))
-    assert len(evts) >= 1
-    assert all(hasattr(e, 'x') and hasattr(e, 'y') for e in evts)
-
-
+    with pytest.raises(NativeUnavailable):
+        cap.capture(MacOSCaptureConfig(duration_ms=50, poll_ms=10))

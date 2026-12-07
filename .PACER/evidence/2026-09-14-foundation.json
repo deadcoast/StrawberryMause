@@ -1,0 +1,9 @@
+{
+  "recorded_at": "2026-09-14T11:08:22.806728+00:00",
+  "command": "uv --cache-dir .uv-cache run --no-sync pytest tests/test_pacer.py tests/test_build_contract.py tests/test_tooling_resources.py tests/test_reasoner.py tests/test_session_contract.py tests/test_maus_data_map.py tests/test_mathematic_grid.py tests/test_event_pipeline_accuracy.py -q",
+  "python_passed": 96,
+  "typescript_passed": 36,
+  "typescript_build": "npm run build passed",
+  "wheel": "uv build plus scripts/check_wheel.py passed from extracted wheel outside checkout; 14 imports",
+  "scope": "Portable contract/governance/build mechanics only; native capture/playback, GUI and performance not yet accepted."
+}

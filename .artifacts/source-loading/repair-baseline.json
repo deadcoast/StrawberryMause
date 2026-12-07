@@ -1,0 +1,14 @@
+{
+  "input_events": 40000,
+  "recovered_events": 39999,
+  "issues": [
+    "Event 1: excluded invalid segment (Grid coordinates must be finite numbers in 0..1)"
+  ],
+  "source_bytes": 4453207,
+  "retained_bytes": 15575777,
+  "peak_bytes": 37590701,
+  "events_type": "tuple",
+  "source_preserved": true,
+  "scope": "Python allocations inside diagnostic repair of generated40k-event JSON with one invalid coordinate; file preexists before tracing",
+  "source_sha256": "058411e4a64a6f117458a9da79e820fb99ddacdf2c523fddd7abe12ef4d71046"
+}

@@ -1,0 +1,149 @@
+{
+  "pace": "PAC-042",
+  "recorded_utc": "2026-09-15T12:39:59.466503+00:00",
+  "python": "3.13.12",
+  "scope": "Pure packed input, pattern analysis, declarative pre-playback plugin and TimelineEditor regressions; no desktop/native APIs.",
+  "measurement_method": "Build 40000-event packed source before tracemalloc; gc.collect(); trace only the named operation; count retained Event objects before/after outside tracing. Consume gesture iterator to tuple of spans after the change.",
+  "workload": "Lowercase UUID move/drag records. One complete gesture or 8000 repeated five-event click/drag/drag/drag/release gestures. Grid (index%1920)/1920, ((index*7)%1080)/1080 for moving samples, otherwise (0.5,0.5). Relative spacing8ms; repeated gesture starts50ms apart. Late stationary case has only the final five samples stationary.",
+  "before": [
+    {
+      "kind": "moving_drag",
+      "operation": "gestures",
+      "retained_bytes": 11196155,
+      "peak_bytes": 11257932,
+      "retained_Events": 40000
+    },
+    {
+      "kind": "moving_drag",
+      "operation": "analyze",
+      "retained_bytes": 247034,
+      "peak_bytes": 15647990,
+      "retained_Events": 0
+    },
+    {
+      "kind": "stationary_drag",
+      "operation": "analyze",
+      "retained_bytes": 3650401,
+      "peak_bytes": 21535973,
+      "retained_Events": 4
+    },
+    {
+      "kind": "repeated",
+      "operation": "analyze",
+      "retained_bytes": 13939718,
+      "peak_bytes": 25218767,
+      "retained_Events": 32000
+    },
+    {
+      "kind": "repeated",
+      "operation": "plugin",
+      "retained_bytes": 9155680,
+      "peak_bytes": 25219151,
+      "retained_Events": 32000
+    }
+  ],
+  "after": [
+    {
+      "kind": "moving_drag",
+      "operation": "gestures",
+      "records": 40000,
+      "retained_bytes": 117035,
+      "peak_bytes": 281151,
+      "seconds": 0.42,
+      "retained_Events": 0
+    },
+    {
+      "kind": "moving_drag",
+      "operation": "analyze",
+      "records": 40000,
+      "retained_bytes": 117018,
+      "peak_bytes": 281199,
+      "seconds": 1.428,
+      "retained_Events": 0,
+      "patterns": 0,
+      "suggestions": 0,
+      "preview_storage": null,
+      "removed": 0
+    },
+    {
+      "kind": "late_stationary",
+      "operation": "analyze",
+      "records": 40000,
+      "retained_bytes": 1202419,
+      "peak_bytes": 2101217,
+      "seconds": 3.779,
+      "retained_Events": 0,
+      "patterns": 0,
+      "suggestions": 1,
+      "preview_storage": "PackedEvents",
+      "removed": 2
+    },
+    {
+      "kind": "stationary_drag",
+      "operation": "analyze",
+      "records": 40000,
+      "retained_bytes": 3521228,
+      "peak_bytes": 3873006,
+      "seconds": 1.505,
+      "retained_Events": 0,
+      "patterns": 0,
+      "suggestions": 1,
+      "preview_storage": "PackedEvents",
+      "removed": 39996
+    },
+    {
+      "kind": "repeated",
+      "operation": "analyze",
+      "records": 40000,
+      "retained_bytes": 5775210,
+      "peak_bytes": 7474517,
+      "seconds": 4.79,
+      "retained_Events": 0,
+      "patterns": 1,
+      "suggestions": 1,
+      "preview_storage": "PackedEvents",
+      "removed": 8000
+    },
+    {
+      "kind": "repeated",
+      "operation": "plugin",
+      "records": 40000,
+      "retained_bytes": 1151852,
+      "peak_bytes": 7476349,
+      "seconds": 5.301,
+      "retained_Events": 0,
+      "preview_storage": "PackedEvents",
+      "remaining": 32000
+    }
+  ],
+  "red": {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_patterns.py -q --override-ini addopts=",
+    "result": "4 failed, 13 passed in21.96s",
+    "peaks": [
+      15649583,
+      21535869,
+      25218663,
+      25220087
+    ],
+    "late_removal_baseline": "Hash-verified archived analyze_patterns loaded only in an isolated process:1 failed/17 deselected, peak29186826B."
+  },
+  "green": {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_patterns.py -q --override-ini addopts=",
+    "result": "18 passed in27.81s"
+  },
+  "static": {
+    "ruff_check": "passed",
+    "ruff_format_check": "2 files already formatted",
+    "pyright": "0 errors,0 warnings,0 informations"
+  },
+  "limitations": [
+    "Python allocations for 40000 input events; no full-hour/RSS/whole-desktop acceptance claim.",
+    "Required public repeated-workflow ID tuples and removed_ids remain proportional to reported events.",
+    "Traced elapsed time is diagnostic, not a CPU acceptance or benchmark guarantee."
+  ],
+  "sha256": {
+    "src/maus/domain/patterns.py": "860b0cf05db3b433c3ceff83505fd653a958f686e0a51ab045cf57b33e3d197d",
+    "tests/test_patterns.py": "11842a1df205320403835916096cdbf28864dcef6d924a5136dcaf71af08c077",
+    ".artifacts/source-transforms/pac042-patterns-before.py": "d7d915598cbf61443e897235f596a0d5519b2d3d4516b37c9d18eb9a85b6b955"
+  }
+}

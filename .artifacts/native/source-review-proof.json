@@ -1,0 +1,40 @@
+{
+  "scope": "Exact C++ source excerpts with inert dependencies; no HWNDs, User32 calls, COM, hooks or input",
+  "scenarios": [
+    {
+      "scenario": "dialog-close",
+      "before_exit_code": 1,
+      "before_output": "Cancel must retain blobs belonging to queued changes",
+      "after_exit_code": 0,
+      "after_output": "dialog-close: source contract passed; no native windows or input"
+    },
+    {
+      "scenario": "dialog-cancel",
+      "before_exit_code": 1,
+      "before_output": "Cancel must retain blobs belonging to queued changes",
+      "after_exit_code": 0,
+      "after_output": "dialog-cancel: source contract passed; no native windows or input"
+    },
+    {
+      "scenario": "timeline-cache",
+      "before_exit_code": 1,
+      "before_output": "later selection must not evict a retained focused selection",
+      "after_exit_code": 0,
+      "after_output": "timeline-cache: source contract passed; no native windows or input"
+    },
+    {
+      "scenario": "overlay-cache",
+      "before_exit_code": 1,
+      "before_output": "later selection must not evict a retained focused selection",
+      "after_exit_code": 0,
+      "after_output": "overlay-cache: source contract passed; no native windows or input"
+    },
+    {
+      "scenario": "busy-tab",
+      "before_exit_code": 1,
+      "before_output": "Tab must leave a timeline while its event navigation is unavailable",
+      "after_exit_code": 0,
+      "after_output": "busy-tab: source contract passed; no native windows or input"
+    }
+  ]
+}

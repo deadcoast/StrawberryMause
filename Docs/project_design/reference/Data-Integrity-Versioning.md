@@ -1,5 +1,7 @@
 # Data Integrity & Versioning
 
+> Retained integrity and migration design. Normal file opening is strict; repair is an explicit diagnostic operation that preserves the original and publishes to a separate destination. Recording-journal recovery is also explicit. Do not infer general major-version compatibility or silent dropping of invalid events from the goals below.
+
 ## Goals
 
 Ensure `.maus` files remain readable and correct across versions and edits.

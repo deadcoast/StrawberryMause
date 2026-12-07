@@ -1,0 +1,17 @@
+{
+  "compiler": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+  "exit_code": 1,
+  "compile_exit_code": 0,
+  "no_hwnd": false,
+  "visible_windows": false,
+  "input_injected": false,
+  "output": "read initial cursor",
+  "source_sha256": {
+    "src/maus/native/windows/overlay.cpp": "7f130f4c5ad762a20660a460fd84c1c22ec2acc33be28173f2056cd099355262",
+    "tests/native/overlay_probe.cpp": "ae6b0734be30077e279059b9755b2dfe1b778e58b2bb67f5b675954ccc986e5a",
+    "scripts/native/build_overlay_probe.ps1": "083e665a2eb1015d0a3e679587f8c28fa54fac9537bd4505cc813b83e7fe1a41",
+    "src/maus/native/windows/overlay.h": "d13256b9333962cc84b50f4dc2f3d4fdbb3b5e381df2120b8e3be067dd768b37",
+    "src/maus/native/windows/host_api.h": "4966b206130a57ca2bf1c690a0348bef691b1a6b37c430d1cec83fc6081ba4ae",
+    "src/maus/native/windows/abi.h": "16e094d679d9632ea80a4ceba2db076db0149930dec3003a0d019ba966c3a95c"
+  }
+}

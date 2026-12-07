@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-09-15 04:39:32 UTC",
+  "active_task": "PAC-011",
+  "active_nodule": "NDL-001",
+  "scope": "Bounded Windows source-flow review and refactoring in PAC-028 through PAC-031; comprehensive application work remains active.",
+  "changes": [
+    {
+      "pac": "PAC-028",
+      "flow": "Bytes -> migration/recovery validation -> file publication -> Windows continuation",
+      "requirements": [
+        "OGM-004",
+        "OGM-013",
+        "OGM-021",
+        "OGM-022",
+        "OGM-029"
+      ],
+      "corrections": [
+        "Canonical decoded-object validation avoids a lossy JSON reparse in migration, repair and journal headers; fractional integer fields remain invalid and huge grid integers fail as ValueError.",
+        "One shared publication module owns text streams and staging paths; storage owns serialization and exports retain lazy native snapshots.",
+        "Committed named versions return temporary-link cleanup warnings; failures before commit retain the primary error and secondary cleanup notes.",
+        "Successful replacement relinquishes the staging pathname, preserving a later owner's file at the reused name.",
+        "Video cleanup preserves primary failures and cancellation with structured cleanup diagnostics delivered through the existing owned controller completion before idle."
+      ],
+      "observed_pre_fix": [
+        "9 migration/recovery invalid-number regressions failed before correction.",
+        "4 storage publication/cleanup regressions failed before correction.",
+        "2 buffered write plus close regressions failed before correction; close-only failure control passed.",
+        "2 JSON export ownership/primary-diagnostic regressions failed before correction.",
+        "7 expanded video cleanup/cancellation regressions failed before correction.",
+        "Controller cancellation cleanup-detail regression failed while ordinary cancellation control passed after correcting a fake-bridge fixture."
+      ],
+      "refutations": [
+        "No new duplicate JSON property-name prohibition imposed; existing reader behavior and duplicate event-ID requirements retained.",
+        "Shared text-publication extraction independently reviewed without a supported new defect.",
+        "The final process cleanup metadata path was questioned during review but was already corrected; four direct cancellation/broken-pipe plus kill/wait cases passed without further production edits."
+      ]
+    },
+    {
+      "pac": "PAC-029",
+      "flow": "Timeline command -> effective timestamp -> collision resolution -> undo/redo -> controller notice",
+      "requirements": [
+        "OGM-014",
+        "OGM-015",
+        "OGM-016"
+      ],
+      "corrections": [
+        "Unchanged effective timestamps are removed from collision handling after identifier validation; unchanged spacing anchors retain simultaneous source order.",
+        "No-op notices and undo-to-saved status match actual document and dirty state; genuine collision warnings remain visible."
+      ],
+      "observed_pre_fix": [
+        "10 tuple/packed timeline and inert presenter regressions failed before correction; unknown-ID controls passed.",
+        "8 controller-status regressions failed before correction; failure-path controls passed."
+      ],
+      "refutations": [
+        "Actual collision requests retain accepted adjusted time and matching packet/index.",
+        "Queued old commands rejected after undo, reused event identifiers and document replacement."
+      ]
+    },
+    {
+      "pac": "PAC-030",
+      "flow": "Pattern analysis -> proposal/plugin -> accepted session -> selected-range playback",
+      "requirements": [
+        "OGM-010",
+        "OGM-020",
+        "OGM-031"
+      ],
+      "corrections": [
+        "Retain an equivalent free-move dispatch at every distinct timestamp; compress equivalent simultaneous free moves and stationary drags."
+      ],
+      "observed_pre_fix": [
+        "4 direct-proposal/pre-playback-plugin selected-range cursor regressions failed before correction."
+      ],
+      "refutations": [
+        "Stale dialog identities rejected; accepted candidate preserved exactly with metadata, membership, selection and undo/redo.",
+        "1326 sampled held-drag ranges preserved modeled cursor/button/modifier state; callback-count caveat does not permit changed cursor outcomes."
+      ]
+    },
+    {
+      "pac": "PAC-031",
+      "flow": "Document identity -> viewport packets -> renderer result -> pick/resize receipt -> presenter",
+      "requirements": [
+        "OGM-009",
+        "OGM-016",
+        "OGM-017",
+        "OGM-018"
+      ],
+      "corrections": [
+        "Typed ABI results distinguish expired pick replies from real presentation errors.",
+        "Host preserves overlay consumer error codes.",
+        "Projection padding covers accepted DPI scales against reported physical width.",
+        "Host acknowledges differing accepted width under current identity; SYSTEM replies merge width only, preserving newer zoom."
+      ],
+      "evidence": ".artifacts/native/projection-proof.json",
+      "refutations": [
+        "Other stale updates and malformed/capacity/native errors remain failures.",
+        "Viewport acknowledgement echo suppressed at equal width and queue errors remain visible.",
+        "Acknowledgement initially reverted newer zoom; reproduced and corrected before final verification."
+      ]
+    }
+  ],
+  "validation": {
+    "passed": 402,
+    "deselected": 4,
+    "inert_cpp_scenarios": 16,
+    "junit": ".artifacts/source-flows-review/tests.xml",
+    "junit_sha256": "177949717c171c1c3542fa4385f074b46e1f507033191f272c683389d8b24279",
+    "checks": [
+      {
+        "command": ".venv/Scripts/python.exe -m pytest tests/test_storage.py tests/test_session_contract.py tests/test_maus_data_map.py tests/test_exports.py tests/test_timeline.py tests/test_packed_events.py tests/test_patterns.py tests/test_playback.py tests/test_extensions.py tests/test_conflicts.py tests/test_controller_operations.py tests/test_native_workflows.py tests/test_native_presenter.py tests/test_native_packets.py tests/test_native_source_review.py tests/test_video_backend.py -o addopts= -m 'not macos_legacy and not native' -q --junitxml=.artifacts/source-flows-review/tests.xml",
+        "exit_code": 0,
+        "output": "........................................................................ [ 17%]\r\n........................................................................ [ 35%]\r\n........................................................................ [ 53%]\r\n........................................................................ [ 71%]\r\n........................................................................ [ 89%]\r\n..........................................                               [100%]\r\n402 passed, 4 deselected in 10.82s\r\n",
+        "note": ""
+      },
+      {
+        "command": ".venv/Scripts/ruff.exe check src/maus/application/controller.py src/maus/application/export.py src/maus/application/integrity.py src/maus/application/publication.py src/maus/application/recording_journal.py src/maus/application/storage.py src/maus/application/video.py src/maus/domain/session.py src/maus/domain/timeline.py src/maus/domain/patterns.py src/maus/ui/windows/bridge.py src/maus/ui/windows/presenter.py src/maus/ui/windows/workflows.py tests/test_storage.py tests/test_session_contract.py tests/test_maus_data_map.py tests/test_exports.py tests/test_timeline.py tests/test_packed_events.py tests/test_patterns.py tests/test_playback.py tests/test_extensions.py tests/test_conflicts.py tests/test_controller_operations.py tests/test_native_workflows.py tests/test_native_presenter.py tests/test_native_packets.py tests/test_native_source_review.py tests/test_video_backend.py",
+        "exit_code": 0,
+        "output": "All checks passed!\n",
+        "note": ""
+      },
+      {
+        "command": ".venv/Scripts/ruff.exe format --check src/maus/application/controller.py src/maus/application/export.py src/maus/application/integrity.py src/maus/application/publication.py src/maus/application/recording_journal.py src/maus/application/storage.py src/maus/application/video.py src/maus/domain/session.py src/maus/domain/timeline.py src/maus/domain/patterns.py src/maus/ui/windows/bridge.py src/maus/ui/windows/presenter.py src/maus/ui/windows/workflows.py tests/test_storage.py tests/test_session_contract.py tests/test_maus_data_map.py tests/test_exports.py tests/test_timeline.py tests/test_packed_events.py tests/test_patterns.py tests/test_playback.py tests/test_extensions.py tests/test_conflicts.py tests/test_controller_operations.py tests/test_native_workflows.py tests/test_native_presenter.py tests/test_native_packets.py tests/test_native_source_review.py tests/test_video_backend.py",
+        "exit_code": 1,
+        "output": "unformatted: File would be reformatted\n   --> tests\\test_timeline.py:385:32\n    |\n384 |     ]\n    -     assert editor.warnings == (\n    -         'Event up moved from 10 to 11 ms to avoid a collision.',\n    -     )\n385 +     assert editor.warnings == ('Event up moved from 10 to 11 ms to avoid a collision.',)\n386 |     assert editor.selection == {'down', 'up'} and editor.dirty\n    |\n\n1 file would be reformatted, 28 files already formatted\n",
+        "note": ""
+      },
+      {
+        "command": ".venv/Scripts/pyright.exe src/maus/application/controller.py src/maus/application/export.py src/maus/application/integrity.py src/maus/application/publication.py src/maus/application/recording_journal.py src/maus/application/storage.py src/maus/application/video.py src/maus/domain/session.py src/maus/domain/timeline.py src/maus/domain/patterns.py src/maus/ui/windows/bridge.py src/maus/ui/windows/presenter.py src/maus/ui/windows/workflows.py tests/test_storage.py tests/test_session_contract.py tests/test_maus_data_map.py tests/test_exports.py tests/test_timeline.py tests/test_packed_events.py tests/test_patterns.py tests/test_playback.py tests/test_extensions.py tests/test_conflicts.py tests/test_controller_operations.py tests/test_native_workflows.py tests/test_native_presenter.py tests/test_native_packets.py tests/test_native_source_review.py tests/test_video_backend.py",
+        "exit_code": 0,
+        "output": "0 errors, 0 warnings, 0 informations\n",
+        "note": ""
+      },
+      {
+        "command": ".venv/Scripts/ruff.exe format --check src/maus/application/controller.py src/maus/application/export.py src/maus/application/integrity.py src/maus/application/publication.py src/maus/application/recording_journal.py src/maus/application/storage.py src/maus/application/video.py src/maus/domain/session.py src/maus/domain/timeline.py src/maus/domain/patterns.py src/maus/ui/windows/bridge.py src/maus/ui/windows/presenter.py src/maus/ui/windows/workflows.py tests/test_storage.py tests/test_session_contract.py tests/test_maus_data_map.py tests/test_exports.py tests/test_timeline.py tests/test_packed_events.py tests/test_patterns.py tests/test_playback.py tests/test_extensions.py tests/test_conflicts.py tests/test_controller_operations.py tests/test_native_workflows.py tests/test_native_presenter.py tests/test_native_packets.py tests/test_native_source_review.py tests/test_video_backend.py",
+        "exit_code": 0,
+        "output": "29 files already formatted\n",
+        "note": "Rerun after formatting one assertion in test_timeline.py; product source unchanged."
+      }
+    ],
+    "compile_manifest": ".artifacts/native/projection-final-build/build.json",
+    "root_verified_compile_sources": 24,
+    "root_verified_compile_dll_sha256": "fb41398232d08ec3fad6ab223fa4c3fa8541406f59b566232ec557580a135fb1",
+    "execution": "Explicit domain/service/fake frontend tests and inert C++ source excerpts; video backend suite includes encoding generated RGB frames in isolated processes. No native UI DLL loading, desktop execution, or native input checks.",
+    "formatting_note": "Combined run passed before normalizing one test_timeline.py assertion's layout. Final formatting check passes all 29 Python files; no product source changed after that run."
+  },
+  "remaining_source_work": [
+    {
+      "pac": "PAC-032",
+      "scope": "Recording pause/resume timing, late samples, journal end state and editor adoption."
+    },
+    {
+      "pac": "PAC-033",
+      "scope": "Playback range initialization, loop boundaries, display changes and transformed preview lifecycle."
+    }
+  ],
+  "limitations": [
+    "Width acknowledgement is asynchronous; a first projection may use the previous reported width.",
+    "The retained legacy Qt named-version action ignores the optional cleanup warning; recorded for later adapter maintenance.",
+    "These bounded corrections do not certify the comprehensive rebuild as complete."
+  ],
+  "source_and_review_reference_sha256": {
+    "src/maus/application/controller.py": "cb13cb5fd6a60223347a1179733668183fd5992b481fd69231272c678ad18a31",
+    "src/maus/application/export.py": "29526fd8f0245a2bbc2c59f8cd6188bf4a80b1e1275ea380d6f940cb9d2704e1",
+    "src/maus/application/integrity.py": "058411e4a64a6f117458a9da79e820fb99ddacdf2c523fddd7abe12ef4d71046",
+    "src/maus/application/publication.py": "084abaf33425444f246f47fcdf645b8b692c03e455165c6f7348a82227363fd4",
+    "src/maus/application/recording_journal.py": "1b0821c85f327acf08cbd0b58ee4d1c3ccd29e749af6539cea77895b6633cc78",
+    "src/maus/application/storage.py": "57e1a313d34e1a570f337533b9fe828de8a627def7cf25b9596b118d01495af1",
+    "src/maus/application/video.py": "4e22fb4a12969e314c2d38a5c6c87e12a83497ecf1b319e132dc98b94cde6df0",
+    "src/maus/domain/session.py": "64a5037060db9489f507d68c7f999a23d9dcbc5671225c6d6a39c4718f46b2f6",
+    "src/maus/domain/timeline.py": "9076cacd3a2ca5738eee98c96a0d1693d4828cbcfed9e558027d788d298b78c9",
+    "src/maus/domain/patterns.py": "d7d915598cbf61443e897235f596a0d5519b2d3d4516b37c9d18eb9a85b6b955",
+    "src/maus/ui/windows/bridge.py": "e5ed596781fa2ac9473b13c44d55037fbd4468b86a0ff725a18c113c0fe559ef",
+    "src/maus/ui/windows/presenter.py": "2dff6c3cfa6037470505b482f04b7066dc9a8cd3e7ae353ce27309e13b01eb61",
+    "src/maus/ui/windows/workflows.py": "c33e08be8faf9250ae66a438bf06a64bf506e9a12368c09b1c874c9042b86c29",
+    "tests/test_storage.py": "2945f693c1a6cb74f4b99e18986c30726dcdc46073fe5d451f36f616241a4faf",
+    "tests/test_session_contract.py": "cbf54603557c3584137720c06eaef474506429a8b36ebef532de83b2f723248f",
+    "tests/test_maus_data_map.py": "5db49d8ac0da2b88031a418019be0145eb24b51a54d53c4d8d1d62271d012ef7",
+    "tests/test_exports.py": "96a026d76f01206c4e0a2ae65e477b451ebdbf0c3b5d3548fba2f1fcc7e35704",
+    "tests/test_timeline.py": "1709cff02577d80c4bc0026dcf36009117ca1048b87c5cbc6b42d0a879f9ecd1",
+    "tests/test_packed_events.py": "267c4b89e944558701a1db2d960436e32e4c9047b3f8998399614c4cdbdccaff",
+    "tests/test_patterns.py": "e6cbd4d57c0812bad362ab698b0b346234865730cd6e07a5a24e632c2ba4c43c",
+    "tests/test_playback.py": "65cd5398acaf2bc3b2ff6efa626bf3a43be092eb340de8fe07184c85b58da474",
+    "tests/test_extensions.py": "892129e41159819c8ed4fb5a1de450c45cc506cc746f17fee9d438f0d6b4c9e6",
+    "tests/test_conflicts.py": "08e30777d18649b931763e45219cd8e3440136769fda8fb692de1f184da0de4a",
+    "tests/test_controller_operations.py": "2ea51200726f38a3222483bf6f42a7e128256ee98789045352cfba066f9f9dad",
+    "tests/test_native_workflows.py": "90969adfa40058de8e5f72272254b9f7d9bfd8965a11ca7542ccc4461c58f61c",
+    "tests/test_native_presenter.py": "337c016ed72e57c94398e396b1fe0ded2603946764bc91cdb36243dc3d68b907",
+    "tests/test_native_packets.py": "d80f42478ced0ed0ce29bcabb450c0ddac932d26a62a7ff609e1e5356e8194c5",
+    "tests/test_native_source_review.py": "be3c1ac2e38701c2bbae6095ccca44580539a6f29af6763ba99289198a16f0b0",
+    "tests/test_video_backend.py": "90ed55aa0d5395617a6f7297a9c24a0fcf1e8469e6fb47ccc99c06963ff99825",
+    "src/maus/native/windows/host.cpp": "b1798cfac2bd34f877e28c3ad48891f6c4a2b0d8d8e09696f4eff509e39be269",
+    "tests/native/source_review_probe.cpp": "2cbc20b8aec1295d66d321ff898723d0dce9a6695ed10426a209a38b8dd39c43",
+    "src/maus/domain/packed.py": "d2226450ee9e82a311b4d2e467bb2337e32ae8bc24183ff92f385a253d224a24",
+    "src/maus/application/playback.py": "c1c72573756d03bb9ede5b2fb6adeabf724c6ce31c96b1b44bf2eb56f2526a3f",
+    "src/maus/application/extensions.py": "b7745a5f2ae24949c90d22fd47fae6578c0e8a278ce4b2976757e69cc809fd60",
+    "src/maus/ui/windows/view.py": "1c5531940faa916a5e5a8a8226da14c72a81a94c5e64e451d354598400225eb1",
+    "src/maus/ui/windows/packets.py": "d8b1eeb9933509b815e8a853658ea99da98f57aceffbd1b144d1a965ee964d69",
+    "src/maus/ui/windows/dialogs.py": "9ffb2276c1c28ac66119014602fc681de721b71a9f5bd148e188447de942b5c2",
+    "Docs/project_design/reference/File-Format.md": "b470ec10953facc1ddc022faffb5e640cc943a1a6125fa26f428b8b8a93d968f",
+    "Docs/project_design/reference/Data-Integrity-Versioning.md": "4063e41442f51e7e6513ccd7f8aec70f4debb319996f8ff38656229335c7e5bd",
+    "Docs/project_design/architecture/MathMaus.md": "5b3cb596dec4d2fb1f0be4dbb7c2c6a58038df9f67ffeedc791680b3e83a48a5",
+    "Docs/user/Advanced-Editing.md": "f0839a967f3f1e9bbd51f0f1ceae74a50cf7e1059ab7c44a5fa1b92b40334328",
+    "Docs/user/Playback-Guide.md": "5a82b38ec0934ffa8d4eb5e7475bf406abe91c401a21e2d58590bd73cadc5210"
+  }
+}

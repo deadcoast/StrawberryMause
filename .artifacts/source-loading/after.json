@@ -1,0 +1,8 @@
+{
+  "events": 40000,
+  "file_bytes": 4453210,
+  "retained_bytes": 679558,
+  "peak_bytes": 1293197,
+  "events_type": "PackedEvents",
+  "scope": "isolated Python allocations inside load_session; source file already exists"
+}

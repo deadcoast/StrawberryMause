@@ -1,5 +1,7 @@
 # StrawberryMaus - the mouse mapping timeline scripter
 
+> Original product and Mauson design context is retained below. Use [the application index](App-Index.md) for current Windows/macOS workflows, and [PACER](../AGENTS.md) for implementation and acceptance state.
+
 ## index
 
 [Workflow](#tag_flow) | tag: [#TagFlow]
@@ -19,31 +21,31 @@
 
 ### docs
 
-- Application Index: [Application-Index.md](./Application-Index.md)
+- Application Index: [Application-Index.md](App-Index.md)
 - Getting Started: [user/Getting-Started.md](./user/Getting-Started.md)
 - Installation & Permissions: [user/Installation-Permissions.md](./user/Installation-Permissions.md)
 - Recording: [user/Recording-Guide.md](./user/Recording-Guide.md)
 - Editing: [user/Editing-Guide.md](./user/Editing-Guide.md)
 - Advanced Editing: [user/Advanced-Editing.md](./user/Advanced-Editing.md)
 - Playback: [user/Playback-Guide.md](./user/Playback-Guide.md)
-- File Format: [reference/File-Format.md](./reference/File-Format.md)
-- Mauson Linter Checklist: [reference/Mauson-Linter-Checklist.md](./reference/Mauson-Linter-Checklist.md)
-- Data Integrity & Versioning: [reference/Data-Integrity-Versioning.md](./reference/Data-Integrity-Versioning.md)
-- Testing Plan: [reference/Testing-Plan.md](./reference/Testing-Plan.md)
-- Export Schemas: [reference/Export-Schemas.md](./reference/Export-Schemas.md)
-- Plugin API: [reference/Plugin-API.md](./reference/Plugin-API.md)
-- Overlay (BerryWindow): [modules/BerryWindow-Guide.md](./modules/BerryWindow-Guide.md)
-- Timeline (BerryTimeline): [modules/BerryTimeline-Guide.md](./modules/BerryTimeline-Guide.md)
-- Performance: [support/Performance.md](./support/Performance.md)
-- Performance Playbook: [support/Performance-Playbook.md](./support/Performance-Playbook.md)
+- File Format: [reference/File-Format.md](project_design/reference/File-Format.md)
+- Mauson Linter Checklist: [reference/Mauson-Linter-Checklist.md](project_design/reference/Mauson-Linter-Checklist.md)
+- Data Integrity & Versioning: [reference/Data-Integrity-Versioning.md](project_design/reference/Data-Integrity-Versioning.md)
+- Testing Plan: [reference/Testing-Plan.md](project_design/reference/Testing-Plan.md)
+- Export Schemas: [reference/Export-Schemas.md](project_design/reference/Export-Schemas.md)
+- Plugin API: [reference/Plugin-API.md](project_design/reference/Plugin-API.md)
+- Overlay (BerryWindow): [modules/BerryWindow-Guide.md](project_design/modules/BerryWindow-Guide.md)
+- Timeline (BerryTimeline): [modules/BerryTimeline-Guide.md](project_design/modules/BerryTimeline-Guide.md)
+- Performance: [support/Performance.md](user/support/Performance.md)
+- Performance Playbook: [support/Performance-Playbook.md](user/support/Performance-Playbook.md)
 - Permissions UX: [support/Permissions-UX.md](./support/Permissions-UX.md)
-- Security & Privacy: [support/Security-Privacy.md](./support/Security-Privacy.md)
-- Accessibility: [support/Accessibility.md](./support/Accessibility.md)
-- Plugins & Extensions: [support/Plugins.md](./support/Plugins.md)
+- Security & Privacy: [support/Security-Privacy.md](user/support/Security-Privacy.md)
+- Accessibility: [support/Accessibility.md](user/support/Accessibility.md)
+- Plugins & Extensions: [support/Plugins.md](user/support/Plugins.md)
 - Troubleshooting: [user/Troubleshooting.md](./user/Troubleshooting.md)
 - FAQ: [user/FAQ.md](./user/FAQ.md)
-- Shortcuts: [user/Shortcuts.md](./user/Shortcuts.md)
-- Glossary: [reference/Glossary.md](./reference/Glossary.md)
+- Shortcuts: [user/Shortcuts.md](project_design/keybinds/Keybinds.md)
+- Glossary: [reference/Glossary.md](project_design/reference/Glossary.md)
 
 ---
 
@@ -135,10 +137,10 @@ AlphaBracket:{Parent}
   - Prefer normalized units: time in milliseconds, grid in 0–1; see references below
 
 - Cross-References:
-  - AI JSON bracket and codegen rules: [AI-Collaberation-Guide.md](../AI-Collaberation-Guide.md)
-  - Mathematical grid and data pipeline: [sys-architecture.md](../sys-architecture.md)
-  - `.maus` file format: [reference/File-Format.md](./reference/File-Format.md)
-  - Linter Checklist: [reference/Mauson-Linter-Checklist.md](./reference/Mauson-Linter-Checklist.md)
+  - AI JSON bracket and codegen rules: [AI-Collaberation-Guide.md](AI-Collaberation-Guide.md)
+  - Mathematical grid and data pipeline: [sys-architecture.md](sys-architecture.md)
+  - `.maus` file format: [reference/File-Format.md](project_design/reference/File-Format.md)
+  - Linter Checklist: [reference/Mauson-Linter-Checklist.md](project_design/reference/Mauson-Linter-Checklist.md)
 
 ### mauson_data
 

@@ -22,4 +22,4 @@
 
 ## Can I script automation from `.maus`?
 
-- Yes, via export plugins (e.g., AppleScript, JSON). See [Plugins.md](./Plugins.md).
+- Yes, via export plugins (e.g., AppleScript, JSON). See [Plugins.md](../user/support/Plugins.md).

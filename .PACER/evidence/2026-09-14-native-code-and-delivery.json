@@ -1,0 +1,182 @@
+{
+  "verified_at": "2026-09-14T17:34:52.467847+00:00",
+  "scope": "StrawberryMauseWin code and hidden/offscreen distribution verification; user deferred native input checks",
+  "working_tree_source_sha256": {
+    "build_support/__init__.py": "24f581cc29f7e28945f6da4637da9f5e2a14403a9e47e36f7ebeab36a920467d",
+    "build_support/artifacts.py": "21b1f6fa223e24d114a986fff7cba4a1a07a514ec54e6fd32e74e05110058dd8",
+    "build_support/commands.py": "caee98aa9d4476fc36dd4af6eddd43386edefb2b6d6a8fe535c407d27a6439cd",
+    "build_support/native.py": "40adae17ce4c65333dbc5d9e89efb1a8bce14bba3fcf259dea5c63ba1c3891bb",
+    "build_support/windows.json": "f68c8e30323c1951f47b6f1cf22330f133e8775faa7ad29b31bbc2f87b22342f",
+    "MANIFEST.in": "868d1daa7e7725ae3f85ff4c68a04357b8126920727027fa972fe8e98ddcccea",
+    "pyproject.toml": "2d89e310312b1cc5f422847eef1ebb66399dfac539de717695bb350d7a813a20",
+    "scripts/archive_desktop.py": "94f5d8b3e6bdcd059c941c46426f57f2caa461b270e43d78fc68705183c05e8f",
+    "scripts/build_desktop.py": "a5f2847083345bbde55727d0eb4776e6a5570623faa5e99212a43d9274321ef5",
+    "scripts/build_native.py": "1c470f7f7a993f7521f325567a334b7fed057f085efbbe30424313a68f310b8d",
+    "scripts/check_desktop.py": "7e90d8b9f3007712b6f6d744c299aa67cc39ed359dc4aecdc47db4b662fd1973",
+    "scripts/check_wheel.py": "db3b4d99aee662d08f284ee0edd92c1c50998e46872e5518dcd2c98e6e170843",
+    "scripts/native/frozen_probe.py": "6daad253b9ffd9a72c32fd2168649e636a1725c5ba087623468629faa6d9c3c5",
+    "scripts/native/generate_bindings.py": "71dcb30a786ff5e225d5d04466cbd56625d8e4ca0c264406d0a9fe0be27404d1",
+    "setup.py": "8ac8a2830890ae00482884fe092b63e1d29677871ebc2833db4c8b97def0d272",
+    "src/maus/__init__.py": "8d256c17ba8374f3443ae14944dbcb94b80b42e2d18d6f809cd2114917a3e0cb",
+    "src/maus/__main__.py": "4399e3251fc710e37923d204a6d69df49a0a2b6b5eb7478befdaed971a478ed5",
+    "src/maus/application/__init__.py": "77904ba2f9e84203c3274b76c36f0e556e86fcea2f775e4a11d8a79fab954bf6",
+    "src/maus/application/capture_view.py": "a85070ec05ac3816e14d8e2552f3a1751659772032144e50536c28df4f8f4d99",
+    "src/maus/application/controller.py": "1ef8cb759e935c9c0474f4a158623e237474b29071c571d464bd6235a38873af",
+    "src/maus/application/export.py": "0c6d5a4c43cd00d92201549b8b1799315a0637af17e16df29c694e9cb3b445ad",
+    "src/maus/application/extensions.py": "2701efbe2ac7614b332e6333ebab9e9fabf0f99ef5d6008e663fa705e079b401",
+    "src/maus/application/integrity.py": "934e0e1048923cb1d6a6235760ea6e33c30710dfd97ba00846a5bf96909e362a",
+    "src/maus/application/playback.py": "c1c72573756d03bb9ede5b2fb6adeabf724c6ce31c96b1b44bf2eb56f2526a3f",
+    "src/maus/application/recording.py": "fa728bed5e07e4db9c5af0dce3e816ad0c1b054347a339a3edd7e9018b148fb7",
+    "src/maus/application/recording_control.py": "d1a089929c5bc205d1da4ce40ca297c6bfa5e91928fc74fd4527c31a2804f846",
+    "src/maus/application/recording_journal.py": "80bda7e7a7f4405af6c37f978af603514a2bb4899e83eae535f6f42554491808",
+    "src/maus/application/storage.py": "f573989e583e393446d78204255e6c9f045d3db01251c41988f9a51139f12ff8",
+    "src/maus/application/video.py": "25876227e2570757a4a85fe31ca6b0bb00b89ad0996e3b47bcf6c6593f0e1bb8",
+    "src/maus/application/video_qt.py": "d8cf4b52b667a88703fd100fde86e23f95624058715569bd6752d3f153051d8b",
+    "src/maus/application/video_scene.py": "bab020a345624d95cbdb889700c5d45cb096cef0eedb67dcdbe7552139bf6ae1",
+    "src/maus/cli.py": "a2dc4db2ae1ade0bbc7730d54e4a13d3d214787170e3168b3ba209c3b9d265b3",
+    "src/maus/domain/__init__.py": "fd410fe3b4d59caebc5836858568014dc632d28a6c58af6ca5324f4d92b5d1c6",
+    "src/maus/domain/capture.py": "d2232bdd05d50d335f441fafee9bda5e0b6163e369b97d3b763169664e019027",
+    "src/maus/domain/conflicts.py": "ea70845e0e561bd15f543ed3860079873170460c450affe84af78ad2e15062c1",
+    "src/maus/domain/geometry.py": "a5290bbe1ed3e28f540fb6ff4e2cd544bc3856aac5c2f1f2defabf0070a8d76f",
+    "src/maus/domain/packed.py": "d2226450ee9e82a311b4d2e467bb2337e32ae8bc24183ff92f385a253d224a24",
+    "src/maus/domain/patterns.py": "008acbd0070075f49cb1c34b00ac3fbba88ab4975e62b57faf74ae459a4cc1f9",
+    "src/maus/domain/session.py": "efb1dbc5efaa93fad3fc09d955c52b2512f1931e6a3c28f9c777cdfd0a91c566",
+    "src/maus/domain/timeline.py": "ee010b7436c8b78aa1035c12379c0f15d116ae068cecffbd8fb227f5e37fa0f4",
+    "src/maus/native/windows/abi.h": "060970f9512dcf39219d17f20d47ceed12ac1ce71cf08e0b7816191b3241282a",
+    "src/maus/native/windows/accessibility.cpp": "de0035249bcdbbb78e97e5b3e6c0192e49364550a8a77609054ae8a3cff52a87",
+    "src/maus/native/windows/accessibility.h": "8ea785a98c7e2dfee56a92505c85f0b798e4b940fa48cde4b072a39a4b8f7c22",
+    "src/maus/native/windows/controls.cpp": "a0c6aa04c27d664baa1920955d3e45e7a7a66be83c74120fa84d2a25181872ff",
+    "src/maus/native/windows/dialogs.cpp": "309c18bf9ceadddb978447749d234f99a42d79abd3f16c1e6d6744c9244b4600",
+    "src/maus/native/windows/frame.cpp": "32ac56c0d4461a3e0b52f843c70a91c1611d2532452b1d99b3301b87f57b9204",
+    "src/maus/native/windows/host.cpp": "15ed7d98ff83e3d89c1bcd68d26f85a66f423023900a1172b6c67c8093f1e591",
+    "src/maus/native/windows/host_api.h": "a0ec890e510d78ad3e2261c709a6d674c7621a1d541b2b57c11c3c284993c523",
+    "src/maus/native/windows/host_internal.h": "c0fa9fa6035491137829cf0897bdd6c787faaa27b82be3df43010bb0b4dd8aac",
+    "src/maus/native/windows/native_support.h": "93d1dea5dc3876a2ba2bd09763a27bca626d5ddd33306fc75218fb69a411ebeb",
+    "src/maus/native/windows/overlay.cpp": "6b6bb0a704e4d86594ff07c04185839621049e006f74e4d788e1770208c07efe",
+    "src/maus/native/windows/overlay.h": "3577206246d16074ed847626b6d97e79f6a81489d4f326b5766eaf27d0786e55",
+    "src/maus/native/windows/timeline.cpp": "95dd98253467296fcb2770782641c64e1116a0a789996f023cd1822e4b873e93",
+    "src/maus/platforms/__init__.py": "99fb18b07bb7932af30ea501b7a920b668bbc9901ec44c71c5d57ede8759b9a1",
+    "src/maus/platforms/base.py": "1bdf2fc2827d17443ea5c9f5fa7f68b341b407e343eaa1885de75c06591740cb",
+    "src/maus/platforms/macos.py": "40c0d77e461ee249117bfeac7952c05368410cfc5a92b5e5043434be0aa6f692",
+    "src/maus/platforms/windows.py": "cd661a903c93fc989dfda05cde12a225c0ce60084914e3a56171502c875bcd35",
+    "src/maus/python/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/maus/python/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/maus/python/analysis/ast_diff.py": "face4f5f06d7782c93dde6698b6947a0d302a9235766e3f426656d4c6e07741a",
+    "src/maus/python/analysis/bayesian_extractor.py": "3f037542d38e56a452b95b3ed14113e7d90d76b69cf945eac2dde6e6204ea3e9",
+    "src/maus/python/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/maus/python/core/event_pipeline.py": "d59001f96f92e10c8887f862fc6b02e5dfcc0316982f0973f2c2f425d581cc8d",
+    "src/maus/python/core/mathematic_grid.py": "f7f7726451cd714a58065658c6cfdd4a5a61b0e25f8f708d243ad16e22233c38",
+    "src/maus/python/core/maus_data_map.py": "91c04176729d30e40e85ad1dd431f9ee1686f0473e2ae7c2c5d1761501dc31e3",
+    "src/maus/python/core/neural_symbolic_reasoner.py": "a35e324018311c2c04056974b69a9448e0608591388a2cb2da1f7247abdb0e5c",
+    "src/maus/python/core/semantic_config.py": "3048313f983eaf4abe87bd5c3e9b7b3e61955a5721bc7618d27dfb4557fb6b54",
+    "src/maus/python/platform/macos_capture.py": "8e278f31db8a635a918e24638fc5c8dd5b781fb8a13218d5a9372f851b46aac9",
+    "src/maus/resources/bayes_tags.json": "470898606b4e228f8b10f192ecf9fd91754a11c01d043e15a29a472db794d2ac",
+    "src/maus/ui/__init__.py": "e4a9dbe287e30615344dc7c64d2ad71a66704a1f3ee1effa1c1717e44bc748e4",
+    "src/maus/ui/app.py": "db2d6aee3a257654e508dae33c32760ba4a383052c9590c644c4ed9ecede07ec",
+    "src/maus/ui/event_index.py": "740fb0aeba88dffeaf72ef0900cd3bf110f82315419a0d5ca3b203de96b1d34d",
+    "src/maus/ui/extensions.py": "7b3ae429b7896c1e474372815bfb200e5123fcd8c9c568b8c4f0b175742270e8",
+    "src/maus/ui/merge.py": "4e425dc70205304c23a65bacf886ab05dbf6680317a2b9798f18e48f26bc0894",
+    "src/maus/ui/overlay.py": "c48df9b08c6c22a7871676862ba257de8fbdeb90a55a71b4a15eeb9e3c2a70ea",
+    "src/maus/ui/recovery.py": "3dccb023fdd48328be2ee55d5efac6a54ed581ca068c56579b592f1c94dc5857",
+    "src/maus/ui/session_details.py": "e112df87a3bda94513a2a0f28fb2f3959ee5c98357b338d81b9053d59b649f4d",
+    "src/maus/ui/theme.py": "8261a925fc991e6f5c3c663f0926f7f4ff2b8bfac215ab7d3f4261b4e79b2ac8",
+    "src/maus/ui/timeline.py": "8222aa112a7855016253ca95771a578f1c39a2ee1594427f31e4de2ddf109bf1",
+    "src/maus/ui/window.py": "7dc52fc6e45a5d8f7b567d818f8016f8daa6efd671d5e4975fbfe14e844f2028",
+    "src/maus/ui/windows/__init__.py": "84b773fd7ef263975046c23d9f994df6a08dd8bef18d2093558331a5c04a2185",
+    "src/maus/ui/windows/abi.py": "7d5951fc1afd9c9ce0cacfd13379aca705392043e30ae9fced0a85ead1020212",
+    "src/maus/ui/windows/app.py": "f85683d5ce417d511c97d8ac29000272fc9eac5e99e0467c72f520429dfe3edd",
+    "src/maus/ui/windows/blob.py": "28958cedcda4002c8c762c14b01ca60b0a2e30a50de3a1c9f8c3f12b51b54cab",
+    "src/maus/ui/windows/bridge.py": "cf1fc9851e32af5800531562f629c6362591a9e3451ef674eb457d15d27fbf96",
+    "src/maus/ui/windows/dialogs.py": "9ffb2276c1c28ac66119014602fc681de721b71a9f5bd148e188447de942b5c2",
+    "src/maus/ui/windows/loader.py": "eb40a2c2964402c54dcf5bd3e46dd6034b698ef4cc69e87162613ef3e6224e69",
+    "src/maus/ui/windows/packets.py": "d8b1eeb9933509b815e8a853658ea99da98f57aceffbd1b144d1a965ee964d69",
+    "src/maus/ui/windows/presenter.py": "cb047a0d7f369c4f72559395495c42441b393311cc10f6a94a7fa28c44ee7211",
+    "src/maus/ui/windows/video.py": "d61e3427757032283140ab21721ba881b5640c4e713ec6be5f514c6996dc4db3",
+    "src/maus/ui/windows/view.py": "1c5531940faa916a5e5a8a8226da14c72a81a94c5e64e451d354598400225eb1",
+    "src/maus/ui/windows/workflows.py": "7ff223b45424e2b1c37500274b1a7ad4546cfb2cb8a25dc98abc92c9201be87f",
+    "uv.lock": "8da64c2bb5481260539d1c20144f1e6c1b1f108f7a36b2392f64860c2f5b6a3c"
+  },
+  "verification": {
+    "windows_shared_pytest": {
+      "passed": 641,
+      "macos_legacy_deselected": 25,
+      "seconds": 24.05,
+      "junit": ".artifacts/native/final-windows-tests.xml"
+    },
+    "typescript": {
+      "build": "passed",
+      "tests": 38
+    },
+    "ruff": "src scripts tests build_support setup.py passed",
+    "pyright": "src scripts tests build_support setup.py:0 errors,0 warnings",
+    "documentation_broken_links": 0,
+    "generated_abi_bindings": "current header matches generated ctypes",
+    "native_uia": {
+      "full_host_assertions": 149,
+      "standalone_assertions": 130,
+      "report": ".artifacts/native/accessibility/proof-host.json",
+      "input_injected": false
+    },
+    "native_timeline": {
+      "offscreen_assertions": 66,
+      "report": ".artifacts/native/timeline/proof.json"
+    },
+    "native_overlay": {
+      "offscreen_assertions": 724,
+      "report": ".artifacts/native/overlay/proof.json"
+    },
+    "hidden_application": ".artifacts/native/native-app-hidden-final.json",
+    "packed_editor_differential": ".artifacts/native-delivery-review/timeline_stream_audit.json",
+    "hidden_resource": {
+      "report": ".artifacts/native/hidden-memory-large-final.json",
+      "events": 432000,
+      "peak_working_set_bytes": 95846400,
+      "source_stable": true,
+      "cleanup_complete": true,
+      "synthetic": true,
+      "visible_windows": false,
+      "input_injected": false,
+      "limitations": [
+        "Accelerated synthetic data and hidden owned windows only.",
+        "No native capture, visible painting, CPU-rate, latency or hour-soak acceptance.",
+        "Actual process working set and peak; no forced GC or working-set trim."
+      ]
+    },
+    "distribution": {
+      "gui_cli_source_and_file_manifests": "verified against current source",
+      "outside_checkout_wheel": ".artifacts/native-delivery-review/check-wheel.log",
+      "extracted_sdist_rebuild": ".artifacts/native-delivery-review/check-sdist.log",
+      "native_gui_cli_hidden_and_video": ".artifacts/native-delivery-review/check-desktop.log",
+      "extracted_archive": ".artifacts/native-delivery-review/check-archive.log",
+      "input_injected": false,
+      "delivery_report": ".artifacts/native-delivery-review/result.json"
+    }
+  },
+  "artifacts": {
+    "dist/StrawberryMaus-native-windows.zip": {
+      "bytes": 127976209,
+      "sha256": "07fbe658b131da033695f5132572c8ee77d0679db697973ac54011776809d548"
+    },
+    "dist/strawberrymaus-0.1.0-py3-none-win_amd64.whl": {
+      "bytes": 1288412,
+      "sha256": "42e223d68023ce8669b2945898416a7b2eeffbb1b728d0eba111aa52006990d2"
+    },
+    "dist/strawberrymaus-0.1.0.tar.gz": {
+      "bytes": 1164087,
+      "sha256": "b8d4be42402c24d92a04ea01fa936cf52e1fcee0c474c8e2bf92836389cf6980"
+    }
+  },
+  "remaining_acceptance": [
+    "User-deferred native pointer/keyboard capture, playback, click-through, dragging and cancellation trials.",
+    "Visible CPU/rate/latency, actual one-hour soak and physical mixed-DPI/negative-origin checks.",
+    "Human assistive-technology usability; off-viewport UIAutomation realization is explicitly unsupported.",
+    "PAC-014 live team Windows approval; macOS development/tests/builds remain deferred until that approval."
+  ],
+  "status": "Code and artifacts in review; Windows acceptance is open; later roadmap retained.",
+  "proof_sha256": {
+    ".artifacts/native/timeline/proof.json": "447de2e22af0132483360a7b88273b1f16681b684c03e78a9695ae46ace35e82",
+    ".artifacts/native/overlay/proof.json": "65183f600bcf2ceeff33be5b625f17540f30d2b8c0daf0ebe61c4e44c2411434",
+    ".artifacts/native/accessibility/proof-host.json": "6c2e9f7afff4532307d41a04cd2694423679ef40c1a0d8453f8ad09c4e2c6eb5",
+    ".artifacts/native-delivery-review/result.json": "c4d4a0f4ea3503caf7f806e429706f65da8f04bbd42c8feb75ce3ee4a027bf3f"
+  }
+}

@@ -54,9 +54,9 @@ System component architecture specifications for StrawberryMaus.
 
 ### Related
 
-- Parent: [../INDEX.md](../INDEX.md)
+- Parent: [../INDEX.md](../../INDEX.maus.md)
 - System Architecture: [../../sys-architecture.md](../../sys-architecture.md)
-- Module Guides: [../modules/INDEX.md](../modules/INDEX.md)
+- Module Guides: [../modules/INDEX.md](../modules/INDEX.maus.md)
 
 ### Tags
 

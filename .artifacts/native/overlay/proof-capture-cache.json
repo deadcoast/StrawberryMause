@@ -1,0 +1,17 @@
+{
+  "compiler": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+  "exit_code": 0,
+  "compile_exit_code": 0,
+  "no_hwnd": true,
+  "visible_windows": false,
+  "input_injected": false,
+  "output": "{\"passed\":true,\"checks\":719,\"native_windows_created\":0,\"visible_windows_created\":0,\"input_injected\":false}",
+  "source_sha256": {
+    "src/maus/native/windows/overlay.cpp": "8f3dc3bf7828f8d21d928b09cceabd35adfe9fb11e35002942308742dfabfaa1",
+    "tests/native/overlay_probe.cpp": "fe000566852b891d51a2b950a5d8c2afddc98cce28a76eb5835374a319ade379",
+    "scripts/native/build_overlay_probe.ps1": "083e665a2eb1015d0a3e679587f8c28fa54fac9537bd4505cc813b83e7fe1a41",
+    "src/maus/native/windows/overlay.h": "e1600682f09fb86528d65adc0e04ea166696691231fa68e17e8ba0ba998253a4",
+    "src/maus/native/windows/host_api.h": "a0ec890e510d78ad3e2261c709a6d674c7621a1d541b2b57c11c3c284993c523",
+    "src/maus/native/windows/abi.h": "16e094d679d9632ea80a4ceba2db076db0149930dec3003a0d019ba966c3a95c"
+  }
+}

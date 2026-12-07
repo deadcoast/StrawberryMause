@@ -1,0 +1,11 @@
+{
+  "source_sha256": "de0035249bcdbbb78e97e5b3e6c0192e49364550a8a77609054ae8a3cff52a87",
+  "tool_chunk": "dbc344",
+  "failed_scenarios": [
+    "accessibility-update-text",
+    "accessibility-update-items",
+    "accessibility-property-failure",
+    "accessibility-notify-failure"
+  ],
+  "scope": "exact source excerpts with inert dependencies; no COM/HWND/native DLL execution"
+}

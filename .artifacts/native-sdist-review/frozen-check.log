@@ -1,0 +1,29 @@
+{
+  "platform": "win32",
+  "version": "StrawberryMaus 0.1.0",
+  "outside_checkout": true,
+  "checks": [
+    "demo recording",
+    "strict validation",
+    "dry-run scheduling",
+    "bundled FFmpeg MP4 export",
+    "offscreen GUI launch and exit"
+  ],
+  "native_input_injected": false,
+  "native_library_checks": [
+    {
+      "dll_path": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.artifacts\\native-sdist-review\\repro\\strawberrymaus-0.1.0\\dist\\desktop\\StrawberryMaus\\_internal\\maus\\ui\\windows\\bin\\win_amd64\\maus_host.dll",
+      "dll_sha256": "8e85df4953a8801f7e822a3cc778904e541baaee29502f77a96fb04802db23b9",
+      "source_fingerprint": "2bb8cb09f78639058f2b19c277938f9de43dc6fca192dec26a90b60300adcd39",
+      "abi_version": 65536,
+      "native_windows_created": false
+    },
+    {
+      "dll_path": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.artifacts\\native-sdist-review\\repro\\strawberrymaus-0.1.0\\dist\\desktop\\maus\\_internal\\maus\\ui\\windows\\bin\\win_amd64\\maus_host.dll",
+      "dll_sha256": "8e85df4953a8801f7e822a3cc778904e541baaee29502f77a96fb04802db23b9",
+      "source_fingerprint": "2bb8cb09f78639058f2b19c277938f9de43dc6fca192dec26a90b60300adcd39",
+      "abi_version": 65536,
+      "native_windows_created": false
+    }
+  ]
+}

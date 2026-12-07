@@ -1,0 +1,1053 @@
+{
+  "pointer_bytes": 8,
+  "abi_version": 65536,
+  "layouts": {
+    "MausTextV1": {
+      "size": 8,
+      "alignment": 4,
+      "fields": {
+        "offset_bytes": {
+          "offset": 0,
+          "size": 4
+        },
+        "length_units": {
+          "offset": 4,
+          "size": 4
+        }
+      }
+    },
+    "MausArrayV1": {
+      "size": 16,
+      "alignment": 4,
+      "fields": {
+        "offset_bytes": {
+          "offset": 0,
+          "size": 4
+        },
+        "count": {
+          "offset": 4,
+          "size": 4
+        },
+        "stride_bytes": {
+          "offset": 8,
+          "size": 4
+        },
+        "reserved": {
+          "offset": 12,
+          "size": 4
+        }
+      }
+    },
+    "MausPacketV1": {
+      "size": 40,
+      "alignment": 8,
+      "fields": {
+        "abi_version": {
+          "offset": 0,
+          "size": 4
+        },
+        "struct_bytes": {
+          "offset": 4,
+          "size": 4
+        },
+        "request_id": {
+          "offset": 8,
+          "size": 8
+        },
+        "document_token": {
+          "offset": 16,
+          "size": 8
+        },
+        "view_revision": {
+          "offset": 24,
+          "size": 8
+        },
+        "kind": {
+          "offset": 32,
+          "size": 4
+        },
+        "payload_bytes": {
+          "offset": 36,
+          "size": 4
+        }
+      }
+    },
+    "MausAbiInfoV1": {
+      "size": 40,
+      "alignment": 8,
+      "fields": {
+        "struct_bytes": {
+          "offset": 0,
+          "size": 4
+        },
+        "abi_version": {
+          "offset": 4,
+          "size": 4
+        },
+        "pointer_bits": {
+          "offset": 8,
+          "size": 4
+        },
+        "little_endian": {
+          "offset": 12,
+          "size": 4
+        },
+        "max_packet_bytes": {
+          "offset": 16,
+          "size": 4
+        },
+        "max_command_bytes": {
+          "offset": 20,
+          "size": 4
+        },
+        "max_event_batch": {
+          "offset": 24,
+          "size": 4
+        },
+        "max_queue_bytes": {
+          "offset": 28,
+          "size": 4
+        },
+        "capabilities": {
+          "offset": 32,
+          "size": 8
+        }
+      }
+    },
+    "MausCreateV1": {
+      "size": 48,
+      "alignment": 8,
+      "fields": {
+        "struct_bytes": {
+          "offset": 0,
+          "size": 4
+        },
+        "abi_version": {
+          "offset": 4,
+          "size": 4
+        },
+        "wake": {
+          "offset": 8,
+          "size": 8
+        },
+        "context": {
+          "offset": 16,
+          "size": 8
+        },
+        "instance_token": {
+          "offset": 24,
+          "size": 8
+        },
+        "queue_commands": {
+          "offset": 32,
+          "size": 4
+        },
+        "queue_bytes": {
+          "offset": 36,
+          "size": 4
+        },
+        "title": {
+          "offset": 40,
+          "size": 8
+        }
+      }
+    },
+    "MausVisibleEventV1": {
+      "size": 48,
+      "alignment": 8,
+      "fields": {
+        "event_index": {
+          "offset": 0,
+          "size": 8
+        },
+        "time_ms": {
+          "offset": 8,
+          "size": 8
+        },
+        "normalized_x": {
+          "offset": 16,
+          "size": 8
+        },
+        "normalized_y": {
+          "offset": 24,
+          "size": 8
+        },
+        "action": {
+          "offset": 32,
+          "size": 4
+        },
+        "button": {
+          "offset": 36,
+          "size": 4
+        },
+        "modifiers": {
+          "offset": 40,
+          "size": 4
+        },
+        "flags": {
+          "offset": 44,
+          "size": 4
+        }
+      }
+    },
+    "MausViewportV1": {
+      "size": 32,
+      "alignment": 8,
+      "fields": {
+        "start_ms": {
+          "offset": 0,
+          "size": 8
+        },
+        "span_ms": {
+          "offset": 8,
+          "size": 8
+        },
+        "snap_ms": {
+          "offset": 16,
+          "size": 8
+        },
+        "physical_width": {
+          "offset": 24,
+          "size": 4
+        },
+        "flags": {
+          "offset": 28,
+          "size": 4
+        }
+      }
+    },
+    "MausStateV1": {
+      "size": 112,
+      "alignment": 8,
+      "fields": {
+        "edit_revision": {
+          "offset": 0,
+          "size": 8
+        },
+        "duration_ms": {
+          "offset": 8,
+          "size": 8
+        },
+        "event_count": {
+          "offset": 16,
+          "size": 8
+        },
+        "selection_count": {
+          "offset": 24,
+          "size": 8
+        },
+        "position_ms": {
+          "offset": 32,
+          "size": 8
+        },
+        "range_start_ms": {
+          "offset": 40,
+          "size": 8
+        },
+        "range_end_ms": {
+          "offset": 48,
+          "size": 8
+        },
+        "transport": {
+          "offset": 56,
+          "size": 4
+        },
+        "flags": {
+          "offset": 60,
+          "size": 4
+        },
+        "speed": {
+          "offset": 64,
+          "size": 8
+        },
+        "overlay_opacity": {
+          "offset": 72,
+          "size": 8
+        },
+        "node_size_dip": {
+          "offset": 80,
+          "size": 8
+        },
+        "path_width_dip": {
+          "offset": 88,
+          "size": 8
+        },
+        "title": {
+          "offset": 96,
+          "size": 8
+        },
+        "status": {
+          "offset": 104,
+          "size": 8
+        }
+      }
+    },
+    "MausValueDataV1": {
+      "size": 16,
+      "alignment": 8,
+      "fields": {
+        "u64": {
+          "offset": 0,
+          "size": 8
+        },
+        "i64": {
+          "offset": 0,
+          "size": 8
+        },
+        "f64": {
+          "offset": 0,
+          "size": 8
+        },
+        "text": {
+          "offset": 0,
+          "size": 8
+        },
+        "array": {
+          "offset": 0,
+          "size": 16
+        }
+      }
+    },
+    "MausValueV1": {
+      "size": 24,
+      "alignment": 8,
+      "fields": {
+        "kind": {
+          "offset": 0,
+          "size": 4
+        },
+        "reserved": {
+          "offset": 4,
+          "size": 4
+        },
+        "data": {
+          "offset": 8,
+          "size": 16
+        }
+      }
+    },
+    "MausControlV1": {
+      "size": 48,
+      "alignment": 8,
+      "fields": {
+        "control_id": {
+          "offset": 0,
+          "size": 4
+        },
+        "flags": {
+          "offset": 4,
+          "size": 4
+        },
+        "label": {
+          "offset": 8,
+          "size": 8
+        },
+        "accessible_name": {
+          "offset": 16,
+          "size": 8
+        },
+        "value": {
+          "offset": 24,
+          "size": 24
+        }
+      }
+    },
+    "MausDisplayV1": {
+      "size": 56,
+      "alignment": 8,
+      "fields": {
+        "display_token": {
+          "offset": 0,
+          "size": 8
+        },
+        "origin_x": {
+          "offset": 8,
+          "size": 4
+        },
+        "origin_y": {
+          "offset": 12,
+          "size": 4
+        },
+        "physical_width": {
+          "offset": 16,
+          "size": 4
+        },
+        "physical_height": {
+          "offset": 20,
+          "size": 4
+        },
+        "scale": {
+          "offset": 24,
+          "size": 8
+        },
+        "primary": {
+          "offset": 32,
+          "size": 4
+        },
+        "selected": {
+          "offset": 36,
+          "size": 4
+        },
+        "identifier": {
+          "offset": 40,
+          "size": 8
+        },
+        "name": {
+          "offset": 48,
+          "size": 8
+        }
+      }
+    },
+    "MausEventBatchV1": {
+      "size": 64,
+      "alignment": 8,
+      "fields": {
+        "edit_revision": {
+          "offset": 0,
+          "size": 8
+        },
+        "batch_sequence": {
+          "offset": 8,
+          "size": 8
+        },
+        "first_source_index": {
+          "offset": 16,
+          "size": 8
+        },
+        "source_event_count": {
+          "offset": 24,
+          "size": 8
+        },
+        "duration_ms": {
+          "offset": 32,
+          "size": 8
+        },
+        "flags": {
+          "offset": 40,
+          "size": 4
+        },
+        "reserved": {
+          "offset": 44,
+          "size": 4
+        },
+        "events": {
+          "offset": 48,
+          "size": 16
+        }
+      }
+    },
+    "MausOverlayV1": {
+      "size": 64,
+      "alignment": 8,
+      "fields": {
+        "origin_x": {
+          "offset": 0,
+          "size": 4
+        },
+        "origin_y": {
+          "offset": 4,
+          "size": 4
+        },
+        "physical_width": {
+          "offset": 8,
+          "size": 4
+        },
+        "physical_height": {
+          "offset": 12,
+          "size": 4
+        },
+        "display_scale": {
+          "offset": 16,
+          "size": 8
+        },
+        "opacity": {
+          "offset": 24,
+          "size": 8
+        },
+        "node_size_dip": {
+          "offset": 32,
+          "size": 8
+        },
+        "path_width_dip": {
+          "offset": 40,
+          "size": 8
+        },
+        "position_ms": {
+          "offset": 48,
+          "size": 8
+        },
+        "flags": {
+          "offset": 56,
+          "size": 4
+        },
+        "reserved": {
+          "offset": 60,
+          "size": 4
+        }
+      }
+    },
+    "MausPropertyEventV1": {
+      "size": 64,
+      "alignment": 8,
+      "fields": {
+        "edit_revision": {
+          "offset": 0,
+          "size": 8
+        },
+        "event": {
+          "offset": 8,
+          "size": 48
+        },
+        "original_id": {
+          "offset": 56,
+          "size": 8
+        }
+      }
+    },
+    "MausCommandContextV1": {
+      "size": 24,
+      "alignment": 8,
+      "fields": {
+        "edit_revision": {
+          "offset": 0,
+          "size": 8
+        },
+        "gesture_id": {
+          "offset": 8,
+          "size": 8
+        },
+        "source": {
+          "offset": 16,
+          "size": 4
+        },
+        "flags": {
+          "offset": 20,
+          "size": 4
+        }
+      }
+    },
+    "MausValueCommandV1": {
+      "size": 48,
+      "alignment": 8,
+      "fields": {
+        "context": {
+          "offset": 0,
+          "size": 24
+        },
+        "value": {
+          "offset": 24,
+          "size": 24
+        }
+      }
+    },
+    "MausSelectionV1": {
+      "size": 56,
+      "alignment": 8,
+      "fields": {
+        "context": {
+          "offset": 0,
+          "size": 24
+        },
+        "mode": {
+          "offset": 24,
+          "size": 4
+        },
+        "button_mask": {
+          "offset": 28,
+          "size": 4
+        },
+        "event_index": {
+          "offset": 32,
+          "size": 8
+        },
+        "start_ms": {
+          "offset": 40,
+          "size": 8
+        },
+        "end_ms": {
+          "offset": 48,
+          "size": 8
+        }
+      }
+    },
+    "MausShiftV1": {
+      "size": 40,
+      "alignment": 8,
+      "fields": {
+        "context": {
+          "offset": 0,
+          "size": 24
+        },
+        "delta_ms": {
+          "offset": 24,
+          "size": 8
+        },
+        "snap_ms": {
+          "offset": 32,
+          "size": 8
+        }
+      }
+    },
+    "MausEventEditV1": {
+      "size": 80,
+      "alignment": 8,
+      "fields": {
+        "context": {
+          "offset": 0,
+          "size": 24
+        },
+        "event_index": {
+          "offset": 24,
+          "size": 8
+        },
+        "changed_fields": {
+          "offset": 32,
+          "size": 8
+        },
+        "time_ms": {
+          "offset": 40,
+          "size": 8
+        },
+        "normalized_x": {
+          "offset": 48,
+          "size": 8
+        },
+        "normalized_y": {
+          "offset": 56,
+          "size": 8
+        },
+        "action": {
+          "offset": 64,
+          "size": 4
+        },
+        "button": {
+          "offset": 68,
+          "size": 4
+        },
+        "modifiers": {
+          "offset": 72,
+          "size": 4
+        },
+        "reserved": {
+          "offset": 76,
+          "size": 4
+        }
+      }
+    },
+    "MausViewportCommandV1": {
+      "size": 56,
+      "alignment": 8,
+      "fields": {
+        "context": {
+          "offset": 0,
+          "size": 24
+        },
+        "viewport": {
+          "offset": 24,
+          "size": 32
+        }
+      }
+    },
+    "MausChoiceV1": {
+      "size": 24,
+      "alignment": 8,
+      "fields": {
+        "item_id": {
+          "offset": 0,
+          "size": 8
+        },
+        "label": {
+          "offset": 8,
+          "size": 8
+        },
+        "flags": {
+          "offset": 16,
+          "size": 4
+        },
+        "reserved": {
+          "offset": 20,
+          "size": 4
+        }
+      }
+    },
+    "MausDialogFieldV1": {
+      "size": 136,
+      "alignment": 8,
+      "fields": {
+        "field_id": {
+          "offset": 0,
+          "size": 4
+        },
+        "flags": {
+          "offset": 4,
+          "size": 4
+        },
+        "label": {
+          "offset": 8,
+          "size": 8
+        },
+        "help": {
+          "offset": 16,
+          "size": 8
+        },
+        "value": {
+          "offset": 24,
+          "size": 24
+        },
+        "minimum": {
+          "offset": 48,
+          "size": 24
+        },
+        "maximum": {
+          "offset": 72,
+          "size": 24
+        },
+        "step": {
+          "offset": 96,
+          "size": 24
+        },
+        "choices": {
+          "offset": 120,
+          "size": 16
+        }
+      }
+    },
+    "MausDialogV1": {
+      "size": 64,
+      "alignment": 8,
+      "fields": {
+        "dialog_id": {
+          "offset": 0,
+          "size": 8
+        },
+        "kind": {
+          "offset": 8,
+          "size": 4
+        },
+        "flags": {
+          "offset": 12,
+          "size": 4
+        },
+        "title": {
+          "offset": 16,
+          "size": 8
+        },
+        "explanation": {
+          "offset": 24,
+          "size": 8
+        },
+        "fields": {
+          "offset": 32,
+          "size": 16
+        },
+        "buttons": {
+          "offset": 48,
+          "size": 4
+        },
+        "default_result": {
+          "offset": 52,
+          "size": 4
+        },
+        "preferred_width_dip": {
+          "offset": 56,
+          "size": 4
+        },
+        "preferred_height_dip": {
+          "offset": 60,
+          "size": 4
+        }
+      }
+    },
+    "MausDialogReplyV1": {
+      "size": 56,
+      "alignment": 8,
+      "fields": {
+        "context": {
+          "offset": 0,
+          "size": 24
+        },
+        "dialog_id": {
+          "offset": 24,
+          "size": 8
+        },
+        "result": {
+          "offset": 32,
+          "size": 4
+        },
+        "reserved": {
+          "offset": 36,
+          "size": 4
+        },
+        "fields": {
+          "offset": 40,
+          "size": 16
+        }
+      }
+    },
+    "MausCommandResultV1": {
+      "size": 24,
+      "alignment": 8,
+      "fields": {
+        "request_id": {
+          "offset": 0,
+          "size": 8
+        },
+        "result": {
+          "offset": 8,
+          "size": 4
+        },
+        "reserved": {
+          "offset": 12,
+          "size": 4
+        },
+        "message": {
+          "offset": 16,
+          "size": 8
+        }
+      }
+    },
+    "MausRectV1": {
+      "size": 16,
+      "alignment": 4,
+      "fields": {
+        "left": {
+          "offset": 0,
+          "size": 4
+        },
+        "top": {
+          "offset": 4,
+          "size": 4
+        },
+        "right": {
+          "offset": 8,
+          "size": 4
+        },
+        "bottom": {
+          "offset": 12,
+          "size": 4
+        }
+      }
+    },
+    "MausDiagnosticsV1": {
+      "size": 160,
+      "alignment": 8,
+      "fields": {
+        "struct_bytes": {
+          "offset": 0,
+          "size": 4
+        },
+        "abi_version": {
+          "offset": 4,
+          "size": 4
+        },
+        "instance_token": {
+          "offset": 8,
+          "size": 8
+        },
+        "owner_thread_id": {
+          "offset": 16,
+          "size": 8
+        },
+        "process_id": {
+          "offset": 24,
+          "size": 8
+        },
+        "host_hwnd": {
+          "offset": 32,
+          "size": 8
+        },
+        "overlay_hwnd": {
+          "offset": 40,
+          "size": 8
+        },
+        "hit_hwnd": {
+          "offset": 48,
+          "size": 8
+        },
+        "document_token": {
+          "offset": 56,
+          "size": 8
+        },
+        "view_revision": {
+          "offset": 64,
+          "size": 8
+        },
+        "submitted_batch_sequence": {
+          "offset": 72,
+          "size": 8
+        },
+        "submitted_source_count": {
+          "offset": 80,
+          "size": 8
+        },
+        "paint_count": {
+          "offset": 88,
+          "size": 8
+        },
+        "last_submission_qpc": {
+          "offset": 96,
+          "size": 8
+        },
+        "qpc_frequency": {
+          "offset": 104,
+          "size": 8
+        },
+        "owned_raster_bytes": {
+          "offset": 112,
+          "size": 8
+        },
+        "owned_cache_bytes": {
+          "offset": 120,
+          "size": 8
+        },
+        "queued_commands": {
+          "offset": 128,
+          "size": 4
+        },
+        "queued_bytes": {
+          "offset": 132,
+          "size": 4
+        },
+        "capture_owned": {
+          "offset": 136,
+          "size": 4
+        },
+        "windows_visible": {
+          "offset": 140,
+          "size": 4
+        },
+        "last_submitted_damage": {
+          "offset": 144,
+          "size": 16
+        }
+      }
+    },
+    "MausFrameOptionsV1": {
+      "size": 32,
+      "alignment": 8,
+      "fields": {
+        "struct_bytes": {
+          "offset": 0,
+          "size": 4
+        },
+        "abi_version": {
+          "offset": 4,
+          "size": 4
+        },
+        "width": {
+          "offset": 8,
+          "size": 4
+        },
+        "height": {
+          "offset": 12,
+          "size": 4
+        },
+        "pixel_format": {
+          "offset": 16,
+          "size": 4
+        },
+        "reserved": {
+          "offset": 20,
+          "size": 4
+        },
+        "max_owned_raster_bytes": {
+          "offset": 24,
+          "size": 8
+        }
+      }
+    },
+    "MausFrameSceneV1": {
+      "size": 120,
+      "alignment": 8,
+      "fields": {
+        "struct_bytes": {
+          "offset": 0,
+          "size": 4
+        },
+        "abi_version": {
+          "offset": 4,
+          "size": 4
+        },
+        "timestamp_ms": {
+          "offset": 8,
+          "size": 8
+        },
+        "caption": {
+          "offset": 16,
+          "size": 8
+        },
+        "footer": {
+          "offset": 24,
+          "size": 8
+        },
+        "trail": {
+          "offset": 32,
+          "size": 16
+        },
+        "rings": {
+          "offset": 48,
+          "size": 16
+        },
+        "last_event": {
+          "offset": 64,
+          "size": 48
+        },
+        "flags": {
+          "offset": 112,
+          "size": 4
+        },
+        "held_button_mask": {
+          "offset": 116,
+          "size": 4
+        }
+      }
+    },
+    "MausFrameInfoV1": {
+      "size": 48,
+      "alignment": 8,
+      "fields": {
+        "struct_bytes": {
+          "offset": 0,
+          "size": 4
+        },
+        "abi_version": {
+          "offset": 4,
+          "size": 4
+        },
+        "width": {
+          "offset": 8,
+          "size": 4
+        },
+        "height": {
+          "offset": 12,
+          "size": 4
+        },
+        "stride_bytes": {
+          "offset": 16,
+          "size": 4
+        },
+        "pixel_format": {
+          "offset": 20,
+          "size": 4
+        },
+        "required_bytes": {
+          "offset": 24,
+          "size": 8
+        },
+        "timestamp_ms": {
+          "offset": 32,
+          "size": 8
+        },
+        "owned_raster_bytes": {
+          "offset": 40,
+          "size": 8
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "scripts/native/abi_layout_probe.py": "9da15e649dbf6ad6f18b23cb2513529c33011efeb1a0f2710fe63a594caafc20",
+    "scripts/native/abi_layout_probe.cpp": "27c735bfa08a6b361c67e16ba022d355e57d70be624e4f77074be35230e57e89",
+    "src/maus/native/windows/abi.h": "5ee8c4c7d1aa2c075b103303a2d8bf6dd8194ee4070a0ab9c42cff167e1ac23c"
+  }
+}

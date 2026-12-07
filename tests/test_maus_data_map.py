@@ -17,5 +17,3 @@ def test_round_trip(tmp_path: Path) -> None:
     assert mdm.header.version == mdm2.header.version
     assert mdm.header.resolution == mdm2.header.resolution
     assert len(mdm.events) == len(mdm2.events)
-
-

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="5" time="0.210" timestamp="2026-09-15T06:08:40.708372-07:00" hostname="homeone"><testcase classname="tests.test_controller_position" name="test_undo_clamps_before_document_publication_and_notifies_after" time="0.010"><failure message="AssertionError: assert [('document',...00, 100, 100)] == [('document',...00, 100, 100)]&#10;  &#10;  At index 0 diff: ('document', 1000, 100, 100) != ('document', 100, 100, 100)&#10;  Right contains one more item: ('position', 100, 100, 100)&#10;  Use -v to get more diff">presenter = &lt;maus.ui.windows.presenter.NativePresenter(0x1d532b23160) at 0x000001D535D44C00&gt;
+
+    def test_undo_clamps_before_document_publication_and_notifies_after(
+        presenter: NativePresenter,
+    ) -&gt; None:
+        controller = presenter.controller
+        original = expanded(controller)
+        seen: list[tuple[str, int, int, int]] = []
+    
+        def observe(kind: str) -&gt; None:
+            seen.append(
+                (
+                    kind,
+                    controller.position,
+                    presenter.position,
+                    controller.editor.session.header.duration,
+                )
+            )
+    
+        controller.sessionChanged.connect(lambda _: observe('document'))
+        controller.selectionChanged.connect(lambda _: observe('selection'))
+        controller.positionChanged.connect(lambda _: observe('position'))
+        controller.edit(controller.editor.undo)
+        assert controller.editor.session is original
+&gt;       assert seen == [
+            ('document', 100, 100, 100),
+            ('selection', 100, 100, 100),
+            ('position', 100, 100, 100),
+        ]
+E       AssertionError: assert [('document',...00, 100, 100)] == [('document',...00, 100, 100)]
+E         
+E         At index 0 diff: ('document', 1000, 100, 100) != ('document', 100, 100, 100)
+E         Right contains one more item: ('position', 100, 100, 100)
+E         Use -v to get more diff
+
+tests\test_controller_position.py:70: AssertionError</failure></testcase><testcase classname="tests.test_controller_position" name="test_insert_after_undo_uses_visible_cursor_and_existing_collision_rule" time="0.002"><failure message="assert [100, 1000] == [100, 101]&#10;  &#10;  At index 1 diff: 1000 != 101&#10;  Use -v to get more diff">presenter = &lt;maus.ui.windows.presenter.NativePresenter(0x1d532b22f80) at 0x000001D535DED7C0&gt;
+
+    def test_insert_after_undo_uses_visible_cursor_and_existing_collision_rule(
+        presenter: NativePresenter,
+    ) -&gt; None:
+        controller = presenter.controller
+        original = expanded(controller)
+        controller.edit(controller.editor.undo)
+        controller.insert()
+&gt;       assert [event.time for event in controller.editor.session.events] == [100, 101]
+E       assert [100, 1000] == [100, 101]
+E         
+E         At index 1 diff: 1000 != 101
+E         Use -v to get more diff
+
+tests\test_controller_position.py:89: AssertionError</failure></testcase><testcase classname="tests.test_controller_position" name="test_adopting_shorter_session_clamps_and_redo_clamps_again" time="0.002"><failure message="assert 80 == 0&#10; +  where 80 = &lt;maus.application.controller.DesktopController(0x1d532b22da0) at 0x000001D535DDF940&gt;.position&#10; +  and   0 = &lt;maus.ui.windows.presenter.NativePresenter(0x1d532b23570) at 0x000001D535DDEB80&gt;.position">presenter = &lt;maus.ui.windows.presenter.NativePresenter(0x1d532b23570) at 0x000001D535DDEB80&gt;
+
+    def test_adopting_shorter_session_clamps_and_redo_clamps_again(
+        presenter: NativePresenter,
+    ) -&gt; None:
+        controller = presenter.controller
+        original = controller.editor.session
+        shorter = replace(original, header=replace(original.header, duration=0), events=())
+        controller.seek(80)
+        controller.edit(controller.editor.apply_session, shorter)
+&gt;       assert controller.position == presenter.position == 0
+E       assert 80 == 0
+E        +  where 80 = &lt;maus.application.controller.DesktopController(0x1d532b22da0) at 0x000001D535DDF940&gt;.position
+E        +  and   0 = &lt;maus.ui.windows.presenter.NativePresenter(0x1d532b23570) at 0x000001D535DDEB80&gt;.position
+
+tests\test_controller_position.py:104: AssertionError</failure></testcase><testcase classname="tests.test_controller_position" name="test_failed_and_noop_edits_preserve_cursor_and_redo" time="0.002" /><testcase classname="tests.test_controller_position" name="test_merge_initial_target_uses_reconciled_cursor" time="0.008"><failure message="AssertionError: assert 1000 == 100&#10; +  where 1000 = Field(key='target_ms', label='Target anchor (ms)', value=1000, readonly=False, multiline=False, minimum=0, maximum=100, step=None, choices=(), help='').value">tmp_path = WindowsPath('C:/Users/ryanf/AppData/Local/Temp/pytest-of-ryanf/pytest-463/test_merge_initial_target_uses0')
+
+    def test_merge_initial_target_uses_reconciled_cursor(tmp_path: Path) -&gt; None:
+        application = QCoreApplication.instance() or QCoreApplication([])
+        assert application
+        workflow, controller, dialogs, _ = rig(tmp_path)
+        controller.edit(
+            controller.editor.insert,
+            Event('last', 100, Grid(0.25, 0.75), Action('move', 'left', ())),
+        )
+        incoming = tmp_path / 'incoming.maus'
+        save_session(incoming, controller.editor.session)
+        expanded(controller)
+        controller.edit(controller.editor.undo)
+        workflow.merge()
+        dialogs.path_done(incoming)
+        target = next(field for field in dialogs.fields if field.key == 'target_ms')
+&gt;       assert target.value == 100
+E       AssertionError: assert 1000 == 100
+E        +  where 1000 = Field(key='target_ms', label='Target anchor (ms)', value=1000, readonly=False, multiline=False, minimum=0, maximum=100, step=None, choices=(), help='').value
+
+tests\test_controller_position.py:146: AssertionError</failure></testcase></testsuite></testsuites>

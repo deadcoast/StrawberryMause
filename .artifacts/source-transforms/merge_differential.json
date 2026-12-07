@@ -1,0 +1,21 @@
+{
+  "seed": 44044,
+  "input_pairs": 3000,
+  "comparisons": 6000,
+  "outcomes": {
+    "merge_ok": 1092,
+    "merge_error": 1908,
+    "proposal_ok": 833,
+    "proposal_error": 2167
+  },
+  "mismatches": 0,
+  "details": [],
+  "input_sha256": "aedb2c0968464b936f70385b78088c2fd73b4bb79219d2127caab484dc453848",
+  "source_sha256": {
+    "src/maus/domain/timeline.py": "e9303dba717996dce9ec7d59eeddbd03e5c6bbae90acd07958262489f92f63b0",
+    "src/maus/domain/conflicts.py": "91fb45d0352fedf748483005877952158d22f0c6af1a75ca2f6ecc59e4efb34f",
+    ".artifacts/source-transforms/merge-timeline-before.py": "9076cacd3a2ca5738eee98c96a0d1693d4828cbcfed9e558027d788d298b78c9",
+    ".artifacts/source-transforms/merge-conflicts-before.py": "91fb45d0352fedf748483005877952158d22f0c6af1a75ca2f6ecc59e4efb34f"
+  },
+  "scope": "Exact baseline/current merge maps, sessions, diagnostics, selection, history, dirty state and failures; conflict policies and apply/revert; mixed packed/tuple sources, duplicate IDs, deterministic UUID collisions, ties, checksums, tags, portable limits and invalid offsets. Original source values remain unchanged."
+}

@@ -1,0 +1,4 @@
+{
+  "renderer": "opengl",
+  "error": "Overlay did not paint: 'PySide6.QtGui.QOpenGLFunctions.glReadPixels' called with wrong argument values:\n  PySide6.QtGui.QOpenGLFunctions.glReadPixels(153, 1286, 1, 1, 6408, 5121, 2469812503320)\nFound signature:\n  PySide6.QtGui.QOpenGLFunctions.glReadPixels(x: int, y: int, width: int, height: int, format: int, type: int, pixels: int, /); 'PySide6.QtGui.QOpenGLFunctions.glReadPixels' called with wrong argument values:\n  PySide6.QtGui.QOpenGLFunctions.glReadPixels(153, 1286, 1, 1, 6408, 5121, 2469812503320)\nFound signature:\n  PySide6.QtGui.QOpenGLFunctions.glReadPixels(x: int, y: int, width: int, height: int, format: int, type: int, pixels: int, /)"
+}

@@ -1,0 +1,87 @@
+{
+  "header": {
+    "version": "1.0",
+    "created": "2026-09-14T11:36:18.435255+00:00",
+    "duration": 299,
+    "resolution": [
+      420,
+      220
+    ],
+    "origin": [
+      120,
+      120
+    ]
+  },
+  "events": [
+    {
+      "id": "ea4635c7-7b16-49b1-81d5-64c427d2c04f",
+      "time": 168,
+      "grid": {
+        "x": 0.23809523809523808,
+        "y": 0.5
+      },
+      "action": {
+        "type": "move",
+        "button": "left",
+        "modifiers": []
+      }
+    },
+    {
+      "id": "b02f2aa2-10c8-48e6-bc2b-e7d84f53822e",
+      "time": 174,
+      "grid": {
+        "x": 0.23809523809523808,
+        "y": 0.5
+      },
+      "action": {
+        "type": "click",
+        "button": "left",
+        "modifiers": []
+      }
+    },
+    {
+      "id": "07af010c-d108-45f3-8aa0-affcd7df228c",
+      "time": 220,
+      "grid": {
+        "x": 0.5952380952380952,
+        "y": 0.5
+      },
+      "action": {
+        "type": "drag",
+        "button": "left",
+        "modifiers": []
+      }
+    },
+    {
+      "id": "8cce5350-2768-4d1c-8bd0-cf397914e360",
+      "time": 263,
+      "grid": {
+        "x": 0.5952380952380952,
+        "y": 0.5
+      },
+      "action": {
+        "type": "drag",
+        "button": "left",
+        "modifiers": []
+      }
+    },
+    {
+      "id": "a2eaa5f9-c546-4eb2-9f1b-8b0c4923a68a",
+      "time": 269,
+      "grid": {
+        "x": 0.5952380952380952,
+        "y": 0.5
+      },
+      "action": {
+        "type": "release",
+        "button": "left",
+        "modifiers": []
+      }
+    }
+  ],
+  "metadata": {
+    "tags": [],
+    "description": "",
+    "author": "system_user"
+  }
+}

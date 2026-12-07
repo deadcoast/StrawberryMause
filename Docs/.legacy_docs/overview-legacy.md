@@ -19,22 +19,22 @@
 
 ### docs
 
-- Application Index: [Application-Index.md](./Application-Index.md)
-- Getting Started: [user/Getting-Started.md](./user/Getting-Started.md)
-- Installation & Permissions: [user/Installation-Permissions.md](./user/Installation-Permissions.md)
-- Recording: [user/Recording-Guide.md](./user/Recording-Guide.md)
-- Editing: [user/Editing-Guide.md](./user/Editing-Guide.md)
-- Playback: [user/Playback-Guide.md](./user/Playback-Guide.md)
-- File Format: [reference/File-Format.md](./reference/File-Format.md)
-- Overlay (BerryWindow): [modules/BerryWindow-Guide.md](./modules/BerryWindow-Guide.md)
-- Timeline (BerryTimeline): [modules/BerryTimeline-Guide.md](./modules/BerryTimeline-Guide.md)
-- Performance: [support/Performance.md](./support/Performance.md)
-- Security & Privacy: [support/Security-Privacy.md](./support/Security-Privacy.md)
-- Plugins: [support/Plugins.md](./support/Plugins.md)
-- Troubleshooting: [user/Troubleshooting.md](./user/Troubleshooting.md)
-- FAQ: [user/FAQ.md](./user/FAQ.md)
-- Shortcuts: [user/Shortcuts.md](./user/Shortcuts.md)
-- Glossary: [reference/Glossary.md](./reference/Glossary.md)
+- Application Index: [Application-Index.md](../App-Index.md)
+- Getting Started: [user/Getting-Started.md](../user/Getting-Started.md)
+- Installation & Permissions: [user/Installation-Permissions.md](../user/Installation-Permissions.md)
+- Recording: [user/Recording-Guide.md](../user/Recording-Guide.md)
+- Editing: [user/Editing-Guide.md](../user/Editing-Guide.md)
+- Playback: [user/Playback-Guide.md](../user/Playback-Guide.md)
+- File Format: [reference/File-Format.md](../project_design/reference/File-Format.md)
+- Overlay (BerryWindow): [modules/BerryWindow-Guide.md](../project_design/modules/BerryWindow-Guide.md)
+- Timeline (BerryTimeline): [modules/BerryTimeline-Guide.md](../project_design/modules/BerryTimeline-Guide.md)
+- Performance: [support/Performance.md](../user/support/Performance.md)
+- Security & Privacy: [support/Security-Privacy.md](../user/support/Security-Privacy.md)
+- Plugins: [support/Plugins.md](../user/support/Plugins.md)
+- Troubleshooting: [user/Troubleshooting.md](../user/Troubleshooting.md)
+- FAQ: [user/FAQ.md](../user/FAQ.md)
+- Shortcuts: [user/Shortcuts.md](../project_design/keybinds/Keybinds.md)
+- Glossary: [reference/Glossary.md](../project_design/reference/Glossary.md)
 
 ---
 

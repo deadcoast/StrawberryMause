@@ -1,0 +1,615 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-09-15T13:14:07.215658+00:00",
+  "active_task": "PAC-011",
+  "active_nodule": "NDL-001",
+  "scope": "Windows source continuation: ordered merge storage, exact reviewed candidate adoption and authoritative cursor synchronization. PAC-047 records the next measured selection/batch edit path.",
+  "changes": [
+    {
+      "pac": "PAC-044",
+      "flow": "Packed or tuple sessions -> indexed sequential ID remapping -> ordered incoming stream -> existing collision commit -> reversible conflict proposal",
+      "corrections": [
+        "Stream the constant-offset ordered incoming sequence directly through collision reconciliation; keep stable sorting for arbitrary other edit changes.",
+        "Use compact exact assigned-ID membership and one compact tuple-base index. Preserve sequential UUID remapping even when a generated ID equals a later incoming original ID.",
+        "Keep required public id_map and existing metadata/duration/checksum/warnings/undo/error semantics."
+      ],
+      "baseline": {
+        "scope": "Pure Python tracemalloc after prebuilding both packed sources; not RSS/hour/native acceptance",
+        "source_hashes": {
+          "src\\maus\\domain\\timeline.py": "9076cacd3a2ca5738eee98c96a0d1693d4828cbcfed9e558027d788d298b78c9",
+          "src\\maus\\domain\\conflicts.py": "91fb45d0352fedf748483005877952158d22f0c6af1a75ca2f6ecc59e4efb34f"
+        },
+        "source_events_each": 40000,
+        "results": [
+          {
+            "label": "packed_merge_40k_into_40k_append",
+            "retained_bytes": 6323160,
+            "peak_bytes": 17672412,
+            "elapsed_seconds": 4.936552400002256,
+            "output_events": 80000,
+            "id_map_entries": 40000
+          },
+          {
+            "label": "packed_keep_all_proposal_40k_into_40k_append",
+            "retained_bytes": 2264866,
+            "peak_bytes": 17671878,
+            "elapsed_seconds": 5.84318790002726,
+            "output_events": 80000,
+            "diagnostics": 0
+          }
+        ],
+        "staging": {
+          "changes_type": "list",
+          "changes_count": 40000,
+          "retained_bytes_before_commit": 14298883,
+          "peak_bytes_before_commit": 14299739,
+          "top_staging_allocations": [
+            {
+              "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src\\maus\\domain\\packed.py:42",
+              "bytes": 3080000,
+              "allocations": 40000
+            },
+            {
+              "location": "C:\\Python313\\Lib\\dataclasses.py:1630",
+              "bytes": 2565000,
+              "allocations": 40044
+            },
+            {
+              "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src\\maus\\domain\\timeline.py:319",
+              "bytes": 2097152,
+              "allocations": 1
+            },
+            {
+              "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src\\maus\\domain\\packed.py:231",
+              "bytes": 1920000,
+              "allocations": 40000
+            },
+            {
+              "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src\\maus\\domain\\timeline.py:321",
+              "bytes": 1631008,
+              "allocations": 40001
+            },
+            {
+              "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src\\maus\\domain\\timeline.py:320",
+              "bytes": 961216,
+              "allocations": 1
+            },
+            {
+              "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src\\maus\\domain\\packed.py:223",
+              "bytes": 960000,
+              "allocations": 40000
+            },
+            {
+              "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src\\maus\\domain\\packed.py:222",
+              "bytes": 960000,
+              "allocations": 40000
+            }
+          ]
+        },
+        "tuple_membership_work": [
+          {
+            "base_events": 100,
+            "incoming_events": 100,
+            "identifier_comparisons": 10000
+          },
+          {
+            "base_events": 200,
+            "incoming_events": 200,
+            "identifier_comparisons": 40000
+          }
+        ]
+      },
+      "after": {
+        "scope": "Pure Python tracemalloc after prebuilding both packed sources; not RSS/hour/native acceptance",
+        "source_hashes": {
+          "src\\maus\\domain\\timeline.py": "e9303dba717996dce9ec7d59eeddbd03e5c6bbae90acd07958262489f92f63b0",
+          "src\\maus\\domain\\conflicts.py": "91fb45d0352fedf748483005877952158d22f0c6af1a75ca2f6ecc59e4efb34f"
+        },
+        "source_events_each": 40000,
+        "results": [
+          {
+            "label": "packed_merge_40k_into_40k_append",
+            "retained_bytes": 6320888,
+            "peak_bytes": 8313026,
+            "elapsed_seconds": 6.620437100005802,
+            "output_events": 80000,
+            "id_map_entries": 40000
+          },
+          {
+            "label": "packed_keep_all_proposal_40k_into_40k_append",
+            "retained_bytes": 2262594,
+            "peak_bytes": 8312460,
+            "elapsed_seconds": 7.549936900031753,
+            "output_events": 80000,
+            "diagnostics": 0
+          }
+        ],
+        "staging": {
+          "changes_type": "generator",
+          "changes_count": null,
+          "retained_bytes_before_commit": 5530,
+          "peak_bytes_before_commit": 5536,
+          "top_staging_allocations": [
+            {
+              "location": "C:\\Python313\\Lib\\contextlib.py:486",
+              "bytes": 760,
+              "allocations": 2
+            },
+            {
+              "location": "C:\\Python313\\Lib\\unittest\\mock.py:1703",
+              "bytes": 560,
+              "allocations": 3
+            },
+            {
+              "location": "C:\\Python313\\Lib\\dataclasses.py:1596",
+              "bytes": 400,
+              "allocations": 5
+            },
+            {
+              "location": "C:\\Python313\\Lib\\unittest\\mock.py:1608",
+              "bytes": 328,
+              "allocations": 1
+            },
+            {
+              "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src\\maus\\domain\\timeline.py:324",
+              "bytes": 312,
+              "allocations": 1
+            },
+            {
+              "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.artifacts\\source-transforms\\merge_allocations_after.py:80",
+              "bytes": 312,
+              "allocations": 1
+            },
+            {
+              "location": "C:\\Python313\\Lib\\dataclasses.py:1630",
+              "bytes": 304,
+              "allocations": 4
+            },
+            {
+              "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src\\maus\\domain\\timeline.py:346",
+              "bytes": 288,
+              "allocations": 1
+            }
+          ]
+        },
+        "tuple_membership_work": [
+          {
+            "base_events": 100,
+            "incoming_events": 100,
+            "identifier_comparisons": 0
+          },
+          {
+            "base_events": 200,
+            "incoming_events": 200,
+            "identifier_comparisons": 0
+          }
+        ]
+      },
+      "red": {
+        "production_sha256": "9076cacd3a2ca5738eee98c96a0d1693d4828cbcfed9e558027d788d298b78c9",
+        "command": ".venv/Scripts/python.exe -m pytest tests/test_timeline_merge.py -q",
+        "failed": 2,
+        "passed": 14,
+        "large_packed_merge": {
+          "retained_bytes": 6319448,
+          "peak_bytes": 17669420,
+          "required_peak_under_bytes": 9000000
+        },
+        "tuple_base_400_incoming_400": {
+          "base_id_reads": 160800,
+          "required_reads_under": 4000
+        }
+      },
+      "differential": {
+        "seed": 44044,
+        "input_pairs": 3000,
+        "comparisons": 6000,
+        "outcomes": {
+          "merge_ok": 1092,
+          "merge_error": 1908,
+          "proposal_ok": 833,
+          "proposal_error": 2167
+        },
+        "mismatches": 0,
+        "input_sha256": "aedb2c0968464b936f70385b78088c2fd73b4bb79219d2127caab484dc453848",
+        "source_sha256": {
+          "src/maus/domain/timeline.py": "e9303dba717996dce9ec7d59eeddbd03e5c6bbae90acd07958262489f92f63b0",
+          "src/maus/domain/conflicts.py": "91fb45d0352fedf748483005877952158d22f0c6af1a75ca2f6ecc59e4efb34f",
+          ".artifacts/source-transforms/merge-timeline-before.py": "9076cacd3a2ca5738eee98c96a0d1693d4828cbcfed9e558027d788d298b78c9",
+          ".artifacts/source-transforms/merge-conflicts-before.py": "91fb45d0352fedf748483005877952158d22f0c6af1a75ca2f6ecc59e4efb34f"
+        },
+        "scope": "Exact baseline/current merge maps, sessions, diagnostics, selection, history, dirty state and failures; conflict policies and apply/revert; mixed packed/tuple sources, duplicate IDs, deterministic UUID collisions, ties, checksums, tags, portable limits and invalid offsets. Original source values remain unchanged."
+      },
+      "limits": "Packed merge elapsed under tracemalloc increased4.94s to6.62s; this is an allocation and tuple-scan improvement, not a packed-path speedup. Public id_map and required per-event diagnostics remain proportional to output."
+    },
+    {
+      "pac": "PAC-045",
+      "flow": "Merge form values -> reviewed ConflictProposal -> same-value revalidation -> exact accepted candidate",
+      "evidence": {
+        "scope": "Python Windows workflow/controller/presenter/dialog continuations with inert bridge and temporary local files; no desktop/native input/macOS execution",
+        "baseline": {
+          "path": ".artifacts/source-transforms/pac045-workflows-before.py",
+          "sha256": "c33e08be8faf9250ae66a438bf06a64bf506e9a12368c09b1c874c9042b86c29",
+          "reproduction": "Incoming event uses existing shared ID; aligned preview reports UUID2 collision; acceptance recalculates UUID3 during validation and UUID4 during application. Accepted candidate differs from displayed UUID2 proposal.",
+          "corrected_red": "4 failed, 4 passed in test_merge_proposal_review.py",
+          "red_output": ".artifacts/source-transforms/pac045-red.xml",
+          "initial_harness_correction": "Busy workflow refusal is published through presenter.status, not presenter.error. Corrected assertion before preserved RED run; corrected run then fails the intended exact-proposal retry assertion."
+        },
+        "correction": "Keep one successful proposal keyed by copied scalar form values inside immutable base/incoming closure. Same-value validation and acceptance reuse candidate; failed inputs preserve prior successful cache; different successful values replace it. Existing current-session apply and controller idle checks retained.",
+        "validation": {
+          "command": ".venv/Scripts/python.exe -m pytest tests/test_merge_proposal_review.py tests/test_native_workflows.py tests/test_native_dialogs.py -m 'not native' -q -o addopts= --tb=short --junitxml=.artifacts/source-transforms/pac045-green.xml",
+          "passed": 48,
+          "native_deselected": 1,
+          "new_inert_cases": 8,
+          "new_scope": "Exact displayed remapped ID/diagnostic/candidate and computation count; changed values; caller dictionary mutation; invalid negative placement and retry; picker/form cancellation; stale edit/identical document replacement; busy acceptance and idle retry; source bytes and one undo.",
+          "static": "Ruff check, Ruff format check and Pyright passed on both changed files"
+        },
+        "bounded_refutations": {
+          "stale_document": "Actual NativePresenter session publication closes outstanding merge dialogs on edits and even equal-value file reopen; later reply cannot edit.",
+          "busy": "Held playback startup does not publish preview but controller.edit rejects acceptance without mutating editor/history; idle retry applies original reviewed candidate.",
+          "cancellation": "Picker and proposal cancellation leave document, source bytes and history untouched.",
+          "valid_alignment_probes": [
+            {
+              "placement": "append",
+              "incoming_first_ms": 50,
+              "base_duration_ms": 100,
+              "incoming_duration_ms": 300,
+              "result_first_incoming_ms": 150,
+              "result_duration_ms": 400
+            },
+            {
+              "placement": "starts",
+              "incoming_first_ms": 50,
+              "base_duration_ms": 100,
+              "incoming_duration_ms": 300,
+              "result_first_incoming_ms": 50,
+              "result_duration_ms": 300
+            },
+            {
+              "placement": "anchors",
+              "source_anchor_ms": 50,
+              "target_anchor_ms": 20,
+              "result_first_incoming_ms": 20,
+              "result_duration_ms": 270
+            },
+            {
+              "placement": "anchors",
+              "source_anchor_ms": 20,
+              "target_anchor_ms": 80,
+              "result_first_incoming_ms": 110,
+              "result_duration_ms": 360
+            }
+          ],
+          "alignment_scope": "Four additional pure NativeWorkflows/controller probes preserve source bytes and restore original session with one undo; these are separate from the 48 pytest cases."
+        },
+        "separate_supported_finding": "PAC046 root owns controller playhead normalization after duration-shrinking undo; exact inert repro and output saved in merge_default_position_probe.py and merge_default_position_red.json.",
+        "source_sha256": {
+          "src/maus/ui/windows/workflows.py": "37fbf5d742b2b8d393e52d8bb563cbe8d0c0cd1cd57cab61cbeb379a910d1a62",
+          "tests/test_merge_proposal_review.py": "3e8b578adb5380901854120951cd22f8c03d9e82564ebcd34ff92901d2fe67d3"
+        }
+      },
+      "root_review": "Cache is scoped to one immutable base/incoming closure and copied scalar values; failed calculation cannot replace it. Unchanged acceptance uses the same candidate; stale checking and controller idle checking remain in the actual apply path.",
+      "additional_harness_history": "Ad hoc alignment probe initially omitted Metadata constructor arguments; corrected harness passed all4 alignment cases separately from pytest."
+    },
+    {
+      "pac": "PAC-046",
+      "flow": "Successful edit/undo/redo -> reconcile authoritative cursor -> publish session/selection -> changed cursor notification -> native presenter, insertion and merge defaults",
+      "corrections": [
+        "Clamp controller.position to the successful resulting session before any document subscriber reads it.",
+        "Only notify position changes after document and selection publication; valid unchanged positions add no position signal. Command failures remain before cursor reconciliation."
+      ],
+      "red": {
+        "report": ".artifacts/source-transforms/position-red.xml",
+        "failed": 4,
+        "passed": 1,
+        "cases": "Undo cursor signal/state; insertion at displayed position; shorter proposal adoption/redo; initial merge target. Failed/no-op control already passed."
+      },
+      "causal_before": {
+        "scope": "Real controller/presenter/dialog service; inert bridge; temporary local file; no desktop or native input",
+        "command": ".venv/Scripts/python.exe .artifacts/source-transforms/merge_default_position_probe.py",
+        "duration_after_undo": 100,
+        "controller_position": 1000,
+        "displayed_position": 100,
+        "initial_values": {
+          "alignment": 0,
+          "source_ms": 100,
+          "target_ms": 1000,
+          "policy": 0
+        },
+        "initial_valid": false,
+        "form_explanation": "Target anchor (ms): above maximum 100"
+      },
+      "causal_after": {
+        "scope": "Real controller/presenter/dialog service; inert bridge; temporary local file; no desktop or native input",
+        "duration_after_undo": 100,
+        "controller_position": 100,
+        "displayed_position": 100,
+        "initial_values": {
+          "alignment": 0,
+          "source_ms": 100,
+          "target_ms": 100,
+          "policy": 0
+        },
+        "initial_valid": true,
+        "form_explanation": "1 incoming events; 2 merged events; 0 removed by policy.\nApply makes one undoable edit. Both source files remain intact.\nNo conflicts found.",
+        "source_sha256": {
+          "src/maus/application/controller.py": "b738d859ad9b48e19d454f50b6d90f75630a131efdf45a91cbcd7726114a0e7b",
+          "src/maus/ui/windows/workflows.py": "37fbf5d742b2b8d393e52d8bb563cbe8d0c0cd1cd57cab61cbeb379a910d1a62",
+          "src/maus/ui/windows/presenter.py": "2dff6c3cfa6037470505b482f04b7066dc9a8cd3e7ae353ce27309e13b01eb61"
+        }
+      },
+      "independent_review": {
+        "result": "No supported defect",
+        "tests": 9,
+        "deselected": 27,
+        "scope": "Five new cursor regressions plus four inert transformed/untransformed dispatch/release failure restoration checks. Playback uses its unchanged separate restoration path."
+      },
+      "previous_attempts": [
+        "Initial merge-target regression used nonexistent Field.initial; corrected to Field.value before preserved RED run.",
+        "Ruff caught test helper import ordering; corrected then final65-file static scope passed."
+      ]
+    }
+  ],
+  "validation": {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_storage.py tests/test_session_contract.py tests/test_maus_data_map.py tests/test_exports.py tests/test_timeline.py tests/test_packed_events.py tests/test_patterns.py tests/test_playback.py tests/test_extensions.py tests/test_conflicts.py tests/test_controller_operations.py tests/test_native_workflows.py tests/test_native_presenter.py tests/test_native_packets.py tests/test_native_source_review.py tests/test_video_backend.py tests/test_recording_pause.py tests/test_recording_service.py tests/test_capture_view.py tests/test_native_dialogs.py tests/test_video_scene.py tests/test_cli.py tests/test_cli_smoke.py tests/test_native_app.py tests/test_build_contract.py tests/test_event_pipeline_accuracy.py tests/test_session_reader.py tests/test_journal_recovery.py tests/test_native_view.py tests/test_integrity_stream.py tests/test_timeline_merge.py tests/test_merge_proposal_review.py tests/test_controller_position.py -o addopts= -m 'not macos_legacy and not native' -k 'not export_cli_creates_real_artifact_outside_checkout' --junitxml=.artifacts/source-transforms/pac011-combined-final.xml -q",
+    "report": ".artifacts/source-transforms/pac011-combined-final.xml",
+    "modules": [
+      "tests/test_storage.py",
+      "tests/test_session_contract.py",
+      "tests/test_maus_data_map.py",
+      "tests/test_exports.py",
+      "tests/test_timeline.py",
+      "tests/test_packed_events.py",
+      "tests/test_patterns.py",
+      "tests/test_playback.py",
+      "tests/test_extensions.py",
+      "tests/test_conflicts.py",
+      "tests/test_controller_operations.py",
+      "tests/test_native_workflows.py",
+      "tests/test_native_presenter.py",
+      "tests/test_native_packets.py",
+      "tests/test_native_source_review.py",
+      "tests/test_video_backend.py",
+      "tests/test_recording_pause.py",
+      "tests/test_recording_service.py",
+      "tests/test_capture_view.py",
+      "tests/test_native_dialogs.py",
+      "tests/test_video_scene.py",
+      "tests/test_cli.py",
+      "tests/test_cli_smoke.py",
+      "tests/test_native_app.py",
+      "tests/test_build_contract.py",
+      "tests/test_event_pipeline_accuracy.py",
+      "tests/test_session_reader.py",
+      "tests/test_journal_recovery.py",
+      "tests/test_native_view.py",
+      "tests/test_integrity_stream.py",
+      "tests/test_timeline_merge.py",
+      "tests/test_merge_proposal_review.py",
+      "tests/test_controller_position.py"
+    ],
+    "passed": 697,
+    "deselected": 11,
+    "junit": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "697",
+      "time": "90.290",
+      "timestamp": "2026-09-15T06:10:14.507309-07:00",
+      "hostname": "homeone"
+    },
+    "static_checks": {
+      "files": [
+        "src/maus/application/controller.py",
+        "src/maus/application/export.py",
+        "src/maus/application/integrity.py",
+        "src/maus/application/publication.py",
+        "src/maus/application/recording_journal.py",
+        "src/maus/application/storage.py",
+        "src/maus/application/video.py",
+        "src/maus/domain/session.py",
+        "src/maus/domain/timeline.py",
+        "src/maus/domain/patterns.py",
+        "src/maus/ui/windows/bridge.py",
+        "src/maus/ui/windows/presenter.py",
+        "src/maus/ui/windows/workflows.py",
+        "tests/test_storage.py",
+        "tests/test_session_contract.py",
+        "tests/test_maus_data_map.py",
+        "tests/test_exports.py",
+        "tests/test_timeline.py",
+        "tests/test_packed_events.py",
+        "tests/test_patterns.py",
+        "tests/test_playback.py",
+        "tests/test_extensions.py",
+        "tests/test_conflicts.py",
+        "tests/test_controller_operations.py",
+        "tests/test_native_workflows.py",
+        "tests/test_native_presenter.py",
+        "tests/test_native_packets.py",
+        "tests/test_native_source_review.py",
+        "tests/test_video_backend.py",
+        "src/maus/application/recording.py",
+        "src/maus/application/recording_control.py",
+        "src/maus/application/capture_view.py",
+        "src/maus/domain/capture.py",
+        "src/maus/application/playback.py",
+        "src/maus/ui/windows/dialogs.py",
+        "src/maus/ui/windows/blob.py",
+        "tests/test_recording_pause.py",
+        "tests/test_recording_service.py",
+        "tests/test_capture_view.py",
+        "tests/test_native_dialogs.py",
+        "src/maus/application/video_scene.py",
+        "tests/test_video_scene.py",
+        "src/maus/cli.py",
+        "src/maus/ui/windows/app.py",
+        "src/maus/ui/windows/loader.py",
+        "tests/test_cli.py",
+        "tests/test_cli_smoke.py",
+        "tests/test_native_app.py",
+        "tests/test_build_contract.py",
+        "tests/test_event_pipeline_accuracy.py",
+        "src/maus/python/core/event_pipeline.py",
+        "src/maus/application/session_reader.py",
+        "src/maus/domain/packed.py",
+        "src/maus/application/extensions.py",
+        "src/maus/ui/windows/view.py",
+        "src/maus/ui/event_index.py",
+        "tests/test_session_reader.py",
+        "tests/test_journal_recovery.py",
+        "tests/test_native_view.py",
+        "src/maus/application/repair_reader.py",
+        "src/maus/application/recovery_events.py",
+        "tests/test_integrity_stream.py",
+        "tests/test_timeline_merge.py",
+        "tests/test_merge_proposal_review.py",
+        "tests/test_controller_position.py"
+      ],
+      "ruff_check_exit": 0,
+      "ruff_format_check_exit": 0,
+      "ruff_format_result": "65 files already formatted",
+      "pyright_exit": 0,
+      "pyright_errors": 0,
+      "pyright_warnings": 0
+    },
+    "prior_native_artifact_identity": ".artifacts/source-loading/pac011-native-identity.json"
+  },
+  "next_source_work": {
+    "pac": "PAC-047",
+    "finding": "Full selection and batch shift still materialize decoded selected-event graphs in _chosen and repeated _replace_times passes.",
+    "measured_baseline": {
+      "scope": "Python allocations inside select or shift of all40000 events; packed input and requested IDs prebuilt; no process-memory or runtime-performance claim.",
+      "source_sha256": "e9303dba717996dce9ec7d59eeddbd03e5c6bbae90acd07958262489f92f63b0",
+      "source": "src/maus/domain/timeline.py",
+      "preserved_source": ".artifacts/source-transforms/batch-timeline-before.py",
+      "event_count": 40000,
+      "results": [
+        {
+          "operation": "select",
+          "retained_bytes": 5296573,
+          "peak_bytes": 15938293,
+          "output_events": 40000,
+          "selection_count": 40000
+        },
+        {
+          "operation": "shift_all",
+          "retained_bytes": 1206421,
+          "peak_bytes": 22360483,
+          "output_events": 40000,
+          "selection_count": 0
+        }
+      ]
+    },
+    "status": "TODO; implementation not started"
+  },
+  "previous_attempts": [
+    "Root merge differential initially attempted RFC8785 checksum of an unpaired surrogate ID. Canonicalization rejects that input; corrected generator keeps surrogate-ID cases unchecksummed and retains checksum coverage for eligible inputs."
+  ],
+  "limits": [
+    "The final697 selected tests replace overlapping intermediate counts; do not sum them.",
+    "Memory samples trace allocations inside each named operation after constructing inputs; they do not establish total process memory or whole-application acceptance.",
+    "Dated earlier source evidence remains historical; this record updates identities for the merge/controller/workflow changes."
+  ],
+  "source_sha256": {
+    "src/maus/application/controller.py": "b738d859ad9b48e19d454f50b6d90f75630a131efdf45a91cbcd7726114a0e7b",
+    "src/maus/application/export.py": "29526fd8f0245a2bbc2c59f8cd6188bf4a80b1e1275ea380d6f940cb9d2704e1",
+    "src/maus/application/integrity.py": "ae858414882573f9880405a6357452e6a1b0d6bdb8f0d12ce200933a9b5e439d",
+    "src/maus/application/publication.py": "084abaf33425444f246f47fcdf645b8b692c03e455165c6f7348a82227363fd4",
+    "src/maus/application/recording_journal.py": "1fb47819984f0bffbdfacd36d0730d85da3d3b60b3c1f69ffbe78a2377953db8",
+    "src/maus/application/storage.py": "2425ed2d868e14c0d568b9fb7bc40e9e152331a60d6b9b2c99e16f2cd31be7a7",
+    "src/maus/application/video.py": "4e22fb4a12969e314c2d38a5c6c87e12a83497ecf1b319e132dc98b94cde6df0",
+    "src/maus/domain/session.py": "9e783f2db81d7407e4d4cf70103641a888189a23409774fcf6f129e83d488181",
+    "src/maus/domain/timeline.py": "e9303dba717996dce9ec7d59eeddbd03e5c6bbae90acd07958262489f92f63b0",
+    "src/maus/domain/patterns.py": "860b0cf05db3b433c3ceff83505fd653a958f686e0a51ab045cf57b33e3d197d",
+    "src/maus/ui/windows/bridge.py": "e5ed596781fa2ac9473b13c44d55037fbd4468b86a0ff725a18c113c0fe559ef",
+    "src/maus/ui/windows/presenter.py": "2dff6c3cfa6037470505b482f04b7066dc9a8cd3e7ae353ce27309e13b01eb61",
+    "src/maus/ui/windows/workflows.py": "37fbf5d742b2b8d393e52d8bb563cbe8d0c0cd1cd57cab61cbeb379a910d1a62",
+    "tests/test_storage.py": "df66b5359e943fe6f154abbd90734873db72f55af9a4944dac8f1953853ea16d",
+    "tests/test_session_contract.py": "cbf54603557c3584137720c06eaef474506429a8b36ebef532de83b2f723248f",
+    "tests/test_maus_data_map.py": "5db49d8ac0da2b88031a418019be0145eb24b51a54d53c4d8d1d62271d012ef7",
+    "tests/test_exports.py": "96a026d76f01206c4e0a2ae65e477b451ebdbf0c3b5d3548fba2f1fcc7e35704",
+    "tests/test_timeline.py": "1709cff02577d80c4bc0026dcf36009117ca1048b87c5cbc6b42d0a879f9ecd1",
+    "tests/test_packed_events.py": "267c4b89e944558701a1db2d960436e32e4c9047b3f8998399614c4cdbdccaff",
+    "tests/test_patterns.py": "11842a1df205320403835916096cdbf28864dcef6d924a5136dcaf71af08c077",
+    "tests/test_playback.py": "d06fe6cebc28ade5805868ca128e309979cde0d6a56d92a4c2fcafa98212bbe6",
+    "tests/test_extensions.py": "c4975962c1abc438b868e047d34731e254a906d1447c4c9d56188457105ebaf5",
+    "tests/test_conflicts.py": "08e30777d18649b931763e45219cd8e3440136769fda8fb692de1f184da0de4a",
+    "tests/test_controller_operations.py": "19311c2286539e8faff502609b2ab90e17f8b157eb4ff5afaebe6e24fc629be2",
+    "tests/test_native_workflows.py": "90969adfa40058de8e5f72272254b9f7d9bfd8965a11ca7542ccc4461c58f61c",
+    "tests/test_native_presenter.py": "337c016ed72e57c94398e396b1fe0ded2603946764bc91cdb36243dc3d68b907",
+    "tests/test_native_packets.py": "d80f42478ced0ed0ce29bcabb450c0ddac932d26a62a7ff609e1e5356e8194c5",
+    "tests/test_native_source_review.py": "23d7f52d05790526ab671aaebc7c5247eb161892bd41dcd5820d58177f60c2c2",
+    "tests/test_video_backend.py": "90ed55aa0d5395617a6f7297a9c24a0fcf1e8469e6fb47ccc99c06963ff99825",
+    "src/maus/application/recording.py": "334230a48bb52d6368ec9faa74e6eeabcc5e7c06a70cb05431d0891918cf6ad4",
+    "src/maus/application/recording_control.py": "8534b6ddbe2571795039e833ba7f62a2c5f44fd50757c34045088def84a5a919",
+    "src/maus/application/capture_view.py": "80608189a48953063826e2edbe7e8ef060b3b710cffcb82f622e4e9f596018d5",
+    "src/maus/domain/capture.py": "9ba76ca6d83e4d4e45df710ca59f5927758e71d755fa977132e2887c2ade6c8c",
+    "src/maus/application/playback.py": "02a8cf61f6a9f321195cf1ab380269562b1d19cf5027286f44793acb5c176abd",
+    "src/maus/ui/windows/dialogs.py": "a247e70f6c114eef0a3a59f356e28fc7d4c73882973a07e0f75ce12001b22a67",
+    "src/maus/ui/windows/blob.py": "28958cedcda4002c8c762c14b01ca60b0a2e30a50de3a1c9f8c3f12b51b54cab",
+    "src/maus/native/windows/dialogs.cpp": "bdf2db789129f4ad588c29a3edabab975b7188414f58607f7f1244c1050c78c7",
+    "tests/test_recording_pause.py": "72ef84e80f7e3744fd8e77712ef288ec7a053c43c103fdb6ff2b41d6d1a28747",
+    "tests/test_recording_service.py": "7fec4985ee30e0d1509482e24790d9e01f28484f3a026e1a5f499ae425dc49d0",
+    "tests/test_capture_view.py": "32612380849dd5e692cbcf91725e938d184b28b3c3085419fd6224b5d0272025",
+    "tests/test_native_dialogs.py": "cf6db3ad4bd33b7381fbf6eceae637b66d6258700a9b8cf046b16294adbdd82d",
+    "tests/native/source_review_probe.cpp": "694fbedf3b730ccb547d16e62dbdf8e2b70e4f1f1d6bf5550b27ce8f2ceb6b76",
+    "src/maus/application/video_scene.py": "bab020a345624d95cbdb889700c5d45cb096cef0eedb67dcdbe7552139bf6ae1",
+    "tests/test_video_scene.py": "f1b7095779503e9b3784c580368cbe44ffebd96e6aa253b26af1e7bdb1af18f5",
+    "src/maus/cli.py": "a2dc4db2ae1ade0bbc7730d54e4a13d3d214787170e3168b3ba209c3b9d265b3",
+    "src/maus/ui/windows/app.py": "f85683d5ce417d511c97d8ac29000272fc9eac5e99e0467c72f520429dfe3edd",
+    "src/maus/ui/windows/loader.py": "eb40a2c2964402c54dcf5bd3e46dd6034b698ef4cc69e87162613ef3e6224e69",
+    "tests/test_cli.py": "9714853aaac185b25648da20eab6353382dfbfdb97c02faa3753c546dccd5338",
+    "tests/test_cli_smoke.py": "158e973dff4fd2a2dc08c45274d4010f5af3cead0c06a8436e38864270c8204e",
+    "tests/test_native_app.py": "9da8f7d34b3b294cc8b5d1c4e0352756f9278c1f15cec3b76731fd248abe74b4",
+    "tests/test_build_contract.py": "e0a375a35cd699a87180214108ef0e6d3d38cb4dd2a16652892669167249f41c",
+    "tests/test_event_pipeline_accuracy.py": "4352114b36e3caa249d10815a73b6c22a20547d44d8d81f74fcfaf5275a05cec",
+    "src/maus/python/core/event_pipeline.py": "d59001f96f92e10c8887f862fc6b02e5dfcc0316982f0973f2c2f425d581cc8d",
+    "src/maus/application/session_reader.py": "598e502c4f40d1eaebee03711cdfb3e90dc987e91e576fbe64483d475eeebce9",
+    "src/maus/domain/packed.py": "d2226450ee9e82a311b4d2e467bb2337e32ae8bc24183ff92f385a253d224a24",
+    "src/maus/application/extensions.py": "ec74ed5ba86cdbb1d68b10643e9338801d067f7f6110f03f7da0404c8b7ff9f7",
+    "src/maus/native/windows/accessibility.cpp": "eafd4f765250121687ac8f108712e6def266e6695c6ae583092d8af5084f08f3",
+    "src/maus/native/windows/accessibility.h": "1dbd6d4e72cf1f18165d5f06ca42a9c24a9ffe69e4b6eaf6fecf4e82b5b8d3a3",
+    "src/maus/ui/windows/view.py": "1c5531940faa916a5e5a8a8226da14c72a81a94c5e64e451d354598400225eb1",
+    "src/maus/ui/event_index.py": "740fb0aeba88dffeaf72ef0900cd3bf110f82315419a0d5ca3b203de96b1d34d",
+    "tests/test_session_reader.py": "dbc10a0b3a58b322693106f87c616ce1271f25ada5052194751223d5938ec58d",
+    "tests/test_journal_recovery.py": "f0ff3ba5671c1cceae475490ca93cf223add631035eafd5afd767a836ba69742",
+    "tests/test_native_view.py": "ccd8b72fec4f2df02850f8c74b618daaf01eebe922cabd099a0f34b64d9fa541",
+    "Docs/user/support/Performance.md": "74b92ebffceffe962e0152a76b4fcaec538fa5858b069b88bafff3894ccdb642",
+    "src/maus/application/repair_reader.py": "fa26059584c0541bedd75ec031dc75163912cac940f9fee9ac4a4a7ed3cd6ae0",
+    "src/maus/application/recovery_events.py": "ff973f480039665953e3e15fa91c8481ee3eacdbfaf6cdb5dbe243e27017ba1f",
+    "tests/test_integrity_stream.py": "c350919263feb2853b4d109965730de0b9871db6c8e99332f0a004cf050dcc11",
+    "tests/test_timeline_merge.py": "ccd12c9236f68e699a418f1b7b81634887ca92d395aaea3cc3bef5e8ebb09f4c",
+    "tests/test_merge_proposal_review.py": "3e8b578adb5380901854120951cd22f8c03d9e82564ebcd34ff92901d2fe67d3",
+    "tests/test_controller_position.py": "cadca2f57fd824e206f03f272cfc2d603f90aec12f9ebea5ec134df535ceeeb3"
+  },
+  "evidence_sha256": {
+    ".artifacts/source-transforms/merge-timeline-before.py": "9076cacd3a2ca5738eee98c96a0d1693d4828cbcfed9e558027d788d298b78c9",
+    ".artifacts/source-transforms/merge-conflicts-before.py": "91fb45d0352fedf748483005877952158d22f0c6af1a75ca2f6ecc59e4efb34f",
+    ".artifacts/source-transforms/merge_allocations.py": "c677b32804cbbaa843f1844a52ca985a00af55c0952d0b61bb587647966208e8",
+    ".artifacts/source-transforms/merge_allocations_before.json": "335e62e2664144695af7b3c2c56a303411c86dae60e2c93e16520079fbf2b21a",
+    ".artifacts/source-transforms/merge_allocations_after.py": "74ff289a620ee19b3353f5b3d4c67db2c50b7182eeb8e1f671137c62837fe898",
+    ".artifacts/source-transforms/merge_allocations_after.json": "2ac8016cde79ebb7b9c384cecbe2d6a88187be00ba279914c3c804a222a0fc63",
+    ".artifacts/source-transforms/merge_regressions_red.json": "fe8366bbd2bf0eb578388aa2554dbb1eef850c3044ed869adedf0bb742308d50",
+    ".artifacts/source-transforms/merge_regressions_green.json": "4500fb99352f8c02b5165da81e9d1483f48811d8e4a1eb28d59e2c22293c2d2e",
+    ".artifacts/source-transforms/merge_differential.py": "f7ceaaa5467c0a6b1a0417d26b04d87ad8ef00393fca4cde3a1b0e65488842ac",
+    ".artifacts/source-transforms/merge_differential.json": "959984b4b8ec41bff3bae4bc57f269be8c5ced279b15b7836eb3d3a0b5247206",
+    ".artifacts/source-transforms/pac045-workflows-before.py": "c33e08be8faf9250ae66a438bf06a64bf506e9a12368c09b1c874c9042b86c29",
+    ".artifacts/source-transforms/pac045-red.xml": "f680b71c432d3db04569021fab0b1b582e66b6fe8202eee1209fee147f575523",
+    ".artifacts/source-transforms/pac045-green.xml": "c395ea4c12d03157bdbcaf95ebf2a74d662dd06afea5180af12bb0b73c678644",
+    ".artifacts/source-transforms/pac045-verification.json": "416ac99b871b5252cea82f29db0c63aecfcbced5844e6e3356203947fff2c1f2",
+    ".artifacts/source-transforms/position-controller-before.py": "25773755ebd73056f31c22dbadf3548da670917b585a6264195ed6ba0a1ce703",
+    ".artifacts/source-transforms/position-red.xml": "8c82b5591f86cba5a0266b7c8b974d9627bfb71fbacbc6d4796343add7cc4ec5",
+    ".artifacts/source-transforms/position-green.xml": "ed093bcda2c892a21e0fbe3540c0db7df4d51a1a82cff5267d0d370ff1d9cfc5",
+    ".artifacts/source-transforms/merge_default_position_probe.py": "29ceb766e4d2f1531845dcb939b10f564685c802d21f4626b9dca7328a2c9a26",
+    ".artifacts/source-transforms/merge_default_position_red.json": "5295df16a26b4c0d674b74f4149d6c39b3ad84f9aa3ffcee05e799ef5c0a03d5",
+    ".artifacts/source-transforms/merge_default_position_green.json": "f80e6be895e2c854665ae2558441f0729f112d33119e989b2d7514042953a6c7",
+    ".artifacts/source-transforms/pac011-combined-final.xml": "ab4547f96ce020d62ea672a422e246ca47acbd7fa13f21b87016fcd4ce795b4c",
+    ".artifacts/source-transforms/batch_allocations_before.py": "7ac6d1722670f3b47694822f7230715f5c0200e73e67a093477ca74eca38f0f9",
+    ".artifacts/source-transforms/batch_allocations_before.json": "a7caaf554d84922e2b5d93a45d2812b6618e102e5f612105b450ca0de922d937",
+    ".artifacts/source-transforms/batch-timeline-before.py": "e9303dba717996dce9ec7d59eeddbd03e5c6bbae90acd07958262489f92f63b0",
+    ".PACER/evidence/2026-09-15-diagnostic-repair-review.json": "5559c2fe1e047a19224402ca7ec5d67f06fdcba7e5af81492fbca3a304f9b958"
+  }
+}

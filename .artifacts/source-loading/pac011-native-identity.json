@@ -1,0 +1,8 @@
+{
+  "scope": "Read-only manifest/source/PE identity verification; no library load",
+  "source_count": 24,
+  "dll_sha256": "ec795b1c6c053c75b56d235b3b67db7565e6985dc4f187fdb51cf8b403d2e2e5",
+  "architecture": "win_amd64",
+  "abi_version": 65536,
+  "manifest": ".artifacts/native/accessibility-final-build/build.json"
+}

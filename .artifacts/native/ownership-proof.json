@@ -1,0 +1,147 @@
+{
+  "scope": "Exact production C++ source excerpts and initialization blocks with inert dependencies; no HWNDs, User32 calls, COM, hooks or input",
+  "scenarios": [
+    {
+      "scenario": "dialog-close",
+      "before_executable": ".artifacts/native/source-review-red/native-source-review0/source_review_probe.exe",
+      "before_exit_code": 1,
+      "before_output": "Cancel must retain blobs belonging to queued changes",
+      "after_executable": ".artifacts/native/ownership-final/native-source-review0/source_review_probe.exe",
+      "after_exit_code": 0,
+      "after_output": "dialog-close: source contract passed; no native windows or input"
+    },
+    {
+      "scenario": "dialog-cancel",
+      "before_executable": ".artifacts/native/source-review-red/native-source-review0/source_review_probe.exe",
+      "before_exit_code": 1,
+      "before_output": "Cancel must retain blobs belonging to queued changes",
+      "after_executable": ".artifacts/native/ownership-final/native-source-review0/source_review_probe.exe",
+      "after_exit_code": 0,
+      "after_output": "dialog-cancel: source contract passed; no native windows or input"
+    },
+    {
+      "scenario": "timeline-cache",
+      "before_executable": ".artifacts/native/source-review-red/native-source-review0/source_review_probe.exe",
+      "before_exit_code": 1,
+      "before_output": "later selection must not evict a retained focused selection",
+      "after_executable": ".artifacts/native/ownership-final/native-source-review0/source_review_probe.exe",
+      "after_exit_code": 0,
+      "after_output": "timeline-cache: source contract passed; no native windows or input"
+    },
+    {
+      "scenario": "overlay-cache",
+      "before_executable": ".artifacts/native/source-review-red/native-source-review0/source_review_probe.exe",
+      "before_exit_code": 1,
+      "before_output": "later selection must not evict a retained focused selection",
+      "after_executable": ".artifacts/native/ownership-final/native-source-review0/source_review_probe.exe",
+      "after_exit_code": 0,
+      "after_output": "overlay-cache: source contract passed; no native windows or input"
+    },
+    {
+      "scenario": "busy-tab",
+      "before_executable": ".artifacts/native/source-review-red/native-source-review0/source_review_probe.exe",
+      "before_exit_code": 1,
+      "before_output": "Tab must leave a timeline while its event navigation is unavailable",
+      "after_executable": ".artifacts/native/ownership-final/native-source-review0/source_review_probe.exe",
+      "after_exit_code": 0,
+      "after_output": "busy-tab: source contract passed; no native windows or input"
+    },
+    {
+      "scenario": "host-snapshot",
+      "before_executable": ".artifacts/native/ownership-before/native-source-review0/source_review_probe.exe",
+      "before_exit_code": 1,
+      "before_output": "owner routing must not retain foreign-thread hosts after registry unlock",
+      "after_executable": ".artifacts/native/ownership-final/native-source-review0/source_review_probe.exe",
+      "after_exit_code": 0,
+      "after_output": "host-snapshot: source contract passed; no native windows or input"
+    },
+    {
+      "scenario": "host-snapshot-replacement",
+      "before_executable": ".artifacts/native/ownership-replacement-red/native-source-review0/source_review_probe.exe",
+      "before_exit_code": 1,
+      "before_output": "foreign host ownership must never be read after registry unlock",
+      "after_executable": ".artifacts/native/ownership-final/native-source-review0/source_review_probe.exe",
+      "after_exit_code": 0,
+      "after_output": "host-snapshot-replacement: source contract passed; no native windows or input"
+    },
+    {
+      "scenario": "timeline-constructor",
+      "before_executable": ".artifacts/native/ownership-before/native-source-review0/source_review_probe.exe",
+      "before_exit_code": 1,
+      "before_output": "failed timeline construction must release every acquired resource",
+      "after_executable": ".artifacts/native/ownership-final/native-source-review0/source_review_probe.exe",
+      "after_exit_code": 0,
+      "after_output": "timeline-constructor: source contract passed; no native windows or input"
+    },
+    {
+      "scenario": "dialog-picker",
+      "before_executable": ".artifacts/native/ownership-before/native-source-review0/source_review_probe.exe",
+      "before_exit_code": 1,
+      "before_output": "dialog storage must survive close during the nested native chooser",
+      "after_executable": ".artifacts/native/ownership-final/native-source-review0/source_review_probe.exe",
+      "after_exit_code": 0,
+      "after_output": "dialog-picker: source contract passed; no native windows or input"
+    },
+    {
+      "scenario": "dialog-picker-exception",
+      "before_executable": ".artifacts/native/ownership-exception-red/native-source-review0/source_review_probe.exe",
+      "before_exit_code": 1,
+      "before_output": "dialog storage must survive unwinding into the outer procedure catch",
+      "after_executable": ".artifacts/native/ownership-final/native-source-review0/source_review_probe.exe",
+      "after_exit_code": 0,
+      "after_output": "dialog-picker-exception: source contract passed; no native windows or input"
+    },
+    {
+      "scenario": "timeline-duration",
+      "before_executable": ".artifacts/native/ownership-before/native-source-review0/source_review_probe.exe",
+      "before_exit_code": 1,
+      "before_output": "timeline must reject changed transaction metadata before raster mutation",
+      "after_executable": ".artifacts/native/ownership-final/native-source-review0/source_review_probe.exe",
+      "after_exit_code": 0,
+      "after_output": "timeline-duration: source contract passed; no native windows or input"
+    },
+    {
+      "scenario": "timeline-source-count",
+      "before_executable": ".artifacts/native/ownership-before/native-source-review0/source_review_probe.exe",
+      "before_exit_code": 1,
+      "before_output": "timeline must reject changed transaction metadata before raster mutation",
+      "after_executable": ".artifacts/native/ownership-final/native-source-review0/source_review_probe.exe",
+      "after_exit_code": 0,
+      "after_output": "timeline-source-count: source contract passed; no native windows or input"
+    },
+    {
+      "scenario": "overlay-duration",
+      "before_executable": ".artifacts/native/ownership-before/native-source-review0/source_review_probe.exe",
+      "before_exit_code": 1,
+      "before_output": "overlay must reject changed transaction metadata before raster mutation",
+      "after_executable": ".artifacts/native/ownership-final/native-source-review0/source_review_probe.exe",
+      "after_exit_code": 0,
+      "after_output": "overlay-duration: source contract passed; no native windows or input"
+    },
+    {
+      "scenario": "overlay-source-count",
+      "before_executable": ".artifacts/native/ownership-before/native-source-review0/source_review_probe.exe",
+      "before_exit_code": 1,
+      "before_output": "overlay must reject changed transaction metadata before raster mutation",
+      "after_executable": ".artifacts/native/ownership-final/native-source-review0/source_review_probe.exe",
+      "after_exit_code": 0,
+      "after_output": "overlay-source-count: source contract passed; no native windows or input"
+    }
+  ],
+  "source_sha256": {
+    "src/maus/native/windows/host.cpp": "8e49c6c2faafe73239a6a6a0036598b8c28e49de1b11da91ec717239f96c3e31",
+    "src/maus/native/windows/timeline.cpp": "76af2f007ac1f7e404cec7efd5e27a56db2fc5b5c2142a94a55809a9cc80d214",
+    "src/maus/native/windows/overlay.cpp": "1c21a5f4237cf757c4f432d818bd3bdc4a362bff7b1732bf283661ab8bc5069a",
+    "src/maus/native/windows/dialogs.cpp": "75c9d67862dbb0d0a1b619e8a58f613cf546e6ef025cfddef75ea55801d24f64",
+    "src/maus/native/windows/accessibility.h": "1dbd6d4e72cf1f18165d5f06ca42a9c24a9ffe69e4b6eaf6fecf4e82b5b8d3a3",
+    "tests/test_native_source_review.py": "4b3694e45f86013b5bcbdbfcb38be67e32f0272baa15dc1f6be0298b176cead8",
+    "tests/native/source_review_probe.cpp": "93864fe1690c8a0f5ca689a6d42d00a3cbdd2b1372003006e731016e16b7daf0"
+  },
+  "build": {
+    "manifest": ".artifacts/native/ownership-final-build/build.json",
+    "manifest_sha256": "bcb8e1734d539028161202a4bb003dfda72da6ea372ea06c40f1bee716a5f76b",
+    "source_count": 24,
+    "source_mismatches": [],
+    "dll_sha256_matches": true
+  }
+}

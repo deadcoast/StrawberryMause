@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readMausFile, summarizeMaus } from '../ts/maus/reader';
+import { readMausFile, summarizeMaus } from '../ts/maus/reader.js';
 
 async function main() {
   const filePath = process.argv[2];

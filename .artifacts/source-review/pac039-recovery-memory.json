@@ -1,0 +1,107 @@
+{
+  "pace": "PAC-039",
+  "recorded_utc": "2026-09-15T12:20:22.383488+00:00",
+  "python": "3.13.12",
+  "scope": "Pure generated journal recovery and inert TimelineEditor adoption; no desktop/native APIs or whole-hour acceptance.",
+  "measurement_method": "Create the journal before tracing, gc.collect(), tracemalloc.start(), read_recovery(), collect current/peak, then stop tracing. Count retained Event instances with gc.get_objects before/after outside tracing.",
+  "workload": {
+    "ids": "lowercase UUID strings derived from row index",
+    "action": "move/left/no modifiers",
+    "x": "(index % 1920) / 1920",
+    "y": "((index * 7) % 1080) / 1080",
+    "time_ms": "index * 8 (reversed for unordered case)",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "footer": "raw event-line SHA256, event count and exact duration"
+  },
+  "before": [
+    {
+      "records": 40000,
+      "reverse": false,
+      "source_bytes": 7697616,
+      "retained_bytes": 16815352,
+      "peak_bytes": 21887110,
+      "seconds_with_tracing": 1.692,
+      "retained_Events": 40000,
+      "issues": 0,
+      "storage": "tuple"
+    },
+    {
+      "records": 80000,
+      "reverse": false,
+      "source_bytes": 15408743,
+      "retained_bytes": 33574714,
+      "peak_bytes": 44774560,
+      "seconds_with_tracing": 3.262,
+      "retained_Events": 80000,
+      "issues": 0,
+      "storage": "tuple"
+    }
+  ],
+  "after": [
+    {
+      "records": 40000,
+      "reverse": false,
+      "source_bytes": 7697616,
+      "retained_bytes": 1126505,
+      "peak_bytes": 2023870,
+      "seconds_with_tracing": 4.118,
+      "retained_Events": 0,
+      "issues": 0,
+      "storage": "PackedEvents"
+    },
+    {
+      "records": 80000,
+      "reverse": false,
+      "source_bytes": 15408743,
+      "retained_bytes": 2181829,
+      "peak_bytes": 3097028,
+      "seconds_with_tracing": 7.645,
+      "retained_Events": 0,
+      "issues": 0,
+      "storage": "PackedEvents"
+    },
+    {
+      "records": 40000,
+      "reverse": true,
+      "source_bytes": 7697616,
+      "retained_bytes": 4886134,
+      "peak_bytes": 8375247,
+      "seconds_with_tracing": 6.765,
+      "retained_Events": 0,
+      "issues": 39999,
+      "storage": "PackedEvents"
+    }
+  ],
+  "regression_red": {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_journal_recovery.py -q --override-ini addopts=",
+    "result": "2 failed, 3 passed in 6.11s",
+    "ordered_40k_peak_bytes": 21885256,
+    "reverse_40k_peak_bytes": 25508540
+  },
+  "regression_green": {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_journal_recovery.py tests/test_storage.py -q --override-ini addopts= -k 'journal or recovery'",
+    "result": "31 passed, 32 deselected in 20.34s"
+  },
+  "static_checks": {
+    "scope": [
+      "src/maus/application/recording_journal.py",
+      "tests/test_journal_recovery.py"
+    ],
+    "ruff_check": "passed",
+    "ruff_format_check": "2 files already formatted",
+    "pyright": "0 errors, 0 warnings, 0 informations"
+  },
+  "limitations": [
+    "Python allocations during recovery only; no native/RSS or one-hour measurement.",
+    "Packed encoding reduced memory but increased elapsed time under tracemalloc; no speedup claim.",
+    "Reverse-order recovery retains its required per-line diagnostics.",
+    "Handoff hashes identify final files, not pre-change baseline bytes."
+  ],
+  "handoff_source_sha256": {
+    "src/maus/application/recording_journal.py": "436032020e0a0331c4a608ae2bda6577a0d6cc065c6230de04b93a14fbaf0d83",
+    "tests/test_journal_recovery.py": "f0ff3ba5671c1cceae475490ca93cf223add631035eafd5afd767a836ba69742"
+  }
+}

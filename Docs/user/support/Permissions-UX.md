@@ -1,33 +1,22 @@
 # Permissions UX
 
-## Goals
+## Current behavior
 
-Guide users through Accessibility and Screen Recording permissions with clear states and recovery steps.
+See [Installation and Permissions](../Installation-Permissions.md) for the actual
+Windows/macOS workflow. Capture denial and native output failures are explicit.
+macOS uses Input Monitoring for passive capture and Accessibility for playback.
+The current overlay does not need Screen Recording access.
 
-## States
+## Retained flow design
 
-- Not requested: show rationale and Request button
-- Requested (pending): waiting for System Settings toggle
-- Granted: proceed to recording
-- Denied: offer retry and manual steps
+The original design specified distinct not-requested, pending, granted, and denied
+states; inline explanations; request buttons and System Settings deep links;
+change detection and relaunch guidance. These remain design intent where the
+current implementation has only an error message and manual steps.
 
-## Flow
+Earlier Screen Recording requests concerned broader screen-context ambitions.
+They do not authorize or imply screenshot collection by the present app. Record
+implementation and native acceptance in PACER before presenting such a flow as
+available to users.
 
-1. Check permissions on launch
-2. If missing, show inline guide with deep links to System Settings
-3. Detect changes; prompt relaunch if necessary
-
-## Copy Guidelines
-
-- Be explicit: why needed, what is captured, and privacy stance
-- Provide manual path: System Settings → Privacy & Security → Accessibility / Screen Recording
-
-## Error Recovery
-
-- If app not listed: relaunch to re-register
-- If toggles ignored: instruct to remove and re-add the app
-
-## Related
-
-- Installation: [../user/Installation-Permissions.md](../user/Installation-Permissions.md)
-- Security posture: [./Security-Privacy.md](./Security-Privacy.md)
+[Security and privacy](Security-Privacy.md)

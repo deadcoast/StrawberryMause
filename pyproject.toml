@@ -1,18 +1,38 @@
 [project]
-name = "maus"
-version = "0.0.1"
-description = "A Python project"  # Add your actual description
-requires-python = ">=3.11"
-dependencies = []  # Add your dependencies here
-authors = [
-    {name = "Your Name", email = "your.email@example.com"}  # Optional but recommended
+name = "strawberrymaus"
+version = "0.1.0"
+description = "Record, edit, and replay mouse timelines on Windows and macOS"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "imageio-ffmpeg>=0.6,<0.7",
+    "rfc8785==0.1.4",
+    "PySide6-Essentials>=6.8,<7",
+    "pyobjc-framework-Quartz>=10.3,<13; sys_platform == 'darwin'",
+    "pyobjc-framework-ApplicationServices>=10.3,<13; sys_platform == 'darwin'",
 ]
 
-[project.optional-dependencies]
-dev = ["black", "ruff", "pytest", "pyright"]  # Optional: development dependencies
+[project.scripts]
+maus = "maus.cli:main"
+strawberrymaus = "maus.cli:main"
+
+[project.gui-scripts]
+strawberrymaus-desktop = "maus.ui.app:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "ruff>=0.11,<1", "pyright>=1.1.400,<2", "PyYAML>=6,<7", "setuptools==84.0.0"]
+bundle = ["pyinstaller>=6,<7"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["maus", "maus.*"]
+exclude = ["*.ts", "*.rust", "*.config", "*.__pycache__"]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.package-data]
+maus = ["resources/*.json"]
 
 [tool.pyright]
 venvPath = "."
@@ -26,13 +46,15 @@ include = '\\.pyi?$'
 [tool.ruff]
 target-version = "py311"
 line-length = 88
-fix = true
+fix = false
 exclude = [
     ".git",
     "__pycache__",
     "build",
     "dist",
     ".venv",
+    ".uv-cache",
+    "node_modules",
 ]
 
 [tool.ruff.lint]
@@ -43,10 +65,6 @@ select = [
     "UP",  # pyupgrade
     "B",   # flake8-bugbear
     "ANN"  # annotations
-]
-ignore = [
-    "ANN101",  # ignore missing type annotations for self
-    "ANN102"   # ignore missing type annotations for cls
 ]
 
 [tool.ruff.format]
@@ -62,8 +80,14 @@ line_length = 88
 testpaths = [
     "tests",
 ]
-addopts = "-q"
+addopts = "-q -m 'not macos_legacy'"
+pythonpath = ["src", "."]
+markers = [
+    "macos_legacy: deferred StrawberryMauseMac tests; resume only after PAC-014 windows_live_approval",
+    "native: requires a native desktop session on the target operating system",
+    "performance: sustained or long-session performance measurement",
+]
 
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools==84.0.0"]
 build-backend = "setuptools.build_meta"

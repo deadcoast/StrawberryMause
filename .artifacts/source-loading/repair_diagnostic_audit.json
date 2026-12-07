@@ -1,0 +1,35 @@
+{
+  "scope": "Classify every reported difference after exact candidate/error-type comparison; parser wording and offsets may differ, all loss diagnostics and parser warning counts must agree.",
+  "cases": 4379,
+  "accepted": 2354,
+  "rejected": 2025,
+  "candidate_mismatches": 0,
+  "diagnostic_differences": 1502,
+  "parser_only_differences": 1502,
+  "loss_diagnostic_mismatches": 0,
+  "parser_warning_count_mismatches": 0,
+  "differential_sha256": "8b8f59cc026213745638148d886b09537988f694f9b9d7f3949b6b4821c02b25",
+  "source_sha256": {
+    "src/maus/application/integrity.py": "ae858414882573f9880405a6357452e6a1b0d6bdb8f0d12ce200933a9b5e439d",
+    "src/maus/application/repair_reader.py": "fa26059584c0541bedd75ec031dc75163912cac940f9fee9ac4a4a7ed3cd6ae0",
+    "src/maus/application/recovery_events.py": "ff973f480039665953e3e15fa91c8481ee3eacdbfaf6cdb5dbe243e27017ba1f",
+    "src/maus/application/recording_journal.py": "1fb47819984f0bffbdfacd36d0730d85da3d3b60b3c1f69ffbe78a2377953db8",
+    "tests/test_integrity_stream.py": "c350919263feb2853b4d109965730de0b9871db6c8e99332f0a004cf050dcc11"
+  },
+  "first_cause_regressions": {
+    "test": "tests/test_integrity_stream.py",
+    "malformed_keys": [
+      "0",
+      "1e2"
+    ],
+    "expected_character": 183,
+    "before_characters": [
+      184,
+      186
+    ],
+    "after_characters": [
+      183,
+      183
+    ]
+  }
+}

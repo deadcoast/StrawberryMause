@@ -1,0 +1,15 @@
+{
+  "production_sha256": "9076cacd3a2ca5738eee98c96a0d1693d4828cbcfed9e558027d788d298b78c9",
+  "command": ".venv/Scripts/python.exe -m pytest tests/test_timeline_merge.py -q",
+  "failed": 2,
+  "passed": 14,
+  "large_packed_merge": {
+    "retained_bytes": 6319448,
+    "peak_bytes": 17669420,
+    "required_peak_under_bytes": 9000000
+  },
+  "tuple_base_400_incoming_400": {
+    "base_id_reads": 160800,
+    "required_reads_under": 4000
+  }
+}

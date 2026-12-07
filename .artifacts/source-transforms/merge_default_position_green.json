@@ -1,0 +1,19 @@
+{
+  "scope": "Real controller/presenter/dialog service; inert bridge; temporary local file; no desktop or native input",
+  "duration_after_undo": 100,
+  "controller_position": 100,
+  "displayed_position": 100,
+  "initial_values": {
+    "alignment": 0,
+    "source_ms": 100,
+    "target_ms": 100,
+    "policy": 0
+  },
+  "initial_valid": true,
+  "form_explanation": "1 incoming events; 2 merged events; 0 removed by policy.\nApply makes one undoable edit. Both source files remain intact.\nNo conflicts found.",
+  "source_sha256": {
+    "src/maus/application/controller.py": "b738d859ad9b48e19d454f50b6d90f75630a131efdf45a91cbcd7726114a0e7b",
+    "src/maus/ui/windows/workflows.py": "37fbf5d742b2b8d393e52d8bb563cbe8d0c0cd1cd57cab61cbeb379a910d1a62",
+    "src/maus/ui/windows/presenter.py": "2dff6c3cfa6037470505b482f04b7066dc9a8cd3e7ae353ce27309e13b01eb61"
+  }
+}

@@ -1,0 +1,4 @@
+# Trailing spaces are intentional hard line breaks in the source Markdown.
+*.md whitespace=-blank-at-eol
+src/maus/native/windows/* text eol=lf
+src/maus/ui/windows/abi.py text eol=lf

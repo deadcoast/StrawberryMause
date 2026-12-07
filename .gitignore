@@ -1,3 +1,26 @@
 /.DS_Store
 /.editorconfig
 .early.coverage
+
+# Local environments, generated build output, and transient caches.
+.venv/
+.uv-cache/
+.pacer-write.lock
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+dist/
+*.egg-info/
+.coverage
+coverage.xml
+htmlcov/
+*.partial
+*.tmp
+**/.DS_Store
+
+# Historical tracked model resources are retained until their migration is proven.
+build/
+src/maus/ui/windows/bin/

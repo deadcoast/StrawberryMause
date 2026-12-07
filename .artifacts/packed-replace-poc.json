@@ -1,0 +1,30 @@
+{
+  "count": 432000,
+  "source_before": {
+    "src\\maus\\domain\\packed.py": "c5e2fa0721adc1637d8f3447929906c5cdbf07868d932a38f6f6af51816ccb78",
+    "tests\\test_packed_events.py": "60528377904eec704e315a8b468051a1fd21c6f756ccabeadd1ac98348ee1276"
+  },
+  "source_after": {
+    "src\\maus\\domain\\packed.py": "c5e2fa0721adc1637d8f3447929906c5cdbf07868d932a38f6f6af51816ccb78",
+    "tests\\test_packed_events.py": "60528377904eec704e315a8b468051a1fd21c6f756ccabeadd1ac98348ee1276"
+  },
+  "changed": true,
+  "elapsed_seconds": 0.06363980000605807,
+  "traced_edit_peak_bytes": 368794,
+  "resident_before": {
+    "working_set_bytes": 40087552,
+    "peak_working_set_bytes": 40087552,
+    "private_bytes": 31637504
+  },
+  "resident_after": {
+    "working_set_bytes": 40345600,
+    "peak_working_set_bytes": 40345600,
+    "private_bytes": 31903744
+  },
+  "shared_chunks": 105,
+  "total_chunks": 106,
+  "shared_id_index": true,
+  "no_windows": true,
+  "no_input": true,
+  "note": "Fresh Python/core process; UUID4 lossless synthetic corpus. Allocation probe is not full desktop acceptance."
+}

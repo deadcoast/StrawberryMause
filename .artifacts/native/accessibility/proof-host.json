@@ -1,0 +1,29 @@
+{
+  "source_sha256": {
+    "src\\maus\\native\\windows\\accessibility.cpp": "de0035249bcdbbb78e97e5b3e6c0192e49364550a8a77609054ae8a3cff52a87",
+    "tests\\native\\accessibility_probe.cpp": "363d73476c5dbf2d25b1df53c3ae338315ffda191205224c958d58fa63b96c53",
+    "scripts\\native\\build_accessibility_probe.py": "e7bd1960084603d17a0d19c7433e529fe266860991fd8039670b2b4d988e0df3",
+    "src\\maus\\native\\windows\\accessibility.h": "8ea785a98c7e2dfee56a92505c85f0b798e4b940fa48cde4b072a39a4b8f7c22",
+    "src\\maus\\native\\windows\\host_api.h": "a0ec890e510d78ad3e2261c709a6d674c7621a1d541b2b57c11c3c284993c523",
+    "src\\maus\\native\\windows\\abi.h": "060970f9512dcf39219d17f20d47ceed12ac1ce71cf08e0b7816191b3241282a",
+    "build_support\\windows.json": "f68c8e30323c1951f47b6f1cf22330f133e8775faa7ad29b31bbc2f87b22342f",
+    "src\\maus\\ui\\windows\\bin\\win_amd64\\maus_host.dll": "c6a6e9c8e69164102269cf6df10179661e8e2ada94efecc19be8b599a03851ea",
+    "src\\maus\\ui\\windows\\bin\\win_amd64\\build.json": "68c89b6af83ded788cd97e2600cb45294c7feaec28d2fd5434b5f86e7236cedc",
+    "src\\maus\\native\\windows\\controls.cpp": "a0c6aa04c27d664baa1920955d3e45e7a7a66be83c74120fa84d2a25181872ff",
+    "src\\maus\\native\\windows\\dialogs.cpp": "309c18bf9ceadddb978447749d234f99a42d79abd3f16c1e6d6744c9244b4600",
+    "src\\maus\\native\\windows\\frame.cpp": "32ac56c0d4461a3e0b52f843c70a91c1611d2532452b1d99b3301b87f57b9204",
+    "src\\maus\\native\\windows\\host.cpp": "15ed7d98ff83e3d89c1bcd68d26f85a66f423023900a1172b6c67c8093f1e591",
+    "src\\maus\\native\\windows\\overlay.cpp": "6b6bb0a704e4d86594ff07c04185839621049e006f74e4d788e1770208c07efe",
+    "src\\maus\\native\\windows\\timeline.cpp": "95dd98253467296fcb2770782641c64e1116a0a789996f023cd1822e4b873e93",
+    "src\\maus\\native\\windows\\host_internal.h": "c0fa9fa6035491137829cf0897bdd6c787faaa27b82be3df43010bb0b4dd8aac",
+    "src\\maus\\native\\windows\\native_support.h": "93d1dea5dc3876a2ba2bd09763a27bca626d5ddd33306fc75218fb69a411ebeb",
+    "src\\maus\\native\\windows\\overlay.h": "3577206246d16074ed847626b6d97e79f6a81489d4f326b5766eaf27d0786e55"
+  },
+  "source_stable": true,
+  "compile_exit_code": 0,
+  "exit_code": 0,
+  "visible_windows": false,
+  "input_injected": false,
+  "actual_host_dll": true,
+  "output": "149 UIA COM/owner-queue assertions passed; hidden owned HWNDs only; no injected input\n"
+}

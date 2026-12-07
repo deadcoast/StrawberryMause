@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "cases": 2500,
+  "seed": 714,
+  "source_stable": true,
+  "checks": [
+    "changed timestamp order",
+    "loaded simultaneous events",
+    "collision warnings",
+    "MAX_INTEGER overflow rejection",
+    "failure atomicity",
+    "exact undo identity"
+  ],
+  "source_sha256": {
+    "src/maus/domain/timeline.py": "ee010b7436c8b78aa1035c12379c0f15d116ae068cecffbd8fb227f5e37fa0f4",
+    "src/maus/domain/packed.py": "d2226450ee9e82a311b4d2e467bb2337e32ae8bc24183ff92f385a253d224a24",
+    "src/maus/domain/session.py": "efb1dbc5efaa93fad3fc09d955c52b2512f1931e6a3c28f9c777cdfd0a91c566"
+  },
+  "script_sha256": "71aa24dea449c99b418e3fedbdae94d14701246352dbd6cbff0c263cf939b253",
+  "native_windows_created": false,
+  "input_dispatched": false
+}

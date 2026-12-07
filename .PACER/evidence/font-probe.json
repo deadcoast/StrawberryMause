@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "windows",
+    "memory": {
+      "working_set_bytes": 71946240,
+      "peak_working_set_bytes": 71946240,
+      "private_bytes": 38604800
+    },
+    "screenshot": "hidden widget rendered with native Windows fonts"
+  },
+  {
+    "mode": "windows:fontengine=gdi",
+    "memory": {
+      "working_set_bytes": 69013504,
+      "peak_working_set_bytes": 69013504,
+      "private_bytes": 38518784
+    },
+    "screenshot": "hidden widget rendered with native Windows fonts"
+  }
+]

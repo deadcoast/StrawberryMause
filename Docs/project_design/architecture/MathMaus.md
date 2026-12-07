@@ -43,5 +43,5 @@ Tag: [#MathMaus]
 
 ## Related
 
-- Implementation guide: [../../implementation_guide.md](../../implementation_guide.md#gridimplementation)
+- Implementation guide: [../../implementation_guide.md](../json/implementation_guide.md#grid-calculation)
 - System architecture: [../../sys-architecture.md](../../sys-architecture.md#backend_spec)

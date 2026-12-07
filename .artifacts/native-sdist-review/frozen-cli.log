@@ -1,0 +1,84 @@
+118 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.7
+118 INFO: Python: 3.13.12
+130 INFO: Platform: Windows-11-10.0.26200-SP0
+130 INFO: Python environment: C:\Users\ryanf\github\_new\StrawberryMause\.venv
+131 INFO: wrote C:\Users\ryanf\github\_new\StrawberryMause\.artifacts\native-sdist-review\repro\strawberrymaus-0.1.0\build\desktop\maus.spec
+147 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.artifacts\\native-sdist-review\\repro\\strawberrymaus-0.1.0',
+ 'C:\\Python313\\python313.zip',
+ 'C:\\Python313\\DLLs',
+ 'C:\\Python313\\Lib',
+ 'C:\\Python313',
+ 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv',
+ 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages',
+ 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src',
+ 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.artifacts\\native-sdist-review\\repro\\strawberrymaus-0.1.0\\src']
+389 INFO: Appending 'binaries' from .spec
+389 INFO: Appending 'datas' from .spec
+390 INFO: checking Analysis
+390 INFO: Building Analysis because Analysis-00.toc is non existent
+390 INFO: Looking for Python shared library...
+390 INFO: Using Python shared library: C:\Python313\python313.dll
+390 INFO: Running Analysis Analysis-00.toc
+390 INFO: Target bytecode optimization level: 0
+390 INFO: Initializing module dependency graph...
+391 INFO: Initializing module graph hook caches...
+402 INFO: Analyzing modules for base_library.zip ...
+1215 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+1231 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+2424 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+3344 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+3719 INFO: Caching module dependency graph...
+3749 INFO: Analyzing C:\Users\ryanf\github\_new\StrawberryMause\.artifacts\native-sdist-review\repro\strawberrymaus-0.1.0\src\maus\__main__.py
+3862 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+3889 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+3892 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+3965 INFO: Processing standard module hook 'hook-PySide6.py' from 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+4103 INFO: Processing standard module hook 'hook-shiboken6.py' from 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+4255 INFO: Processing standard module hook 'hook-PySide6.QtNetwork.py' from 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+5737 INFO: Processing standard module hook 'hook-PySide6.QtCore.py' from 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+8276 INFO: Processing standard module hook 'hook-PySide6.QtWidgets.py' from 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+10775 INFO: Processing standard module hook 'hook-PySide6.QtGui.py' from 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+43880 INFO: Processing standard module hook 'hook-imageio_ffmpeg.py' from 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+44108 INFO: Analyzing hidden import 'imageio_ffmpeg.binaries'
+44109 INFO: Analyzing hidden import 'maus.ui.windows.loader'
+44131 INFO: Processing module hooks (post-graph stage)...
+44136 INFO: Performing binary vs. data reclassification (125 entries)
+44163 INFO: Looking for ctypes DLLs
+44185 INFO: Analyzing run-time hooks ...
+44185 INFO: Including custom run-time hook 'C:/Users/ryanf/github/_new/StrawberryMause/.artifacts/native-sdist-review/repro/strawberrymaus-0.1.0/scripts/native/frozen_probe.py'
+44187 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+44189 INFO: Including run-time hook 'pyi_rth_pyside6.py' from 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+44191 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+44192 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+44199 INFO: Creating base_library.zip...
+44215 INFO: Looking for dynamic libraries
+44402 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\shiboken6']
+44403 INFO: Extra DLL search directories (PATH): ['C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.venv\\Lib\\site-packages\\PySide6']
+45096 INFO: Warnings written to C:\Users\ryanf\github\_new\StrawberryMause\.artifacts\native-sdist-review\repro\strawberrymaus-0.1.0\build\desktop\maus\maus\warn-maus.txt
+45109 INFO: Graph cross-reference written to C:\Users\ryanf\github\_new\StrawberryMause\.artifacts\native-sdist-review\repro\strawberrymaus-0.1.0\build\desktop\maus\maus\xref-maus.html
+45125 INFO: checking PYZ
+45125 INFO: Building PYZ because PYZ-00.toc is non existent
+45125 INFO: Building PYZ (ZlibArchive) C:\Users\ryanf\github\_new\StrawberryMause\.artifacts\native-sdist-review\repro\strawberrymaus-0.1.0\build\desktop\maus\maus\PYZ-00.pyz
+45268 INFO: Building PYZ (ZlibArchive) C:\Users\ryanf\github\_new\StrawberryMause\.artifacts\native-sdist-review\repro\strawberrymaus-0.1.0\build\desktop\maus\maus\PYZ-00.pyz completed successfully.
+45272 INFO: checking PKG
+45272 INFO: Building PKG because PKG-00.toc is non existent
+45272 INFO: Building PKG (CArchive) maus.pkg
+45291 INFO: Building PKG (CArchive) maus.pkg completed successfully.
+45291 INFO: Bootloader C:\Users\ryanf\github\_new\StrawberryMause\.venv\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+45292 INFO: checking EXE
+45292 INFO: Building EXE because EXE-00.toc is non existent
+45292 INFO: Building EXE from EXE-00.toc
+45292 INFO: Copying bootloader EXE to C:\Users\ryanf\github\_new\StrawberryMause\.artifacts\native-sdist-review\repro\strawberrymaus-0.1.0\build\desktop\maus\maus\maus.exe
+45345 INFO: Copying icon to EXE
+45376 INFO: Copying 0 resources to EXE
+45377 INFO: Embedding manifest in EXE
+45403 INFO: Appending PKG archive to EXE
+45472 INFO: Fixing EXE headers
+45661 INFO: Building EXE from EXE-00.toc completed successfully.
+45664 INFO: checking COLLECT
+45664 INFO: Building COLLECT because COLLECT-00.toc is non existent
+45664 INFO: Building COLLECT COLLECT-00.toc
+46004 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+46008 INFO: Build complete! The results are available in: C:\Users\ryanf\github\_new\StrawberryMause\.artifacts\native-sdist-review\repro\strawberrymaus-0.1.0\dist\desktop
+C:\Users\ryanf\github\_new\StrawberryMause\.artifacts\native-sdist-review\repro\strawberrymaus-0.1.0\dist\desktop\maus

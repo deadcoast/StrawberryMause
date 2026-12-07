@@ -1,100 +1,131 @@
-name: CI
+name: StrawberryMauseWin
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      native_windows:
+        description: Build and check the opt-in native Windows frontend
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
 
 jobs:
   python:
-    runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
-        python-version: ['3.11']
+        # StrawberryMauseMac testing resumes only after PAC-014 windows_live_approval.
+        os: [windows-latest]
+        python: ['3.11', '3.13']
+    runs-on: ${{ matrix.os }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+      UV_CACHE_DIR: .uv-cache
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v6
         with:
-          python-version: ${{ matrix.python-version }}
-          cache: 'pip'
-      - name: Install deps
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+      - name: Verify installed native toolchain before editable compilation
+        run: uv run --no-project --python ${{ matrix.python }} python scripts/build_native.py --preflight
+      - run: uv sync --locked
+      - run: uv run --no-sync python scripts/native/generate_bindings.py --check
+      - run: uv run --no-sync python scripts/pacer.py validate
+      - run: uv run --no-sync python scripts/check_docs.py
+      - run: uv run --no-sync ruff check src scripts tests build_support setup.py
+      - run: uv run --no-sync pyright src scripts tests build_support setup.py
+      - run: uv run --no-sync pytest --cov=maus --cov-report=xml
+      - run: uv build
+      - name: Verify built wheel outside checkout
+        run: uv run --no-sync python scripts/check_wheel.py
+      - name: Rebuild and verify wheel from delivered source archive
+        shell: pwsh
         run: |
-          python -m pip install --upgrade pip
-          pip install ruff pytest
-      - name: Lint
-        run: |
-          PYTHONPATH=src ruff check src scripts tests
-      - name: Test
-        run: |
-          PYTHONPATH=src pytest -q
-      - name: Generate example .maus
-        run: |
-          PYTHONPATH=src python3 scripts/capture_pipeline.py --capture stub --out examples/out.maus.json --verbose
+          $sourceArchives = @(Get-ChildItem -LiteralPath dist -Filter *.tar.gz)
+          if ($sourceArchives.Count -ne 1) { throw 'Expected one source archive' }
+          uv run --no-sync python scripts/check_wheel.py --sdist $sourceArchives[0].FullName
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Produce Python interchange example
+        run: uv run --no-sync python scripts/capture_pipeline.py --capture stub --out examples/out.maus.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-${{ matrix.os }}-${{ matrix.python }}
+          path: |
+            dist/*
+            coverage.xml
+            examples/out.maus.json
 
-  node:
-    runs-on: ubuntu-latest
+  typescript:
     needs: python
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
-      - name: Install
-        run: npm ci || npm i
-      - name: Build
-        run: npm run build --silent
-      - name: Test
-        run: npm test --silent
-      - name: Run CLI on example
-        run: npx tsx bin/maus-summary.ts examples/out.maus.json | tee summary.json
+          node-version: '22'
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-windows-latest-3.13
+          path: .artifacts
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Read actual Python-produced data
+        run: node dist/bin/maus-summary.js .artifacts/examples/out.maus.json
 
-name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-jobs:
-  lint-and-test:
-    runs-on: ${{ matrix.os }}
+  desktop:
+    needs: python
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
-        python-version: ['3.11']
+        os: [windows-latest]
+        python: ['3.11', '3.13']
+    runs-on: ${{ matrix.os }}
+    env:
+      UV_CACHE_DIR: .uv-cache
+      QT_QPA_PLATFORM: offscreen
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
         with:
-          python-version: ${{ matrix.python-version }}
-          cache: 'pip'
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install ruff pytest pytest-cov
-
-      - name: Lint (Ruff)
-        run: |
-          ruff version
-          ruff check src scripts tests
-
-      - name: Run tests (pytest)
-        env:
-          PYTHONPATH: src
-        run: |
-          pytest -q --cov=src --cov-report=xml
-
-      - name: Upload coverage artifact
-        uses: actions/upload-artifact@v4
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+      - name: Verify installed native toolchain before editable compilation
+        run: uv run --no-project --python ${{ matrix.python }} python scripts/build_native.py --preflight
+      - run: uv sync --locked --group bundle
+      - run: uv run --no-sync python scripts/build_desktop.py
+      - run: uv run --no-sync python scripts/build_desktop.py --console
+      - run: uv run --no-sync python scripts/check_desktop.py
+      - name: Archive and verify delivered native contents
+        run: uv run --no-sync python scripts/archive_desktop.py --verify
+      - uses: actions/upload-artifact@v4
         with:
-          name: coverage-${{ matrix.os }}
-          path: coverage.xml
+          name: desktop-${{ matrix.os }}-${{ matrix.python }}
+          if-no-files-found: error
+          path: dist/StrawberryMaus-windows.zip
+      - name: Build opt-in native Windows GUI
+        if: inputs.native_windows == true
+        run: uv run --no-sync python scripts/build_desktop.py --native-windows
+      - name: Build matching native distribution CLI
+        if: inputs.native_windows == true
+        run: uv run --no-sync python scripts/build_desktop.py --native-windows --console
+      - name: Verify hidden native startup and bundled native video
+        if: inputs.native_windows == true
+        run: uv run --no-sync python scripts/check_desktop.py --native-windows
+      - name: Verify extracted native Windows distribution
+        if: inputs.native_windows == true
+        run: uv run --no-sync python scripts/archive_desktop.py --native-windows --verify
+      - uses: actions/upload-artifact@v4
+        if: inputs.native_windows == true
+        with:
+          name: native-desktop-${{ matrix.os }}-${{ matrix.python }}
+          if-no-files-found: error
+          path: dist/StrawberryMaus-native-windows.zip

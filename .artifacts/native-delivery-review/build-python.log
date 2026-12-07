@@ -1,0 +1,460 @@
+Building source distribution...
+running sdist
+running egg_info
+writing src\strawberrymaus.egg-info\PKG-INFO
+writing dependency_links to src\strawberrymaus.egg-info\dependency_links.txt
+writing entry points to src\strawberrymaus.egg-info\entry_points.txt
+writing requirements to src\strawberrymaus.egg-info\requires.txt
+writing top-level names to src\strawberrymaus.egg-info\top_level.txt
+reading manifest file 'src\strawberrymaus.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no previously-included files matching '*' found under directory 'src\maus\ui\windows\bin'
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '*.pyc' found anywhere in distribution
+warning: no previously-included files matching '*.pyo' found anywhere in distribution
+warning: no previously-included files matching '*.obj' found anywhere in distribution
+warning: no previously-included files matching '*.lib' found anywhere in distribution
+warning: no previously-included files matching '*.exp' found anywhere in distribution
+warning: no previously-included files matching '*.pdb' found anywhere in distribution
+writing manifest file 'src\strawberrymaus.egg-info\SOURCES.txt'
+running check
+creating strawberrymaus-0.1.0
+creating strawberrymaus-0.1.0\build_support
+creating strawberrymaus-0.1.0\scripts
+creating strawberrymaus-0.1.0\scripts\native
+creating strawberrymaus-0.1.0\src\maus\ui\windows
+creating strawberrymaus-0.1.0\src\maus\application
+creating strawberrymaus-0.1.0\src\maus\domain
+creating strawberrymaus-0.1.0\src\maus\native\windows
+creating strawberrymaus-0.1.0\src\maus\platforms
+creating strawberrymaus-0.1.0\src\maus\python
+creating strawberrymaus-0.1.0\src\maus\python\analysis
+creating strawberrymaus-0.1.0\src\maus\python\core
+creating strawberrymaus-0.1.0\src\maus\python\platform
+creating strawberrymaus-0.1.0\src\maus\resources
+creating strawberrymaus-0.1.0\src\strawberrymaus.egg-info
+creating strawberrymaus-0.1.0\tests
+copying files to strawberrymaus-0.1.0...
+copying MANIFEST.in -> strawberrymaus-0.1.0
+copying README.md -> strawberrymaus-0.1.0
+copying pyproject.toml -> strawberrymaus-0.1.0
+copying setup.py -> strawberrymaus-0.1.0
+copying uv.lock -> strawberrymaus-0.1.0
+copying build_support\__init__.py -> strawberrymaus-0.1.0\build_support
+copying build_support\artifacts.py -> strawberrymaus-0.1.0\build_support
+copying build_support\commands.py -> strawberrymaus-0.1.0\build_support
+copying build_support\native.py -> strawberrymaus-0.1.0\build_support
+copying build_support\windows.json -> strawberrymaus-0.1.0\build_support
+copying scripts\archive_desktop.py -> strawberrymaus-0.1.0\scripts
+copying scripts\build_desktop.py -> strawberrymaus-0.1.0\scripts
+copying scripts\build_native.py -> strawberrymaus-0.1.0\scripts
+copying scripts\check_desktop.py -> strawberrymaus-0.1.0\scripts
+copying scripts\check_wheel.py -> strawberrymaus-0.1.0\scripts
+copying scripts/native\generate_bindings.py -> strawberrymaus-0.1.0\scripts/native
+copying scripts\native\frozen_probe.py -> strawberrymaus-0.1.0\scripts\native
+copying src/maus/ui/windows\abi.py -> strawberrymaus-0.1.0\src/maus/ui/windows
+copying src/maus/ui/windows\loader.py -> strawberrymaus-0.1.0\src/maus/ui/windows
+copying src\maus\__init__.py -> strawberrymaus-0.1.0\src\maus
+copying src\maus\__main__.py -> strawberrymaus-0.1.0\src\maus
+copying src\maus\cli.py -> strawberrymaus-0.1.0\src\maus
+copying src\maus\application\__init__.py -> strawberrymaus-0.1.0\src\maus\application
+copying src\maus\application\capture_view.py -> strawberrymaus-0.1.0\src\maus\application
+copying src\maus\application\controller.py -> strawberrymaus-0.1.0\src\maus\application
+copying src\maus\application\export.py -> strawberrymaus-0.1.0\src\maus\application
+copying src\maus\application\extensions.py -> strawberrymaus-0.1.0\src\maus\application
+copying src\maus\application\integrity.py -> strawberrymaus-0.1.0\src\maus\application
+copying src\maus\application\playback.py -> strawberrymaus-0.1.0\src\maus\application
+copying src\maus\application\recording.py -> strawberrymaus-0.1.0\src\maus\application
+copying src\maus\application\recording_control.py -> strawberrymaus-0.1.0\src\maus\application
+copying src\maus\application\recording_journal.py -> strawberrymaus-0.1.0\src\maus\application
+copying src\maus\application\storage.py -> strawberrymaus-0.1.0\src\maus\application
+copying src\maus\application\video.py -> strawberrymaus-0.1.0\src\maus\application
+copying src\maus\application\video_qt.py -> strawberrymaus-0.1.0\src\maus\application
+copying src\maus\application\video_scene.py -> strawberrymaus-0.1.0\src\maus\application
+copying src\maus\domain\__init__.py -> strawberrymaus-0.1.0\src\maus\domain
+copying src\maus\domain\capture.py -> strawberrymaus-0.1.0\src\maus\domain
+copying src\maus\domain\conflicts.py -> strawberrymaus-0.1.0\src\maus\domain
+copying src\maus\domain\geometry.py -> strawberrymaus-0.1.0\src\maus\domain
+copying src\maus\domain\packed.py -> strawberrymaus-0.1.0\src\maus\domain
+copying src\maus\domain\patterns.py -> strawberrymaus-0.1.0\src\maus\domain
+copying src\maus\domain\session.py -> strawberrymaus-0.1.0\src\maus\domain
+copying src\maus\domain\timeline.py -> strawberrymaus-0.1.0\src\maus\domain
+copying src\maus\native\windows\abi.h -> strawberrymaus-0.1.0\src\maus\native\windows
+copying src\maus\native\windows\accessibility.cpp -> strawberrymaus-0.1.0\src\maus\native\windows
+copying src\maus\native\windows\accessibility.h -> strawberrymaus-0.1.0\src\maus\native\windows
+copying src\maus\native\windows\controls.cpp -> strawberrymaus-0.1.0\src\maus\native\windows
+copying src\maus\native\windows\dialogs.cpp -> strawberrymaus-0.1.0\src\maus\native\windows
+copying src\maus\native\windows\frame.cpp -> strawberrymaus-0.1.0\src\maus\native\windows
+copying src\maus\native\windows\host.cpp -> strawberrymaus-0.1.0\src\maus\native\windows
+copying src\maus\native\windows\host_api.h -> strawberrymaus-0.1.0\src\maus\native\windows
+copying src\maus\native\windows\host_internal.h -> strawberrymaus-0.1.0\src\maus\native\windows
+copying src\maus\native\windows\native_support.h -> strawberrymaus-0.1.0\src\maus\native\windows
+copying src\maus\native\windows\overlay.cpp -> strawberrymaus-0.1.0\src\maus\native\windows
+copying src\maus\native\windows\overlay.h -> strawberrymaus-0.1.0\src\maus\native\windows
+copying src\maus\native\windows\timeline.cpp -> strawberrymaus-0.1.0\src\maus\native\windows
+copying src\maus\platforms\__init__.py -> strawberrymaus-0.1.0\src\maus\platforms
+copying src\maus\platforms\base.py -> strawberrymaus-0.1.0\src\maus\platforms
+copying src\maus\platforms\macos.py -> strawberrymaus-0.1.0\src\maus\platforms
+copying src\maus\platforms\windows.py -> strawberrymaus-0.1.0\src\maus\platforms
+copying src\maus\python\__init__.py -> strawberrymaus-0.1.0\src\maus\python
+copying src\maus\python\analysis\__init__.py -> strawberrymaus-0.1.0\src\maus\python\analysis
+copying src\maus\python\analysis\ast_diff.py -> strawberrymaus-0.1.0\src\maus\python\analysis
+copying src\maus\python\analysis\bayesian_extractor.py -> strawberrymaus-0.1.0\src\maus\python\analysis
+copying src\maus\python\core\__init__.py -> strawberrymaus-0.1.0\src\maus\python\core
+copying src\maus\python\core\event_pipeline.py -> strawberrymaus-0.1.0\src\maus\python\core
+copying src\maus\python\core\mathematic_grid.py -> strawberrymaus-0.1.0\src\maus\python\core
+copying src\maus\python\core\maus_data_map.py -> strawberrymaus-0.1.0\src\maus\python\core
+copying src\maus\python\core\neural_symbolic_reasoner.py -> strawberrymaus-0.1.0\src\maus\python\core
+copying src\maus\python\core\semantic_config.py -> strawberrymaus-0.1.0\src\maus\python\core
+copying src\maus\python\platform\macos_capture.py -> strawberrymaus-0.1.0\src\maus\python\platform
+copying src\maus\resources\bayes_tags.json -> strawberrymaus-0.1.0\src\maus\resources
+copying src\maus\ui\__init__.py -> strawberrymaus-0.1.0\src\maus\ui
+copying src\maus\ui\app.py -> strawberrymaus-0.1.0\src\maus\ui
+copying src\maus\ui\event_index.py -> strawberrymaus-0.1.0\src\maus\ui
+copying src\maus\ui\extensions.py -> strawberrymaus-0.1.0\src\maus\ui
+copying src\maus\ui\merge.py -> strawberrymaus-0.1.0\src\maus\ui
+copying src\maus\ui\overlay.py -> strawberrymaus-0.1.0\src\maus\ui
+copying src\maus\ui\recovery.py -> strawberrymaus-0.1.0\src\maus\ui
+copying src\maus\ui\session_details.py -> strawberrymaus-0.1.0\src\maus\ui
+copying src\maus\ui\theme.py -> strawberrymaus-0.1.0\src\maus\ui
+copying src\maus\ui\timeline.py -> strawberrymaus-0.1.0\src\maus\ui
+copying src\maus\ui\window.py -> strawberrymaus-0.1.0\src\maus\ui
+copying src\maus\ui\windows\__init__.py -> strawberrymaus-0.1.0\src\maus\ui\windows
+copying src\maus\ui\windows\app.py -> strawberrymaus-0.1.0\src\maus\ui\windows
+copying src\maus\ui\windows\blob.py -> strawberrymaus-0.1.0\src\maus\ui\windows
+copying src\maus\ui\windows\bridge.py -> strawberrymaus-0.1.0\src\maus\ui\windows
+copying src\maus\ui\windows\dialogs.py -> strawberrymaus-0.1.0\src\maus\ui\windows
+copying src\maus\ui\windows\packets.py -> strawberrymaus-0.1.0\src\maus\ui\windows
+copying src\maus\ui\windows\presenter.py -> strawberrymaus-0.1.0\src\maus\ui\windows
+copying src\maus\ui\windows\video.py -> strawberrymaus-0.1.0\src\maus\ui\windows
+copying src\maus\ui\windows\view.py -> strawberrymaus-0.1.0\src\maus\ui\windows
+copying src\maus\ui\windows\workflows.py -> strawberrymaus-0.1.0\src\maus\ui\windows
+copying src\strawberrymaus.egg-info\PKG-INFO -> strawberrymaus-0.1.0\src\strawberrymaus.egg-info
+copying src\strawberrymaus.egg-info\SOURCES.txt -> strawberrymaus-0.1.0\src\strawberrymaus.egg-info
+copying src\strawberrymaus.egg-info\dependency_links.txt -> strawberrymaus-0.1.0\src\strawberrymaus.egg-info
+copying src\strawberrymaus.egg-info\entry_points.txt -> strawberrymaus-0.1.0\src\strawberrymaus.egg-info
+copying src\strawberrymaus.egg-info\requires.txt -> strawberrymaus-0.1.0\src\strawberrymaus.egg-info
+copying src\strawberrymaus.egg-info\top_level.txt -> strawberrymaus-0.1.0\src\strawberrymaus.egg-info
+copying tests\test_accessibility.py -> strawberrymaus-0.1.0\tests
+copying tests\test_ast_diff_cli.py -> strawberrymaus-0.1.0\tests
+copying tests\test_bayesian_extractor.py -> strawberrymaus-0.1.0\tests
+copying tests\test_build_contract.py -> strawberrymaus-0.1.0\tests
+copying tests\test_capture_readout.py -> strawberrymaus-0.1.0\tests
+copying tests\test_capture_view.py -> strawberrymaus-0.1.0\tests
+copying tests\test_cli.py -> strawberrymaus-0.1.0\tests
+copying tests\test_cli_smoke.py -> strawberrymaus-0.1.0\tests
+copying tests\test_conflicts.py -> strawberrymaus-0.1.0\tests
+copying tests\test_desktop_archive.py -> strawberrymaus-0.1.0\tests
+copying tests\test_desktop_lifecycle.py -> strawberrymaus-0.1.0\tests
+copying tests\test_desktop_smoke.py -> strawberrymaus-0.1.0\tests
+copying tests\test_desktop_views.py -> strawberrymaus-0.1.0\tests
+copying tests\test_desktop_workflow.py -> strawberrymaus-0.1.0\tests
+copying tests\test_docs_links.py -> strawberrymaus-0.1.0\tests
+copying tests\test_event_pipeline.py -> strawberrymaus-0.1.0\tests
+copying tests\test_event_pipeline_accuracy.py -> strawberrymaus-0.1.0\tests
+copying tests\test_exports.py -> strawberrymaus-0.1.0\tests
+copying tests\test_extensions.py -> strawberrymaus-0.1.0\tests
+copying tests\test_macos_native.py -> strawberrymaus-0.1.0\tests
+copying tests\test_mathematic_grid.py -> strawberrymaus-0.1.0\tests
+copying tests\test_maus_data_map.py -> strawberrymaus-0.1.0\tests
+copying tests\test_merge_view.py -> strawberrymaus-0.1.0\tests
+copying tests\test_native_abi.py -> strawberrymaus-0.1.0\tests
+copying tests\test_native_accessibility.py -> strawberrymaus-0.1.0\tests
+copying tests\test_native_app.py -> strawberrymaus-0.1.0\tests
+copying tests\test_native_bridge.py -> strawberrymaus-0.1.0\tests
+copying tests\test_native_build.py -> strawberrymaus-0.1.0\tests
+copying tests\test_native_controls.py -> strawberrymaus-0.1.0\tests
+copying tests\test_native_dialogs.py -> strawberrymaus-0.1.0\tests
+copying tests\test_native_host_abi.py -> strawberrymaus-0.1.0\tests
+copying tests\test_native_overlay_check.py -> strawberrymaus-0.1.0\tests
+copying tests\test_native_packets.py -> strawberrymaus-0.1.0\tests
+copying tests\test_native_performance.py -> strawberrymaus-0.1.0\tests
+copying tests\test_native_presenter.py -> strawberrymaus-0.1.0\tests
+copying tests\test_native_video.py -> strawberrymaus-0.1.0\tests
+copying tests\test_native_view.py -> strawberrymaus-0.1.0\tests
+copying tests\test_native_workflows.py -> strawberrymaus-0.1.0\tests
+copying tests\test_overlay_capture.py -> strawberrymaus-0.1.0\tests
+copying tests\test_overlay_native_contract.py -> strawberrymaus-0.1.0\tests
+copying tests\test_overlay_rendering.py -> strawberrymaus-0.1.0\tests
+copying tests\test_pacer.py -> strawberrymaus-0.1.0\tests
+copying tests\test_packed_events.py -> strawberrymaus-0.1.0\tests
+copying tests\test_patterns.py -> strawberrymaus-0.1.0\tests
+copying tests\test_playback.py -> strawberrymaus-0.1.0\tests
+copying tests\test_playback_preview.py -> strawberrymaus-0.1.0\tests
+copying tests\test_reasoner.py -> strawberrymaus-0.1.0\tests
+copying tests\test_recording_pause.py -> strawberrymaus-0.1.0\tests
+copying tests\test_recording_service.py -> strawberrymaus-0.1.0\tests
+copying tests\test_semantic_config.py -> strawberrymaus-0.1.0\tests
+copying tests\test_session_contract.py -> strawberrymaus-0.1.0\tests
+copying tests\test_session_details.py -> strawberrymaus-0.1.0\tests
+copying tests\test_storage.py -> strawberrymaus-0.1.0\tests
+copying tests\test_timeline.py -> strawberrymaus-0.1.0\tests
+copying tests\test_timeline_cache.py -> strawberrymaus-0.1.0\tests
+copying tests\test_tooling_resources.py -> strawberrymaus-0.1.0\tests
+copying tests\test_video.py -> strawberrymaus-0.1.0\tests
+copying tests\test_video_backend.py -> strawberrymaus-0.1.0\tests
+copying tests\test_video_scene.py -> strawberrymaus-0.1.0\tests
+copying tests\test_windows_native.py -> strawberrymaus-0.1.0\tests
+Writing strawberrymaus-0.1.0\setup.cfg
+Creating tar archive
+removing 'strawberrymaus-0.1.0' (and everything under it)
+Building wheel from source distribution...
+running bdist_wheel
+running build
+running build_py
+creating build\lib.win-amd64-cpython-313\maus
+copying src\maus\cli.py -> build\lib.win-amd64-cpython-313\maus
+copying src\maus\__init__.py -> build\lib.win-amd64-cpython-313\maus
+copying src\maus\__main__.py -> build\lib.win-amd64-cpython-313\maus
+creating build\lib.win-amd64-cpython-313\maus\application
+copying src\maus\application\capture_view.py -> build\lib.win-amd64-cpython-313\maus\application
+copying src\maus\application\controller.py -> build\lib.win-amd64-cpython-313\maus\application
+copying src\maus\application\export.py -> build\lib.win-amd64-cpython-313\maus\application
+copying src\maus\application\extensions.py -> build\lib.win-amd64-cpython-313\maus\application
+copying src\maus\application\integrity.py -> build\lib.win-amd64-cpython-313\maus\application
+copying src\maus\application\playback.py -> build\lib.win-amd64-cpython-313\maus\application
+copying src\maus\application\recording.py -> build\lib.win-amd64-cpython-313\maus\application
+copying src\maus\application\recording_control.py -> build\lib.win-amd64-cpython-313\maus\application
+copying src\maus\application\recording_journal.py -> build\lib.win-amd64-cpython-313\maus\application
+copying src\maus\application\storage.py -> build\lib.win-amd64-cpython-313\maus\application
+copying src\maus\application\video.py -> build\lib.win-amd64-cpython-313\maus\application
+copying src\maus\application\video_qt.py -> build\lib.win-amd64-cpython-313\maus\application
+copying src\maus\application\video_scene.py -> build\lib.win-amd64-cpython-313\maus\application
+copying src\maus\application\__init__.py -> build\lib.win-amd64-cpython-313\maus\application
+creating build\lib.win-amd64-cpython-313\maus\domain
+copying src\maus\domain\capture.py -> build\lib.win-amd64-cpython-313\maus\domain
+copying src\maus\domain\conflicts.py -> build\lib.win-amd64-cpython-313\maus\domain
+copying src\maus\domain\geometry.py -> build\lib.win-amd64-cpython-313\maus\domain
+copying src\maus\domain\packed.py -> build\lib.win-amd64-cpython-313\maus\domain
+copying src\maus\domain\patterns.py -> build\lib.win-amd64-cpython-313\maus\domain
+copying src\maus\domain\session.py -> build\lib.win-amd64-cpython-313\maus\domain
+copying src\maus\domain\timeline.py -> build\lib.win-amd64-cpython-313\maus\domain
+copying src\maus\domain\__init__.py -> build\lib.win-amd64-cpython-313\maus\domain
+creating build\lib.win-amd64-cpython-313\maus\platforms
+copying src\maus\platforms\base.py -> build\lib.win-amd64-cpython-313\maus\platforms
+copying src\maus\platforms\macos.py -> build\lib.win-amd64-cpython-313\maus\platforms
+copying src\maus\platforms\windows.py -> build\lib.win-amd64-cpython-313\maus\platforms
+copying src\maus\platforms\__init__.py -> build\lib.win-amd64-cpython-313\maus\platforms
+creating build\lib.win-amd64-cpython-313\maus\python
+copying src\maus\python\__init__.py -> build\lib.win-amd64-cpython-313\maus\python
+creating build\lib.win-amd64-cpython-313\maus\ui
+copying src\maus\ui\app.py -> build\lib.win-amd64-cpython-313\maus\ui
+copying src\maus\ui\event_index.py -> build\lib.win-amd64-cpython-313\maus\ui
+copying src\maus\ui\extensions.py -> build\lib.win-amd64-cpython-313\maus\ui
+copying src\maus\ui\merge.py -> build\lib.win-amd64-cpython-313\maus\ui
+copying src\maus\ui\overlay.py -> build\lib.win-amd64-cpython-313\maus\ui
+copying src\maus\ui\recovery.py -> build\lib.win-amd64-cpython-313\maus\ui
+copying src\maus\ui\session_details.py -> build\lib.win-amd64-cpython-313\maus\ui
+copying src\maus\ui\theme.py -> build\lib.win-amd64-cpython-313\maus\ui
+copying src\maus\ui\timeline.py -> build\lib.win-amd64-cpython-313\maus\ui
+copying src\maus\ui\window.py -> build\lib.win-amd64-cpython-313\maus\ui
+copying src\maus\ui\__init__.py -> build\lib.win-amd64-cpython-313\maus\ui
+creating build\lib.win-amd64-cpython-313\maus\python\analysis
+copying src\maus\python\analysis\ast_diff.py -> build\lib.win-amd64-cpython-313\maus\python\analysis
+copying src\maus\python\analysis\bayesian_extractor.py -> build\lib.win-amd64-cpython-313\maus\python\analysis
+copying src\maus\python\analysis\__init__.py -> build\lib.win-amd64-cpython-313\maus\python\analysis
+creating build\lib.win-amd64-cpython-313\maus\python\core
+copying src\maus\python\core\event_pipeline.py -> build\lib.win-amd64-cpython-313\maus\python\core
+copying src\maus\python\core\mathematic_grid.py -> build\lib.win-amd64-cpython-313\maus\python\core
+copying src\maus\python\core\maus_data_map.py -> build\lib.win-amd64-cpython-313\maus\python\core
+copying src\maus\python\core\neural_symbolic_reasoner.py -> build\lib.win-amd64-cpython-313\maus\python\core
+copying src\maus\python\core\semantic_config.py -> build\lib.win-amd64-cpython-313\maus\python\core
+copying src\maus\python\core\__init__.py -> build\lib.win-amd64-cpython-313\maus\python\core
+creating build\lib.win-amd64-cpython-313\maus\python\platform
+copying src\maus\python\platform\macos_capture.py -> build\lib.win-amd64-cpython-313\maus\python\platform
+creating build\lib.win-amd64-cpython-313\maus\ui\windows
+copying src\maus\ui\windows\abi.py -> build\lib.win-amd64-cpython-313\maus\ui\windows
+copying src\maus\ui\windows\app.py -> build\lib.win-amd64-cpython-313\maus\ui\windows
+copying src\maus\ui\windows\blob.py -> build\lib.win-amd64-cpython-313\maus\ui\windows
+copying src\maus\ui\windows\bridge.py -> build\lib.win-amd64-cpython-313\maus\ui\windows
+copying src\maus\ui\windows\dialogs.py -> build\lib.win-amd64-cpython-313\maus\ui\windows
+copying src\maus\ui\windows\loader.py -> build\lib.win-amd64-cpython-313\maus\ui\windows
+copying src\maus\ui\windows\packets.py -> build\lib.win-amd64-cpython-313\maus\ui\windows
+copying src\maus\ui\windows\presenter.py -> build\lib.win-amd64-cpython-313\maus\ui\windows
+copying src\maus\ui\windows\video.py -> build\lib.win-amd64-cpython-313\maus\ui\windows
+copying src\maus\ui\windows\view.py -> build\lib.win-amd64-cpython-313\maus\ui\windows
+copying src\maus\ui\windows\workflows.py -> build\lib.win-amd64-cpython-313\maus\ui\windows
+copying src\maus\ui\windows\__init__.py -> build\lib.win-amd64-cpython-313\maus\ui\windows
+creating build\lib.win-amd64-cpython-313\maus\resources
+copying src\maus\resources\bayes_tags.json -> build\lib.win-amd64-cpython-313\maus\resources
+running build_ext
+running build_native
+installing to build\bdist.win-amd64\wheel
+running install
+running install_lib
+creating build\bdist.win-amd64\wheel
+creating build\bdist.win-amd64\wheel\maus
+creating build\bdist.win-amd64\wheel\maus\application
+copying build\lib.win-amd64-cpython-313\maus\application\capture_view.py -> build\bdist.win-amd64\wheel\.\maus\application
+copying build\lib.win-amd64-cpython-313\maus\application\controller.py -> build\bdist.win-amd64\wheel\.\maus\application
+copying build\lib.win-amd64-cpython-313\maus\application\export.py -> build\bdist.win-amd64\wheel\.\maus\application
+copying build\lib.win-amd64-cpython-313\maus\application\extensions.py -> build\bdist.win-amd64\wheel\.\maus\application
+copying build\lib.win-amd64-cpython-313\maus\application\integrity.py -> build\bdist.win-amd64\wheel\.\maus\application
+copying build\lib.win-amd64-cpython-313\maus\application\playback.py -> build\bdist.win-amd64\wheel\.\maus\application
+copying build\lib.win-amd64-cpython-313\maus\application\recording.py -> build\bdist.win-amd64\wheel\.\maus\application
+copying build\lib.win-amd64-cpython-313\maus\application\recording_control.py -> build\bdist.win-amd64\wheel\.\maus\application
+copying build\lib.win-amd64-cpython-313\maus\application\recording_journal.py -> build\bdist.win-amd64\wheel\.\maus\application
+copying build\lib.win-amd64-cpython-313\maus\application\storage.py -> build\bdist.win-amd64\wheel\.\maus\application
+copying build\lib.win-amd64-cpython-313\maus\application\video.py -> build\bdist.win-amd64\wheel\.\maus\application
+copying build\lib.win-amd64-cpython-313\maus\application\video_qt.py -> build\bdist.win-amd64\wheel\.\maus\application
+copying build\lib.win-amd64-cpython-313\maus\application\video_scene.py -> build\bdist.win-amd64\wheel\.\maus\application
+copying build\lib.win-amd64-cpython-313\maus\application\__init__.py -> build\bdist.win-amd64\wheel\.\maus\application
+copying build\lib.win-amd64-cpython-313\maus\cli.py -> build\bdist.win-amd64\wheel\.\maus
+creating build\bdist.win-amd64\wheel\maus\domain
+copying build\lib.win-amd64-cpython-313\maus\domain\capture.py -> build\bdist.win-amd64\wheel\.\maus\domain
+copying build\lib.win-amd64-cpython-313\maus\domain\conflicts.py -> build\bdist.win-amd64\wheel\.\maus\domain
+copying build\lib.win-amd64-cpython-313\maus\domain\geometry.py -> build\bdist.win-amd64\wheel\.\maus\domain
+copying build\lib.win-amd64-cpython-313\maus\domain\packed.py -> build\bdist.win-amd64\wheel\.\maus\domain
+copying build\lib.win-amd64-cpython-313\maus\domain\patterns.py -> build\bdist.win-amd64\wheel\.\maus\domain
+copying build\lib.win-amd64-cpython-313\maus\domain\session.py -> build\bdist.win-amd64\wheel\.\maus\domain
+copying build\lib.win-amd64-cpython-313\maus\domain\timeline.py -> build\bdist.win-amd64\wheel\.\maus\domain
+copying build\lib.win-amd64-cpython-313\maus\domain\__init__.py -> build\bdist.win-amd64\wheel\.\maus\domain
+creating build\bdist.win-amd64\wheel\maus\platforms
+copying build\lib.win-amd64-cpython-313\maus\platforms\base.py -> build\bdist.win-amd64\wheel\.\maus\platforms
+copying build\lib.win-amd64-cpython-313\maus\platforms\macos.py -> build\bdist.win-amd64\wheel\.\maus\platforms
+copying build\lib.win-amd64-cpython-313\maus\platforms\windows.py -> build\bdist.win-amd64\wheel\.\maus\platforms
+copying build\lib.win-amd64-cpython-313\maus\platforms\__init__.py -> build\bdist.win-amd64\wheel\.\maus\platforms
+creating build\bdist.win-amd64\wheel\maus\python
+creating build\bdist.win-amd64\wheel\maus\python\analysis
+copying build\lib.win-amd64-cpython-313\maus\python\analysis\ast_diff.py -> build\bdist.win-amd64\wheel\.\maus\python\analysis
+copying build\lib.win-amd64-cpython-313\maus\python\analysis\bayesian_extractor.py -> build\bdist.win-amd64\wheel\.\maus\python\analysis
+copying build\lib.win-amd64-cpython-313\maus\python\analysis\__init__.py -> build\bdist.win-amd64\wheel\.\maus\python\analysis
+creating build\bdist.win-amd64\wheel\maus\python\core
+copying build\lib.win-amd64-cpython-313\maus\python\core\event_pipeline.py -> build\bdist.win-amd64\wheel\.\maus\python\core
+copying build\lib.win-amd64-cpython-313\maus\python\core\mathematic_grid.py -> build\bdist.win-amd64\wheel\.\maus\python\core
+copying build\lib.win-amd64-cpython-313\maus\python\core\maus_data_map.py -> build\bdist.win-amd64\wheel\.\maus\python\core
+copying build\lib.win-amd64-cpython-313\maus\python\core\neural_symbolic_reasoner.py -> build\bdist.win-amd64\wheel\.\maus\python\core
+copying build\lib.win-amd64-cpython-313\maus\python\core\semantic_config.py -> build\bdist.win-amd64\wheel\.\maus\python\core
+copying build\lib.win-amd64-cpython-313\maus\python\core\__init__.py -> build\bdist.win-amd64\wheel\.\maus\python\core
+creating build\bdist.win-amd64\wheel\maus\python\platform
+copying build\lib.win-amd64-cpython-313\maus\python\platform\macos_capture.py -> build\bdist.win-amd64\wheel\.\maus\python\platform
+copying build\lib.win-amd64-cpython-313\maus\python\__init__.py -> build\bdist.win-amd64\wheel\.\maus\python
+creating build\bdist.win-amd64\wheel\maus\resources
+copying build\lib.win-amd64-cpython-313\maus\resources\bayes_tags.json -> build\bdist.win-amd64\wheel\.\maus\resources
+creating build\bdist.win-amd64\wheel\maus\ui
+copying build\lib.win-amd64-cpython-313\maus\ui\app.py -> build\bdist.win-amd64\wheel\.\maus\ui
+copying build\lib.win-amd64-cpython-313\maus\ui\event_index.py -> build\bdist.win-amd64\wheel\.\maus\ui
+copying build\lib.win-amd64-cpython-313\maus\ui\extensions.py -> build\bdist.win-amd64\wheel\.\maus\ui
+copying build\lib.win-amd64-cpython-313\maus\ui\merge.py -> build\bdist.win-amd64\wheel\.\maus\ui
+copying build\lib.win-amd64-cpython-313\maus\ui\overlay.py -> build\bdist.win-amd64\wheel\.\maus\ui
+copying build\lib.win-amd64-cpython-313\maus\ui\recovery.py -> build\bdist.win-amd64\wheel\.\maus\ui
+copying build\lib.win-amd64-cpython-313\maus\ui\session_details.py -> build\bdist.win-amd64\wheel\.\maus\ui
+copying build\lib.win-amd64-cpython-313\maus\ui\theme.py -> build\bdist.win-amd64\wheel\.\maus\ui
+copying build\lib.win-amd64-cpython-313\maus\ui\timeline.py -> build\bdist.win-amd64\wheel\.\maus\ui
+copying build\lib.win-amd64-cpython-313\maus\ui\window.py -> build\bdist.win-amd64\wheel\.\maus\ui
+creating build\bdist.win-amd64\wheel\maus\ui\windows
+copying build\lib.win-amd64-cpython-313\maus\ui\windows\abi.py -> build\bdist.win-amd64\wheel\.\maus\ui\windows
+copying build\lib.win-amd64-cpython-313\maus\ui\windows\app.py -> build\bdist.win-amd64\wheel\.\maus\ui\windows
+creating build\bdist.win-amd64\wheel\maus\ui\windows\bin
+creating build\bdist.win-amd64\wheel\maus\ui\windows\bin\win_amd64
+copying build\lib.win-amd64-cpython-313\maus\ui\windows\bin\win_amd64\build.json -> build\bdist.win-amd64\wheel\.\maus\ui\windows\bin\win_amd64
+copying build\lib.win-amd64-cpython-313\maus\ui\windows\bin\win_amd64\maus_host.dll -> build\bdist.win-amd64\wheel\.\maus\ui\windows\bin\win_amd64
+copying build\lib.win-amd64-cpython-313\maus\ui\windows\blob.py -> build\bdist.win-amd64\wheel\.\maus\ui\windows
+copying build\lib.win-amd64-cpython-313\maus\ui\windows\bridge.py -> build\bdist.win-amd64\wheel\.\maus\ui\windows
+copying build\lib.win-amd64-cpython-313\maus\ui\windows\dialogs.py -> build\bdist.win-amd64\wheel\.\maus\ui\windows
+copying build\lib.win-amd64-cpython-313\maus\ui\windows\loader.py -> build\bdist.win-amd64\wheel\.\maus\ui\windows
+copying build\lib.win-amd64-cpython-313\maus\ui\windows\packets.py -> build\bdist.win-amd64\wheel\.\maus\ui\windows
+copying build\lib.win-amd64-cpython-313\maus\ui\windows\presenter.py -> build\bdist.win-amd64\wheel\.\maus\ui\windows
+copying build\lib.win-amd64-cpython-313\maus\ui\windows\video.py -> build\bdist.win-amd64\wheel\.\maus\ui\windows
+copying build\lib.win-amd64-cpython-313\maus\ui\windows\view.py -> build\bdist.win-amd64\wheel\.\maus\ui\windows
+copying build\lib.win-amd64-cpython-313\maus\ui\windows\workflows.py -> build\bdist.win-amd64\wheel\.\maus\ui\windows
+copying build\lib.win-amd64-cpython-313\maus\ui\windows\__init__.py -> build\bdist.win-amd64\wheel\.\maus\ui\windows
+copying build\lib.win-amd64-cpython-313\maus\ui\__init__.py -> build\bdist.win-amd64\wheel\.\maus\ui
+copying build\lib.win-amd64-cpython-313\maus\__init__.py -> build\bdist.win-amd64\wheel\.\maus
+copying build\lib.win-amd64-cpython-313\maus\__main__.py -> build\bdist.win-amd64\wheel\.\maus
+running install_egg_info
+running egg_info
+writing src\strawberrymaus.egg-info\PKG-INFO
+writing dependency_links to src\strawberrymaus.egg-info\dependency_links.txt
+writing entry points to src\strawberrymaus.egg-info\entry_points.txt
+writing requirements to src\strawberrymaus.egg-info\requires.txt
+writing top-level names to src\strawberrymaus.egg-info\top_level.txt
+reading manifest file 'src\strawberrymaus.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no previously-included files matching '*' found under directory 'src\maus\ui\windows\bin'
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '*.pyc' found anywhere in distribution
+warning: no previously-included files matching '*.pyo' found anywhere in distribution
+warning: no previously-included files matching '*.obj' found anywhere in distribution
+warning: no previously-included files matching '*.lib' found anywhere in distribution
+warning: no previously-included files matching '*.exp' found anywhere in distribution
+warning: no previously-included files matching '*.pdb' found anywhere in distribution
+writing manifest file 'src\strawberrymaus.egg-info\SOURCES.txt'
+Copying src\strawberrymaus.egg-info to build\bdist.win-amd64\wheel\.\strawberrymaus-0.1.0-py3.13.egg-info
+running install_scripts
+creating build\bdist.win-amd64\wheel\strawberrymaus-0.1.0.dist-info\WHEEL
+creating 'C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\.artifacts\\native-delivery-review\\python\\.tmp-5wnje_gr\\strawberrymaus-0.1.0-py3-none-win_amd64.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
+adding 'maus/__init__.py'
+adding 'maus/__main__.py'
+adding 'maus/cli.py'
+adding 'maus/application/__init__.py'
+adding 'maus/application/capture_view.py'
+adding 'maus/application/controller.py'
+adding 'maus/application/export.py'
+adding 'maus/application/extensions.py'
+adding 'maus/application/integrity.py'
+adding 'maus/application/playback.py'
+adding 'maus/application/recording.py'
+adding 'maus/application/recording_control.py'
+adding 'maus/application/recording_journal.py'
+adding 'maus/application/storage.py'
+adding 'maus/application/video.py'
+adding 'maus/application/video_qt.py'
+adding 'maus/application/video_scene.py'
+adding 'maus/domain/__init__.py'
+adding 'maus/domain/capture.py'
+adding 'maus/domain/conflicts.py'
+adding 'maus/domain/geometry.py'
+adding 'maus/domain/packed.py'
+adding 'maus/domain/patterns.py'
+adding 'maus/domain/session.py'
+adding 'maus/domain/timeline.py'
+adding 'maus/platforms/__init__.py'
+adding 'maus/platforms/base.py'
+adding 'maus/platforms/macos.py'
+adding 'maus/platforms/windows.py'
+adding 'maus/python/__init__.py'
+adding 'maus/python/analysis/__init__.py'
+adding 'maus/python/analysis/ast_diff.py'
+adding 'maus/python/analysis/bayesian_extractor.py'
+adding 'maus/python/core/__init__.py'
+adding 'maus/python/core/event_pipeline.py'
+adding 'maus/python/core/mathematic_grid.py'
+adding 'maus/python/core/maus_data_map.py'
+adding 'maus/python/core/neural_symbolic_reasoner.py'
+adding 'maus/python/core/semantic_config.py'
+adding 'maus/python/platform/macos_capture.py'
+adding 'maus/resources/bayes_tags.json'
+adding 'maus/ui/__init__.py'
+adding 'maus/ui/app.py'
+adding 'maus/ui/event_index.py'
+adding 'maus/ui/extensions.py'
+adding 'maus/ui/merge.py'
+adding 'maus/ui/overlay.py'
+adding 'maus/ui/recovery.py'
+adding 'maus/ui/session_details.py'
+adding 'maus/ui/theme.py'
+adding 'maus/ui/timeline.py'
+adding 'maus/ui/window.py'
+adding 'maus/ui/windows/__init__.py'
+adding 'maus/ui/windows/abi.py'
+adding 'maus/ui/windows/app.py'
+adding 'maus/ui/windows/blob.py'
+adding 'maus/ui/windows/bridge.py'
+adding 'maus/ui/windows/dialogs.py'
+adding 'maus/ui/windows/loader.py'
+adding 'maus/ui/windows/packets.py'
+adding 'maus/ui/windows/presenter.py'
+adding 'maus/ui/windows/video.py'
+adding 'maus/ui/windows/view.py'
+adding 'maus/ui/windows/workflows.py'
+adding 'maus/ui/windows/bin/win_amd64/build.json'
+adding 'maus/ui/windows/bin/win_amd64/maus_host.dll'
+adding 'strawberrymaus-0.1.0.dist-info/METADATA'
+adding 'strawberrymaus-0.1.0.dist-info/WHEEL'
+adding 'strawberrymaus-0.1.0.dist-info/entry_points.txt'
+adding 'strawberrymaus-0.1.0.dist-info/top_level.txt'
+adding 'strawberrymaus-0.1.0.dist-info/RECORD'
+removing build\bdist.win-amd64\wheel
+Successfully built .artifacts\native-delivery-review\python\strawberrymaus-0.1.0.tar.gz
+Successfully built .artifacts\native-delivery-review\python\strawberrymaus-0.1.0-py3-none-win_amd64.whl

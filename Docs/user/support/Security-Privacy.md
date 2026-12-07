@@ -1,33 +1,24 @@
-# Security & Privacy
+# Security and Privacy
 
-## Data Collected
+## Current local data
 
-- Mouse events and timestamps
-- Optional overlay visuals during playback
-- No network transmission by default
+Saved `.maus` sessions contain mouse actions, elapsed timestamps, normalized
+coordinates, display geometry, and metadata. Recovery journals retain validated
+recording data locally. The overlay draws feedback; it is not a saved screenshot.
+Keyboard characters are not recorded. The application does not upload recordings.
 
-## Storage
+Users choose session save locations. Review metadata and action sequences before
+sharing files, and choose storage appropriate to their sensitivity.
 
-- Local `.maus` files contain event timelines and metadata
-- Users control save locations and retention
+## Native access
 
-## Permissions
+macOS capture uses Input Monitoring and playback uses Accessibility. Windows
+injection follows OS privilege restrictions. The app reports denial and capture
+loss explicitly. See [Installation and Permissions](../Installation-Permissions.md).
 
-- Accessibility: required for capture and playback automation
-- Screen Recording: used for overlay alignment and visual context
+## Distribution design
 
-## Best Practices
-
-- Store `.maus` files in encrypted volumes when sensitive
-- Avoid recording confidential content
-- Review metadata before sharing
-
-## Enterprise Considerations
-
-- Sandbox and notarize StrawberryMaus for distribution
-- Maintain an audit log of permission changes
-
-## Related
-
-- Installation & Permissions: [../user/Installation-Permissions.md](../user/Installation-Permissions.md)
-- File format: [../reference/File-Format.md](../reference/File-Format.md)
+The original enterprise design calls for signing/notarization, sandbox assessment,
+and permission-change audit trails. Those are retained requirements, not a claim
+that this source checkout ships signed/notarized bundles or an enterprise audit UI.
+See the [file contract](../../project_design/reference/File-Format.md).

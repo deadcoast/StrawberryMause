@@ -1,0 +1,74 @@
+{
+  "captured_at": "2026-09-14T13:55:42.521606+00:00",
+  "kind": "isolated synthetic pipeline; no Qt/native capture or journal",
+  "events": 432000,
+  "simulated_duration_seconds": 3600,
+  "rate_hz": 120,
+  "column_bytes": {
+    "times": 864000,
+    "coordinates": 1045075,
+    "actions": 0,
+    "ids": 6912000,
+    "offsets": 0
+  },
+  "index_bytes": 4194304,
+  "build_seconds": 7.830355900048744,
+  "verification_seconds": 2.070274800003972,
+  "memory_before": {
+    "working_set_bytes": 23535616,
+    "peak_working_set_bytes": 23535616,
+    "private_bytes": 14479360
+  },
+  "memory_before_snapshot": {
+    "working_set_bytes": 38731776,
+    "peak_working_set_bytes": 39026688,
+    "private_bytes": 30244864
+  },
+  "memory_after_snapshot": {
+    "working_set_bytes": 38731776,
+    "peak_working_set_bytes": 39026688,
+    "private_bytes": 30244864
+  },
+  "memory_after_verification": {
+    "working_set_bytes": 38764544,
+    "peak_working_set_bytes": 39026688,
+    "private_bytes": 30244864
+  },
+  "verification": "Every coordinate compared by IEEE754 bytes; every timestamp and ID lookup checked; generated UUID sequence hash preserved.",
+  "id_sequence_sha256": "f921f23534cc8c780d1571c0488fb7854d1b26d879ec0f8a6b3fc2a351a73132",
+  "decoded_coordinate_cache": {
+    "hits": 431894,
+    "misses": 106,
+    "maxsize": 2,
+    "currsize": 2
+  },
+  "source_sha256": {
+    "src/maus/domain/packed.py": "1e7e099e473a90a0f0f97a221b286fb7270f4d95b25bbc909c7c52f399a93f59",
+    "src/maus/domain/capture.py": "d2232bdd05d50d335f441fafee9bda5e0b6163e369b97d3b763169664e019027",
+    "tests/test_packed_events.py": "28c7d9aa9aeb05f7e82eb139923e0d44257d42a6e3f710cd2f65bfad62ace09d",
+    "scripts/benchmark_capture.py": "b81217a41953399ac2ee395922aeddd093a104efff50d9d52d761163c8a59372"
+  },
+  "limitations": "Not native acceptance. Process working set is measured as working set, not private bytes. No trimming or event dropping. Timings are one run, not statistical performance proof.",
+  "reproduction": {
+    "command": "uv --cache-dir .uv-cache run --no-sync python -",
+    "stdin_python": "import hashlib,json,struct,time\nfrom pathlib import Path\nfrom datetime import datetime,timezone\nfrom maus.domain.capture import EventPipeline,RawMouseEvent\nfrom maus.domain.geometry import ScreenSpec\nfrom maus.domain.packed import _decode_coordinates\nfrom scripts.benchmark_capture import memory\npaths=('src/maus/domain/packed.py','src/maus/domain/capture.py','tests/test_packed_events.py','scripts/benchmark_capture.py')\ndef hashes():\n    return {p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths}\nsource_before=hashes()\nn=432000\npipeline=EventPipeline(ScreenSpec(1920,1080),clock=lambda:3600,start_ms=0)\nbefore=memory()\nstart=time.perf_counter()\nidentifiers=hashlib.sha256()\nfor i in range(n):\n    event=pipeline.process(RawMouseEvent((i*37)%1920,(i*71+i//1920)%1080,'left','move',(),i*1000//120))\n    identifiers.update(event.id.encode('ascii'))\nbefore_snapshot=memory()\nsession=pipeline.snapshot()\nbuild_seconds=time.perf_counter()-start\nafter_snapshot=memory()\ncolumns={name:sum(len(getattr(chunk,name)) for chunk in session.events._chunks) for name in ('times','coordinates','actions','ids','offsets')}\nstart=time.perf_counter()\nverified_ids=hashlib.sha256()\nfor i,event in enumerate(session.events):\n    assert event.time==i*1000//120\n    assert struct.pack('=dd',event.grid.x,event.grid.y)==struct.pack('=dd',((i*37)%1920)/1920,((i*71+i//1920)%1080)/1080)\n    assert session.events.index_for_id(event.id)==i\n    verified_ids.update(event.id.encode('ascii'))\nassert identifiers.digest()==verified_ids.digest()\nsource_after=hashes()\nassert source_before==source_after\nprint(json.dumps({\n    'captured_at':datetime.now(timezone.utc).isoformat(),\n    'kind':'isolated synthetic pipeline; no Qt/native capture or journal',\n    'events':n,'simulated_duration_seconds':3600,'rate_hz':120,\n    'column_bytes':columns,'index_bytes':len(pipeline.events._index.table)*pipeline.events._index.table.itemsize,\n    'build_seconds':build_seconds,'verification_seconds':time.perf_counter()-start,\n    'memory_before':before,'memory_before_snapshot':before_snapshot,'memory_after_snapshot':after_snapshot,'memory_after_verification':memory(),\n    'verification':'Every coordinate compared by IEEE754 bytes; every timestamp and ID lookup checked; generated UUID sequence hash preserved.',\n    'id_sequence_sha256':verified_ids.hexdigest(),\n    'decoded_coordinate_cache':_decode_coordinates.cache_info()._asdict(),\n    'source_sha256':source_after,\n    'limitations':'Not native acceptance. Process working set is measured as working set, not private bytes. No trimming or event dropping. Timings are one run, not statistical performance proof.'\n}))\n"
+  },
+  "test_first": {
+    "command": "uv --cache-dir .uv-cache run --no-sync pytest tests/test_packed_events.py -q",
+    "red": "14 failed, 12 passed before implementation; failures asserted missing compact storage."
+  },
+  "validation": {
+    "tests": {
+      "command": "uv --cache-dir .uv-cache run --no-sync pytest tests/test_packed_events.py tests/test_event_pipeline_accuracy.py tests/test_maus_data_map.py tests/test_session_contract.py -q",
+      "result": "83 passed (27 packed tests); no macOS or native desktop tests"
+    },
+    "ruff": {
+      "command": "uv --cache-dir .uv-cache run --no-sync ruff check src/maus/domain/packed.py tests/test_packed_events.py",
+      "result": "All checks passed"
+    },
+    "pyright": {
+      "command": "uv --cache-dir .uv-cache run --no-sync pyright src/maus/domain/packed.py tests/test_packed_events.py",
+      "result": "0 errors, 0 warnings, 0 informations"
+    }
+  }
+}

@@ -1,31 +1,31 @@
 # Performance Tuning
 
-## Targets
+## Current controls
 
-- Capture rate: ≥ 120Hz
-- Latency: < 10ms capture → display
-- Memory: < 100MB for ~1hr recording
-- CPU: < 5% during capture
+Turn off the overlay grid or hide the overlay to reduce visual work. The timeline
+renders a bounded visible sample for dense sessions and accepts incremental capture
+batches. Capture overflow is an explicit failure; events are not silently dropped
+to make a throughput result look successful.
 
-## Recommendations
+Opening a saved session validates events incrementally into compact storage.
+Recording recovery also keeps compact storage and reports damaged or reordered
+records. Both paths preserve the original file until you explicitly save a result.
 
-- Enable event batching (100ms intervals)
-- Use grid caching for repeated regions
-- Virtualize timeline (render visible only)
-- Prefer requestAnimationFrame for UI updates
+The desktop currently has no Debug/FPS panel, capture-buffer setting, or grid-density
+slider. Preserve a reproducing session and report OS, display arrangement, duration,
+and observed error when performance becomes a problem.
 
-## Monitoring
+## Retained acceptance targets
 
-- Show FPS and memory in Debug mode
-- Inspect event buffer size and flush intervals
+The original design targets remain:
 
-## Troubleshooting
+- Capture rate: at least 120 Hz.
+- Capture-to-display latency: below 10 ms.
+- Memory: below 100 MB for approximately one hour of recording.
+- CPU: below 5% during capture.
 
-- High CPU: reduce overlay detail and grid density
-- Memory growth: limit buffer size; stream long sessions to disk
-- Jank: throttle updates; avoid heavy background tasks
+These are requirements, not verified guarantees. PACER carries the measured evidence
+and open platform/performance acceptance. Earlier requestAnimationFrame and browser
+monitoring proposals are historical implementation guidance.
 
-## Related
-
-- Debug mode: see app settings
-- Architecture details: [../../sys-architecture.md](../../sys-architecture.md#performance_specs)
+[Original performance specification](../../sys-architecture.md#performance_specs)

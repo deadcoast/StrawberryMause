@@ -1,0 +1,8 @@
+include setup.py pyproject.toml uv.lock
+recursive-include build_support *.py *.json
+include scripts/build_native.py scripts/native/generate_bindings.py
+include scripts/build_desktop.py scripts/check_desktop.py scripts/check_wheel.py
+include scripts/archive_desktop.py scripts/native/frozen_probe.py
+recursive-include src/maus/native/windows *.cpp *.h
+recursive-exclude src/maus/ui/windows/bin *
+global-exclude __pycache__ *.pyc *.pyo *.obj *.lib *.exp *.pdb

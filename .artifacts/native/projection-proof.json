@@ -1,0 +1,57 @@
+{
+  "task": "PAC-031",
+  "scope": "Python and inert extracted production C++ only; no DLL loading, HWND, COM, hooks, input, or desktop execution",
+  "defects": [
+    {
+      "name": "Expired asynchronous pick disables presenter",
+      "red": "Two timeline/overlay cases failed assert not presenter._presentation_failed; genuine-failure controls passed.",
+      "green": "Both expired picks preserve the presenter and newer gesture; other update/status failures remain fatal."
+    },
+    {
+      "name": "Overlay host replaces every consumer error with STALE",
+      "red": "host-pick-result failed: host must preserve overlay failures instead of calling every failure stale",
+      "red_tool_chunk": "746f8d",
+      "green": "Exact host branch preserves OK, STALE, ARGUMENT, CAPACITY, NATIVE results."
+    },
+    {
+      "name": "DIP radius divided by physical width omits edge nodes",
+      "red": "Six cases failed: node sizes8/12/20 at scales3/8; six lower-scale controls passed.",
+      "green": "All12 cases at scales0.5/1/3/8 and node8/12/20 retain edge nodes while excluding distant nodes."
+    },
+    {
+      "name": "Stale resize loses accepted content width after an edit",
+      "red": "Production presenter replay remained width15616 after native accepted5216 because queued resize identity(1,1,1) was stale against(1,2,2). Exact host-viewport failed: native must acknowledge its accepted content width.",
+      "red_tool_chunk": "306a65",
+      "green": "Fresh SYSTEM acknowledgement repairs width under current identity; equality suppresses echo; CAPACITY remains an error."
+    },
+    {
+      "name": "Initial width acknowledgement overwrote newer zoom",
+      "red": "Newer span20000 was reverted to10000 by old acknowledgement.",
+      "red_tool_chunk": "e82aa1",
+      "green": "SYSTEM viewport reply merges physical_width only; newer start/span/snap remain authoritative."
+    }
+  ],
+  "validation": {
+    "inert_command": ".venv/Scripts/python.exe -m pytest tests/test_native_source_review.py -q",
+    "inert_passed": 16,
+    "python_command": ".venv/Scripts/python.exe -m pytest tests/test_native_presenter.py tests/test_native_packets.py -m \"not native\" -q",
+    "python_passed": 50,
+    "native_deselected": 2,
+    "static": "Ruff check/format, Pyright selected changed Python files, git diff --check passed",
+    "compile_manifest": ".artifacts\\native\\projection-final-build\\build.json",
+    "compile_source_hashes_match": 24,
+    "dll_sha256": "fb41398232d08ec3fad6ab223fa4c3fa8541406f59b566232ec557580a135fb1",
+    "dll_loaded": false
+  },
+  "limitations": [
+    "Width reconciliation is asynchronous; first projection may use previous reported width. Conservative padding is bounded at113 pixels per edge against reported width; density still streams in fixed-size packets."
+  ],
+  "sources": {
+    "src/maus/ui/windows/bridge.py": "e5ed596781fa2ac9473b13c44d55037fbd4468b86a0ff725a18c113c0fe559ef",
+    "src/maus/ui/windows/presenter.py": "2dff6c3cfa6037470505b482f04b7066dc9a8cd3e7ae353ce27309e13b01eb61",
+    "src/maus/native/windows/host.cpp": "b1798cfac2bd34f877e28c3ad48891f6c4a2b0d8d8e09696f4eff509e39be269",
+    "tests/test_native_presenter.py": "337c016ed72e57c94398e396b1fe0ded2603946764bc91cdb36243dc3d68b907",
+    "tests/test_native_source_review.py": "be3c1ac2e38701c2bbae6095ccca44580539a6f29af6763ba99289198a16f0b0",
+    "tests/native/source_review_probe.cpp": "2cbc20b8aec1295d66d321ff898723d0dce9a6695ed10426a209a38b8dd39c43"
+  }
+}

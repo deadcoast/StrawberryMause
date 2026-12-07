@@ -25,7 +25,7 @@ A concise checklist to validate `.mauson` snippets for StrawberryMaus.
 
 ## Cross-References
 
-- Overview (maus_methods): [../Overview.md](../Overview.md)
+- Overview (maus_methods): [../Overview.md](../../Overview.md)
 - AI Collaboration Guide: [../../AI-Collaberation-Guide.md](../../AI-Collaberation-Guide.md)
 - System Architecture: [../../sys-architecture.md](../../sys-architecture.md)
 - File Format (.maus): [./File-Format.md](./File-Format.md)

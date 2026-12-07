@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from pathlib import Path
+from importlib import resources
 
 from ..analysis.bayesian_extractor import BayesianRuleExtractor
 from .semantic_config import SemanticConfigAnalyzer
@@ -111,13 +111,7 @@ class NeuralSymbolicReasoner:
         self.causal_graph = CausalInferenceEngine()
         self.bayesian = BayesianRuleExtractor()
         self.semantic = SemanticConfigAnalyzer()
-        # Attempt to load pre-trained model; otherwise lazy-train on Docs/
-        repo_root = Path(__file__).resolve().parents[3]
-        self._model_path = repo_root / "build" / "models" / "bayes_tags.json"
-        if not self.bayesian.load_model(self._model_path):
-            self._docs_root = repo_root / "Docs"
-        else:
-            self._docs_root = None
+        self._ensure_bayes_trained()
 
     def understand_intent(self, query: str, context: Context) -> Intent:
         """
@@ -172,16 +166,14 @@ class NeuralSymbolicReasoner:
         )
 
     def _ensure_bayes_trained(self) -> None:
-        """Train Bayes model from Docs/ if not already loaded."""
-        if getattr(self, "_docs_root", None):
-            try:
-                self.bayesian.train_from_docs(str(self._docs_root))
-                self._model_path.parent.mkdir(parents=True, exist_ok=True)
-                self.bayesian.save_model(self._model_path)
-                self._docs_root = None
-            except Exception:
-                # Non-fatal: proceed without Bayes augmentation
-                self._docs_root = None
+        """Load the shipped model once, without training or writing at runtime."""
+        if self.bayesian.total_docs:
+            return
+        model = resources.files("maus").joinpath("resources/bayes_tags.json")
+        with resources.as_file(model) as model_path:
+            loaded = self.bayesian.load_model(model_path)
+        if not loaded or not self.bayesian.total_docs:
+            raise RuntimeError("The packaged Bayesian tag model is missing or empty")
 
     def generate_custom_doc(self, intent: Intent) -> Document:
         """

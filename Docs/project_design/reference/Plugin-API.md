@@ -46,5 +46,5 @@ Defines contracts for extending StrawberryMaus with pre/post-capture processing,
 
 ## Related
 
-- Extensions overview: [../support/Plugins.md](../support/Plugins.md)
+- Extensions overview: [../support/Plugins.md](../../user/support/Plugins.md)
 - File format: [./File-Format.md](./File-Format.md)

@@ -25,7 +25,6 @@ def test_reasoner_semantic_constraints_added() -> None:
 
 def test_reasoner_bayes_constraints_when_distribution() -> None:
     r = NeuralSymbolicReasoner()
-    # Force model path invalid to lazy-train; ensure doesn't crash
     ctx = Context(
         current_state="idle",
         user_profile=UserProfile(
@@ -36,4 +35,12 @@ def test_reasoner_bayes_constraints_when_distribution() -> None:
         ),
     )
     intent = r.understand_intent("timeline zoom levels", ctx)
-    assert isinstance(intent.logical_constraints, list)
+    expected_labels = sorted(
+        r.bayesian.predict_distribution("timeline zoom levels").items(),
+        key=lambda item: item[1],
+        reverse=True,
+    )[:3]
+    assert len(expected_labels) == 3
+    assert {f"#{label}" for label, _ in expected_labels}.issubset(
+        intent.logical_constraints
+    )

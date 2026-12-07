@@ -1,0 +1,312 @@
+[
+  {
+    "name": "coordinate-high",
+    "path": [
+      "events",
+      0,
+      "grid",
+      "x"
+    ],
+    "value": 50
+  },
+  {
+    "name": "coordinate-negative",
+    "path": [
+      "events",
+      0,
+      "grid",
+      "x"
+    ],
+    "value": -0.01
+  },
+  {
+    "name": "coordinate-string",
+    "path": [
+      "events",
+      0,
+      "grid",
+      "x"
+    ],
+    "value": "0.5"
+  },
+  {
+    "name": "coordinate-bool",
+    "path": [
+      "events",
+      0,
+      "grid",
+      "x"
+    ],
+    "value": true
+  },
+  {
+    "name": "coordinate-null",
+    "path": [
+      "events",
+      0,
+      "grid",
+      "x"
+    ],
+    "value": null
+  },
+  {
+    "name": "time-fraction",
+    "path": [
+      "events",
+      0,
+      "time"
+    ],
+    "value": 0.1
+  },
+  {
+    "name": "time-negative",
+    "path": [
+      "events",
+      0,
+      "time"
+    ],
+    "value": -1
+  },
+  {
+    "name": "time-string",
+    "path": [
+      "events",
+      0,
+      "time"
+    ],
+    "value": "1"
+  },
+  {
+    "name": "time-bool",
+    "path": [
+      "events",
+      0,
+      "time"
+    ],
+    "value": false
+  },
+  {
+    "name": "time-unsafe",
+    "path": [
+      "events",
+      0,
+      "time"
+    ],
+    "value": 9007199254740992
+  },
+  {
+    "name": "duplicate-id",
+    "path": [
+      "events",
+      1,
+      "id"
+    ],
+    "value": "center-click"
+  },
+  {
+    "name": "blank-id",
+    "path": [
+      "events",
+      0,
+      "id"
+    ],
+    "value": " "
+  },
+  {
+    "name": "unsorted-times",
+    "path": [
+      "events",
+      1,
+      "time"
+    ],
+    "value": 50
+  },
+  {
+    "name": "short-duration",
+    "path": [
+      "header",
+      "duration"
+    ],
+    "value": 150
+  },
+  {
+    "name": "fraction-duration",
+    "path": [
+      "header",
+      "duration"
+    ],
+    "value": 250.5
+  },
+  {
+    "name": "version-unknown",
+    "path": [
+      "header",
+      "version"
+    ],
+    "value": "2.0"
+  },
+  {
+    "name": "version-number",
+    "path": [
+      "header",
+      "version"
+    ],
+    "value": 1
+  },
+  {
+    "name": "resolution-zero",
+    "path": [
+      "header",
+      "resolution",
+      0
+    ],
+    "value": 0
+  },
+  {
+    "name": "resolution-negative",
+    "path": [
+      "header",
+      "resolution",
+      0
+    ],
+    "value": -1
+  },
+  {
+    "name": "resolution-string",
+    "path": [
+      "header",
+      "resolution",
+      0
+    ],
+    "value": "1920"
+  },
+  {
+    "name": "resolution-bool",
+    "path": [
+      "header",
+      "resolution",
+      0
+    ],
+    "value": true
+  },
+  {
+    "name": "resolution-extra",
+    "path": [
+      "header",
+      "resolution"
+    ],
+    "value": [
+      1920,
+      1080,
+      1
+    ]
+  },
+  {
+    "name": "origin-fraction",
+    "path": [
+      "header",
+      "origin"
+    ],
+    "value": [
+      0.5,
+      0
+    ]
+  },
+  {
+    "name": "unknown-action",
+    "path": [
+      "events",
+      0,
+      "action",
+      "type"
+    ],
+    "value": "scroll"
+  },
+  {
+    "name": "unknown-button",
+    "path": [
+      "events",
+      0,
+      "action",
+      "button"
+    ],
+    "value": "back"
+  },
+  {
+    "name": "unknown-modifier",
+    "path": [
+      "events",
+      0,
+      "action",
+      "modifiers"
+    ],
+    "value": [
+      "option"
+    ]
+  },
+  {
+    "name": "duplicate-modifier",
+    "path": [
+      "events",
+      0,
+      "action",
+      "modifiers"
+    ],
+    "value": [
+      "shift",
+      "shift"
+    ]
+  },
+  {
+    "name": "object-modifiers",
+    "path": [
+      "events",
+      0,
+      "action",
+      "modifiers"
+    ],
+    "value": {
+      "shift": true
+    }
+  },
+  {
+    "name": "string-tags",
+    "path": [
+      "metadata",
+      "tags"
+    ],
+    "value": "example"
+  },
+  {
+    "name": "nontext-tag",
+    "path": [
+      "metadata",
+      "tags"
+    ],
+    "value": [
+      1
+    ]
+  },
+  {
+    "name": "unknown-extension",
+    "path": [
+      "metadata",
+      "extension"
+    ],
+    "value": "unsupported"
+  },
+  {
+    "name": "null-metadata",
+    "path": [
+      "metadata"
+    ],
+    "value": null
+  },
+  {
+    "name": "null-events",
+    "path": [
+      "events"
+    ],
+    "value": null
+  }
+]

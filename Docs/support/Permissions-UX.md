@@ -1,39 +1,20 @@
-# Permissions UX (macOS)
+# Permissions UX
 
-## Accessibility & Screen Recording
+Current user instructions are in
+[Installation and Permissions](../user/Installation-Permissions.md).
 
-StrawberryMaus requires macOS Accessibility (for CGEventTap) and may benefit from
-Screen Recording for overlay alignment.
+macOS capture checks Input Monitoring for a passive listen-only tap. Playback
+checks Accessibility and permission to post events. The app reports denial and
+provides manual System Settings guidance; it does not claim automatic permission
+grants or substitute synthetic events. The current overlay needs no Screen
+Recording access because it draws its own grid and event markers.
 
-### Steps
+Windows native failures include input injection blocked by integrity-level
+restrictions. Those failures must be reported without claiming successful playback.
 
-1. Open System Settings → Privacy & Security.
-2. Accessibility → enable StrawberryMaus (the app or your Python interpreter running capture).
-3. Screen Recording → enable StrawberryMaus if using overlay alignment.
-4. If prompted by the app, accept permissions and relaunch.
+The old capture spellings `auto` and `real` both require native success.
+`--capture stub`, or the current `maus record --demo`, explicitly requests
+synthetic data for testing only.
 
-### First Run Prompt
-
-- The capture pipeline uses `AXIsProcessTrustedWithOptions` to prompt if not trusted.
-- If you miss the prompt, revisit System Settings → Privacy & Security.
-
-### Troubleshooting
-
-- If the app doesn’t appear in the lists, run the capture CLI once with `--capture real`:
-
-```bash
-PYTHONPATH=src python3 scripts/capture_pipeline.py --capture real --verbose
-```
-
-- If events don’t appear, fallback with `--capture stub` and verify JSON output.
-
-## CLI Capture Modes
-
-- `auto`: use real capture if trusted; otherwise stub.
-- `real`: require CGEventTap; error if unavailable.
-- `stub`: generate synthetic events for testing.
-
-## Security Notes
-
-- StrawberryMaus does not transmit data over the network by default.
-- All captured events are processed locally; review `.maus` JSON before sharing.
+The original permission-flow ambitions are retained in the
+[support design](../user/support/Permissions-UX.md); their status belongs in PACER.

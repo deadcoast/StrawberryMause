@@ -1,5 +1,7 @@
 # BerryWindow Architecture
 
+> Retained architecture design. The current native overlay draws its own grid and markers and does not use Screen Recording; passive capture uses Input Monitoring on macOS. See [current permissions](../../user/Installation-Permissions.md). The earlier dependency goals below remain historical design intent.
+
 Tag: [#BerryWindow]
 
 ## Overview

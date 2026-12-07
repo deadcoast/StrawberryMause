@@ -1,0 +1,9 @@
+host.cpp
+controls.cpp
+timeline.cpp
+dialogs.cpp
+frame.cpp
+overlay.cpp
+accessibility.cpp
+Generating Code...
+   Creating library C:\Users\ryanf\github\_new\StrawberryMause\.artifacts\native\dialog-final-build\maus-compile-cz7_saqf\maus_host.lib and object C:\Users\ryanf\github\_new\StrawberryMause\.artifacts\native\dialog-final-build\maus-compile-cz7_saqf\maus_host.exp

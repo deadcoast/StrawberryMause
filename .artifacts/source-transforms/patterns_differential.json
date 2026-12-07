@@ -1,0 +1,13 @@
+{
+  "seed": 42042,
+  "cases": 5000,
+  "accepted": 1813,
+  "rejected": 3187,
+  "mismatches": 0,
+  "input_sha256": "84c95ba7b394dce956f55cbe6b9175ca79efec4537bfa7dd3806d1979fdacc1c",
+  "source_sha256": {
+    "src/maus/domain/patterns.py": "860b0cf05db3b433c3ceff83505fd653a958f686e0a51ab045cf57b33e3d197d",
+    ".artifacts/source-transforms/pac042-patterns-before.py": "d7d915598cbf61443e897235f596a0d5519b2d3d4516b37c9d18eb9a85b6b955"
+  },
+  "scope": "Pure exact result/error comparison on generated short sessions; alternating packed/tuple inputs, signed zero, ties, modifiers, buttons, incomplete/invalid gestures and repeated patterns. No performance or desktop claim."
+}

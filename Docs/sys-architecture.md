@@ -1,5 +1,7 @@
 # sys_architecture
 
+> Original design reference. Requirements and acceptance state are tracked in the root PACER registers. For implemented user workflows, see [the application index](App-Index.md). Performance targets and roadmap descriptions below are not evidence of completion.
+
 tag: [#SystemArchitecture]
 
 ---

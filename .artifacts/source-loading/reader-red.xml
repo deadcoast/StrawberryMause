@@ -1,0 +1,1222 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="51" skipped="0" tests="51" time="0.240" timestamp="2026-09-15T05:14:57.435574-07:00" hostname="homeone"><testcase classname="tests.test_session_reader" name="test_chunk_boundaries_preserve_values_and_checksum[1]" time="0.001"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">chunk = 1
+
+    @pytest.mark.parametrize('chunk', [1, 2, 3, 7, 64, 65536])
+    def test_chunk_boundaries_preserve_values_and_checksum(chunk: int) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:32: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_chunk_boundaries_preserve_values_and_checksum[2]" time="0.001"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">chunk = 2
+
+    @pytest.mark.parametrize('chunk', [1, 2, 3, 7, 64, 65536])
+    def test_chunk_boundaries_preserve_values_and_checksum(chunk: int) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:32: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_chunk_boundaries_preserve_values_and_checksum[3]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">chunk = 3
+
+    @pytest.mark.parametrize('chunk', [1, 2, 3, 7, 64, 65536])
+    def test_chunk_boundaries_preserve_values_and_checksum(chunk: int) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:32: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_chunk_boundaries_preserve_values_and_checksum[7]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">chunk = 7
+
+    @pytest.mark.parametrize('chunk', [1, 2, 3, 7, 64, 65536])
+    def test_chunk_boundaries_preserve_values_and_checksum(chunk: int) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:32: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_chunk_boundaries_preserve_values_and_checksum[64]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">chunk = 64
+
+    @pytest.mark.parametrize('chunk', [1, 2, 3, 7, 64, 65536])
+    def test_chunk_boundaries_preserve_values_and_checksum(chunk: int) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:32: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_chunk_boundaries_preserve_values_and_checksum[65536]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">chunk = 65536
+
+    @pytest.mark.parametrize('chunk', [1, 2, 3, 7, 64, 65536])
+    def test_chunk_boundaries_preserve_values_and_checksum(chunk: int) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:32: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_later_root_occurrence_supersedes_schema_error[&quot;header&quot;:null,]" time="0.001"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">prefix = '"header":null,'
+
+    @pytest.mark.parametrize(
+        'prefix',
+        [
+            '"header":null,',
+            '"header":NaN,',
+            '"header":Infinity,',
+            '"header":[],',
+            '"events":{},',
+            '"events":[null],',
+            '"events":[' + EVENT + ',' + EVENT + '],',
+            '"metadata":null,"metadata":{},',
+        ],
+    )
+    def test_later_root_occurrence_supersedes_schema_error(prefix: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:61: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_later_root_occurrence_supersedes_schema_error[&quot;header&quot;:NaN,]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">prefix = '"header":NaN,'
+
+    @pytest.mark.parametrize(
+        'prefix',
+        [
+            '"header":null,',
+            '"header":NaN,',
+            '"header":Infinity,',
+            '"header":[],',
+            '"events":{},',
+            '"events":[null],',
+            '"events":[' + EVENT + ',' + EVENT + '],',
+            '"metadata":null,"metadata":{},',
+        ],
+    )
+    def test_later_root_occurrence_supersedes_schema_error(prefix: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:61: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_later_root_occurrence_supersedes_schema_error[&quot;header&quot;:Infinity,]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">prefix = '"header":Infinity,'
+
+    @pytest.mark.parametrize(
+        'prefix',
+        [
+            '"header":null,',
+            '"header":NaN,',
+            '"header":Infinity,',
+            '"header":[],',
+            '"events":{},',
+            '"events":[null],',
+            '"events":[' + EVENT + ',' + EVENT + '],',
+            '"metadata":null,"metadata":{},',
+        ],
+    )
+    def test_later_root_occurrence_supersedes_schema_error(prefix: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:61: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_later_root_occurrence_supersedes_schema_error[&quot;header&quot;:[],]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">prefix = '"header":[],'
+
+    @pytest.mark.parametrize(
+        'prefix',
+        [
+            '"header":null,',
+            '"header":NaN,',
+            '"header":Infinity,',
+            '"header":[],',
+            '"events":{},',
+            '"events":[null],',
+            '"events":[' + EVENT + ',' + EVENT + '],',
+            '"metadata":null,"metadata":{},',
+        ],
+    )
+    def test_later_root_occurrence_supersedes_schema_error(prefix: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:61: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_later_root_occurrence_supersedes_schema_error[&quot;events&quot;:{},]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">prefix = '"events":{},'
+
+    @pytest.mark.parametrize(
+        'prefix',
+        [
+            '"header":null,',
+            '"header":NaN,',
+            '"header":Infinity,',
+            '"header":[],',
+            '"events":{},',
+            '"events":[null],',
+            '"events":[' + EVENT + ',' + EVENT + '],',
+            '"metadata":null,"metadata":{},',
+        ],
+    )
+    def test_later_root_occurrence_supersedes_schema_error(prefix: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:61: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_later_root_occurrence_supersedes_schema_error[&quot;events&quot;:[null],]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">prefix = '"events":[null],'
+
+    @pytest.mark.parametrize(
+        'prefix',
+        [
+            '"header":null,',
+            '"header":NaN,',
+            '"header":Infinity,',
+            '"header":[],',
+            '"events":{},',
+            '"events":[null],',
+            '"events":[' + EVENT + ',' + EVENT + '],',
+            '"metadata":null,"metadata":{},',
+        ],
+    )
+    def test_later_root_occurrence_supersedes_schema_error(prefix: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:61: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_later_root_occurrence_supersedes_schema_error[&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}},{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}],]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">prefix = '"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}},{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}],'
+
+    @pytest.mark.parametrize(
+        'prefix',
+        [
+            '"header":null,',
+            '"header":NaN,',
+            '"header":Infinity,',
+            '"header":[],',
+            '"events":{},',
+            '"events":[null],',
+            '"events":[' + EVENT + ',' + EVENT + '],',
+            '"metadata":null,"metadata":{},',
+        ],
+    )
+    def test_later_root_occurrence_supersedes_schema_error(prefix: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:61: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_later_root_occurrence_supersedes_schema_error[&quot;metadata&quot;:null,&quot;metadata&quot;:{},]" time="0.001"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">prefix = '"metadata":null,"metadata":{},'
+
+    @pytest.mark.parametrize(
+        'prefix',
+        [
+            '"header":null,',
+            '"header":NaN,',
+            '"header":Infinity,',
+            '"header":[],',
+            '"events":{},',
+            '"events":[null],',
+            '"events":[' + EVENT + ',' + EVENT + '],',
+            '"metadata":null,"metadata":{},',
+        ],
+    )
+    def test_later_root_occurrence_supersedes_schema_error(prefix: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:61: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_streamed_contract_matches_public_decoder[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            DOCUMENT,
+            '{"events":[],"header":' + HEADER + ',"events":[' + EVENT + ']}',
+            '{"events":[' + EVENT + '],"metadata":{},"hea\\u0064er":' + HEADER + '}',
+            DOCUMENT.replace('100', '1e2').replace('10,20', '10.0,20.0'),
+            DOCUMENT.replace('"time":10', '"time":1e1'),
+            DOCUMENT.replace('"x":0.25', '"x":-0.0'),
+            DOCUMENT.replace('"id":"one"', '"id":"first","id":"last"'),
+            DOCUMENT.replace('"y":0.75', '"y":0.7500000000000001'),
+            ' \r\n\t' + DOCUMENT + '\r\n ',
+        ],
+    )
+    def test_streamed_contract_matches_public_decoder(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:82: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_streamed_contract_matches_public_decoder[{&quot;events&quot;:[],&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"events":[],"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            DOCUMENT,
+            '{"events":[],"header":' + HEADER + ',"events":[' + EVENT + ']}',
+            '{"events":[' + EVENT + '],"metadata":{},"hea\\u0064er":' + HEADER + '}',
+            DOCUMENT.replace('100', '1e2').replace('10,20', '10.0,20.0'),
+            DOCUMENT.replace('"time":10', '"time":1e1'),
+            DOCUMENT.replace('"x":0.25', '"x":-0.0'),
+            DOCUMENT.replace('"id":"one"', '"id":"first","id":"last"'),
+            DOCUMENT.replace('"y":0.75', '"y":0.7500000000000001'),
+            ' \r\n\t' + DOCUMENT + '\r\n ',
+        ],
+    )
+    def test_streamed_contract_matches_public_decoder(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:82: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_streamed_contract_matches_public_decoder[{&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}],&quot;metadata&quot;:{},&quot;hea\\u0064er&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]}}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}],"metadata":{},"hea\\u0064er":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]}}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            DOCUMENT,
+            '{"events":[],"header":' + HEADER + ',"events":[' + EVENT + ']}',
+            '{"events":[' + EVENT + '],"metadata":{},"hea\\u0064er":' + HEADER + '}',
+            DOCUMENT.replace('100', '1e2').replace('10,20', '10.0,20.0'),
+            DOCUMENT.replace('"time":10', '"time":1e1'),
+            DOCUMENT.replace('"x":0.25', '"x":-0.0'),
+            DOCUMENT.replace('"id":"one"', '"id":"first","id":"last"'),
+            DOCUMENT.replace('"y":0.75', '"y":0.7500000000000001'),
+            ' \r\n\t' + DOCUMENT + '\r\n ',
+        ],
+    )
+    def test_streamed_contract_matches_public_decoder(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:82: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_streamed_contract_matches_public_decoder[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:1e2,&quot;resolution&quot;:[10.0,20.0]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":1e2,"resolution":[10.0,20.0]},"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            DOCUMENT,
+            '{"events":[],"header":' + HEADER + ',"events":[' + EVENT + ']}',
+            '{"events":[' + EVENT + '],"metadata":{},"hea\\u0064er":' + HEADER + '}',
+            DOCUMENT.replace('100', '1e2').replace('10,20', '10.0,20.0'),
+            DOCUMENT.replace('"time":10', '"time":1e1'),
+            DOCUMENT.replace('"x":0.25', '"x":-0.0'),
+            DOCUMENT.replace('"id":"one"', '"id":"first","id":"last"'),
+            DOCUMENT.replace('"y":0.75', '"y":0.7500000000000001'),
+            ' \r\n\t' + DOCUMENT + '\r\n ',
+        ],
+    )
+    def test_streamed_contract_matches_public_decoder(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:82: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_streamed_contract_matches_public_decoder[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:1e1,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":1e1,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            DOCUMENT,
+            '{"events":[],"header":' + HEADER + ',"events":[' + EVENT + ']}',
+            '{"events":[' + EVENT + '],"metadata":{},"hea\\u0064er":' + HEADER + '}',
+            DOCUMENT.replace('100', '1e2').replace('10,20', '10.0,20.0'),
+            DOCUMENT.replace('"time":10', '"time":1e1'),
+            DOCUMENT.replace('"x":0.25', '"x":-0.0'),
+            DOCUMENT.replace('"id":"one"', '"id":"first","id":"last"'),
+            DOCUMENT.replace('"y":0.75', '"y":0.7500000000000001'),
+            ' \r\n\t' + DOCUMENT + '\r\n ',
+        ],
+    )
+    def test_streamed_contract_matches_public_decoder(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:82: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_streamed_contract_matches_public_decoder[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:-0.0,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.001"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":-0.0,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            DOCUMENT,
+            '{"events":[],"header":' + HEADER + ',"events":[' + EVENT + ']}',
+            '{"events":[' + EVENT + '],"metadata":{},"hea\\u0064er":' + HEADER + '}',
+            DOCUMENT.replace('100', '1e2').replace('10,20', '10.0,20.0'),
+            DOCUMENT.replace('"time":10', '"time":1e1'),
+            DOCUMENT.replace('"x":0.25', '"x":-0.0'),
+            DOCUMENT.replace('"id":"one"', '"id":"first","id":"last"'),
+            DOCUMENT.replace('"y":0.75', '"y":0.7500000000000001'),
+            ' \r\n\t' + DOCUMENT + '\r\n ',
+        ],
+    )
+    def test_streamed_contract_matches_public_decoder(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:82: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_streamed_contract_matches_public_decoder[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;first&quot;,&quot;id&quot;:&quot;last&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"first","id":"last","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            DOCUMENT,
+            '{"events":[],"header":' + HEADER + ',"events":[' + EVENT + ']}',
+            '{"events":[' + EVENT + '],"metadata":{},"hea\\u0064er":' + HEADER + '}',
+            DOCUMENT.replace('100', '1e2').replace('10,20', '10.0,20.0'),
+            DOCUMENT.replace('"time":10', '"time":1e1'),
+            DOCUMENT.replace('"x":0.25', '"x":-0.0'),
+            DOCUMENT.replace('"id":"one"', '"id":"first","id":"last"'),
+            DOCUMENT.replace('"y":0.75', '"y":0.7500000000000001'),
+            ' \r\n\t' + DOCUMENT + '\r\n ',
+        ],
+    )
+    def test_streamed_contract_matches_public_decoder(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:82: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_streamed_contract_matches_public_decoder[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.7500000000000001},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.7500000000000001},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            DOCUMENT,
+            '{"events":[],"header":' + HEADER + ',"events":[' + EVENT + ']}',
+            '{"events":[' + EVENT + '],"metadata":{},"hea\\u0064er":' + HEADER + '}',
+            DOCUMENT.replace('100', '1e2').replace('10,20', '10.0,20.0'),
+            DOCUMENT.replace('"time":10', '"time":1e1'),
+            DOCUMENT.replace('"x":0.25', '"x":-0.0'),
+            DOCUMENT.replace('"id":"one"', '"id":"first","id":"last"'),
+            DOCUMENT.replace('"y":0.75', '"y":0.7500000000000001'),
+            ' \r\n\t' + DOCUMENT + '\r\n ',
+        ],
+    )
+    def test_streamed_contract_matches_public_decoder(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:82: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_streamed_contract_matches_public_decoder[ \r\n\t{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}\r\n ]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = ' \r\n\t{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}\r\n '
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            DOCUMENT,
+            '{"events":[],"header":' + HEADER + ',"events":[' + EVENT + ']}',
+            '{"events":[' + EVENT + '],"metadata":{},"hea\\u0064er":' + HEADER + '}',
+            DOCUMENT.replace('100', '1e2').replace('10,20', '10.0,20.0'),
+            DOCUMENT.replace('"time":10', '"time":1e1'),
+            DOCUMENT.replace('"x":0.25', '"x":-0.0'),
+            DOCUMENT.replace('"id":"one"', '"id":"first","id":"last"'),
+            DOCUMENT.replace('"y":0.75', '"y":0.7500000000000001'),
+            ' \r\n\t' + DOCUMENT + '\r\n ',
+        ],
+    )
+    def test_streamed_contract_matches_public_decoder(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:82: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = ''
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[[]]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '[]'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}{}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}{}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}\xa0]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}\xa0'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}],}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}],}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot; {&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header" {"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]} &quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.001"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]} "events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}},]}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}},]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}} {&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"gri...:"move","button":"left"}} {"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10.0000000000000001,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10.0000000000000001,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:1e,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":1e,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:01,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.001"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":01,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:NaN,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.001"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":NaN,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:Infinity,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":Infinity,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;unknown&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"unknown":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;checksum&quot;:null,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","checksum":null,"created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:101,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":101,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:01,&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.001"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":01,"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999,&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.001"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999...ution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}],&quot;events&quot;:null}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}],"events":null}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}],&quot;header&quot;:null}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}],"header":null}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}],&quot;metadata&quot;:null}]" time="0.001"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}],"metadata":null}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}],&quot;unexpected&quot;:null}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}],"unexpected":null}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}},{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"gri...:"move","button":"left"}},{"id":"one","time":10,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_invalid_documents_stay_invalid[{&quot;header&quot;:{&quot;version&quot;:&quot;1.0&quot;,&quot;created&quot;:&quot;test&quot;,&quot;duration&quot;:100,&quot;resolution&quot;:[10,20]},&quot;events&quot;:[{&quot;id&quot;:&quot;one&quot;,&quot;time&quot;:10,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}},{&quot;id&quot;:&quot;two&quot;,&quot;time&quot;:9,&quot;grid&quot;:{&quot;x&quot;:0.25,&quot;y&quot;:0.75},&quot;action&quot;:{&quot;type&quot;:&quot;move&quot;,&quot;button&quot;:&quot;left&quot;}}]}]" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">wire = '{"header":{"version":"1.0","created":"test","duration":100,"resolution":[10,20]},"events":[{"id":"one","time":10,"gri...":"move","button":"left"}},{"id":"two","time":9,"grid":{"x":0.25,"y":0.75},"action":{"type":"move","button":"left"}}]}'
+
+    @pytest.mark.parametrize(
+        'wire',
+        [
+            '', '[]', '{}', DOCUMENT + '{}', DOCUMENT + '\u00a0',
+            DOCUMENT[:-1] + ',}', DOCUMENT.replace('"header":', '"header" '),
+            DOCUMENT.replace(',"events"', ' "events"'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',]'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ' ' + EVENT + ']'),
+            DOCUMENT.replace('"time":10', '"time":10.0000000000000001'),
+            DOCUMENT.replace('"time":10', '"time":1e'),
+            DOCUMENT.replace('"time":10', '"time":01'),
+            DOCUMENT.replace('"x":0.25', '"x":NaN'),
+            DOCUMENT.replace('"x":0.25', '"x":Infinity'),
+            DOCUMENT.replace('"events":', '"unknown":'),
+            DOCUMENT.replace('"created":"test"', '"checksum":null,"created":"test"'),
+            DOCUMENT.replace('"time":10', '"time":101'),
+            '{"header":01,' + DOCUMENT[1:],
+            '{"header":' + '9' * 5000 + ',' + DOCUMENT[1:],
+            DOCUMENT[:-1] + ',"events":null}',
+            DOCUMENT[:-1] + ',"header":null}',
+            DOCUMENT[:-1] + ',"metadata":null}',
+            DOCUMENT[:-1] + ',"unexpected":null}',
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT + ']'),
+            DOCUMENT.replace('[' + EVENT + ']', '[' + EVENT + ',' + EVENT.replace('one', 'two').replace('"time":10', '"time":9') + ']'),
+        ],
+    )
+    def test_invalid_documents_stay_invalid(wire: str) -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:114: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_every_truncated_prefix_is_rejected" time="0.000"><failure message="ModuleNotFoundError: No module named 'maus.application.session_reader'">def test_every_truncated_prefix_is_rejected() -&gt; None:
+&gt;       from maus.application.session_reader import read_session
+E       ModuleNotFoundError: No module named 'maus.application.session_reader'
+
+tests\test_session_reader.py:123: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_session_reader" name="test_file_open_preserves_bom_and_returns_compact_events" time="0.013"><failure message="AssertionError: assert False&#10; +  where False = isinstance((Event(id='one', time=10, grid=Grid(x=0.25, y=0.75), action=Action(type='move', button='left', modifiers=())),), PackedEvents)&#10; +    where (Event(id='one', time=10, grid=Grid(x=0.25, y=0.75), action=Action(type='move', button='left', modifiers=())),) = MausDataMap(header=Header(version='1.0', created='test', duration=100, resolution=(10, 20), origin=(0, 0), checksum=No...75), action=Action(type='move', button='left', modifiers=())),), metadata=Metadata(tags=(), description='', author='')).events">tmp_path = WindowsPath('C:/Users/ryanf/AppData/Local/Temp/pytest-of-ryanf/pytest-437/test_file_open_preserves_bom_a0')
+
+    def test_file_open_preserves_bom_and_returns_compact_events(tmp_path: Path) -&gt; None:
+        path = tmp_path / 'saved.maus'
+        path.write_text(DOCUMENT, encoding='utf-8-sig')
+        loaded = load_session(path)
+&gt;       assert isinstance(loaded.events, PackedEvents)
+E       AssertionError: assert False
+E        +  where False = isinstance((Event(id='one', time=10, grid=Grid(x=0.25, y=0.75), action=Action(type='move', button='left', modifiers=())),), PackedEvents)
+E        +    where (Event(id='one', time=10, grid=Grid(x=0.25, y=0.75), action=Action(type='move', button='left', modifiers=())),) = MausDataMap(header=Header(version='1.0', created='test', duration=100, resolution=(10, 20), origin=(0, 0), checksum=No...75), action=Action(type='move', button='left', modifiers=())),), metadata=Metadata(tags=(), description='', author='')).events
+
+tests\test_session_reader.py:134: AssertionError</failure></testcase></testsuite></testsuites>

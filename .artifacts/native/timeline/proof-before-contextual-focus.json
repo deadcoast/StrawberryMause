@@ -1,0 +1,19 @@
+{
+  "compiler": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe",
+  "exit_code": 0,
+  "compile_exit_code": 0,
+  "native_windows": false,
+  "input_injected": false,
+  "output": "{\"passed\":true,\"checks\":66,\"native_windows_created\":0,\"input_injected\":false}",
+  "source_sha256": {
+    "src/maus/native/windows/timeline.cpp": "95dd98253467296fcb2770782641c64e1116a0a789996f023cd1822e4b873e93",
+    "src/maus/native/windows/accessibility.cpp": "820326d972d15b89cff52776b61016883d82547ca593e380164ad7e792026ac0",
+    "tests/native/timeline_probe.cpp": "19f9bd7e6f561b11d166273f82c6aa3b87d49ab5a6ecdee3e4a9a089d4f4513d",
+    "scripts/native/build_timeline_probe.ps1": "1f38d3b99120f6b1454fc299d46462321feb6d3eeee3a4a00d0300b6c7517970",
+    "src/maus/native/windows/accessibility.h": "fb14a68878d79d4a04750b108f43685eaf5e4d298f8c13384a59d3cf863d97eb",
+    "src/maus/native/windows/host_internal.h": "c0fa9fa6035491137829cf0897bdd6c787faaa27b82be3df43010bb0b4dd8aac",
+    "src/maus/native/windows/native_support.h": "93d1dea5dc3876a2ba2bd09763a27bca626d5ddd33306fc75218fb69a411ebeb",
+    "src/maus/native/windows/host_api.h": "a0ec890e510d78ad3e2261c709a6d674c7621a1d541b2b57c11c3c284993c523",
+    "src/maus/native/windows/abi.h": "060970f9512dcf39219d17f20d47ceed12ac1ce71cf08e0b7816191b3241282a"
+  }
+}

@@ -1,46 +1,49 @@
-# Installation & Permissions (macOS)
+# Installation and Permissions
 
-## Install
+## Environment
 
-1. Move StrawberryMaus to `/Applications`.
-2. Launch once to trigger permission checks.
+The source checkout uses uv and the locked dependencies in `pyproject.toml` and
+`uv.lock`. Python 3.11–3.14 is supported by the package declaration.
 
-## Required Permissions
-
-- Accessibility: enables event monitoring and simulated interactions during playback.
-- Screen Recording: allows overlay-to-screen alignment and visual context when needed.
-
-## Granting Permissions
-
-1. Open System Settings → Privacy & Security.
-2. Accessibility → enable StrawberryMaus.
-3. Screen Recording → enable StrawberryMaus.
-4. Quit and relaunch the app if prompted.
-
-### Developer CLI Prompt
-
-Running the capture CLI with `--capture real` will prompt Accessibility if not
-already granted:
-
-```bash
-PYTHONPATH=src python3 scripts/capture_pipeline.py --capture real --verbose
+```sh
+uv sync --locked
+uv run --no-sync maus gui
 ```
 
-If permissions are not granted, the CLI will log a fallback hint. For more
-details see [Permissions-UX](../support/Permissions-UX.md).
+Windows and macOS have native backends. Linux can run portable data and offscreen
+UI tests, but has no native capture/playback backend. A successful offscreen test
+does not establish native desktop acceptance.
 
-## Resetting Permissions (if stuck)
+## macOS
 
-- Remove StrawberryMaus from Accessibility and Screen Recording lists, then re-add by relaunching.
-- If necessary, consider Full Disk Access only if specifically required by your environment.
+Open **System Settings → Privacy & Security** and grant:
 
-## Verification
+- **Input Monitoring** for passive mouse capture.
+- **Accessibility** for native playback.
 
-- Start a short recording.
-- Confirm timeline nodes are created and overlay displays.
-- If capture fails, see [Troubleshooting.md](./Troubleshooting.md#permissions).
+Grant access to the application or launcher identity actually running the process;
+terminal-launched Python and a desktop bundle may have different entries. Restart
+that launcher after changing permissions if macOS requires it. The app reports
+missing permissions; it does not manufacture a recording or silently prompt for
+unrelated access.
 
-## Related
+The current overlay draws its own grid and event markers using display geometry.
+It does not record the screen and does not require Screen Recording for alignment.
+Earlier design documents describe broader visual-context ambitions; those are not
+implemented screen-capture behavior. Native macOS permission, Retina, and
+multi-display acceptance still require execution on macOS.
 
-- Overlay configuration: [BerryWindow-Guide.md](../modules/BerryWindow-Guide.md)
-- Timeline editing: [Editing-Guide.md](./Editing-Guide.md)
+## Windows
+
+Run StrawberryMaus in the interactive desktop session. Its input backend uses
+native mouse hooks and injection. Windows can block injection into an application
+running with higher privileges; a zero-result native injection is an error, not
+successful playback. Secure desktops are outside the normal application session.
+
+## Verify your setup
+
+Choose the display, record a short gesture, stop, and inspect the resulting nodes.
+Save and reopen the session. Test playback in a target application you control,
+with Escape available. An overlay appearing alone does not prove native capture.
+
+See [Troubleshooting](Troubleshooting.md#permissions).

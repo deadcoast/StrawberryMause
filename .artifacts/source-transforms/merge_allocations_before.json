@@ -1,0 +1,86 @@
+{
+  "scope": "Pure Python tracemalloc after prebuilding both packed sources; not RSS/hour/native acceptance",
+  "source_hashes": {
+    "src\\maus\\domain\\timeline.py": "9076cacd3a2ca5738eee98c96a0d1693d4828cbcfed9e558027d788d298b78c9",
+    "src\\maus\\domain\\conflicts.py": "91fb45d0352fedf748483005877952158d22f0c6af1a75ca2f6ecc59e4efb34f"
+  },
+  "source_events_each": 40000,
+  "results": [
+    {
+      "label": "packed_merge_40k_into_40k_append",
+      "retained_bytes": 6323160,
+      "peak_bytes": 17672412,
+      "elapsed_seconds": 4.936552400002256,
+      "output_events": 80000,
+      "id_map_entries": 40000
+    },
+    {
+      "label": "packed_keep_all_proposal_40k_into_40k_append",
+      "retained_bytes": 2264866,
+      "peak_bytes": 17671878,
+      "elapsed_seconds": 5.84318790002726,
+      "output_events": 80000,
+      "diagnostics": 0
+    }
+  ],
+  "staging": {
+    "changes_type": "list",
+    "changes_count": 40000,
+    "retained_bytes_before_commit": 14298883,
+    "peak_bytes_before_commit": 14299739,
+    "top_staging_allocations": [
+      {
+        "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src\\maus\\domain\\packed.py:42",
+        "bytes": 3080000,
+        "allocations": 40000
+      },
+      {
+        "location": "C:\\Python313\\Lib\\dataclasses.py:1630",
+        "bytes": 2565000,
+        "allocations": 40044
+      },
+      {
+        "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src\\maus\\domain\\timeline.py:319",
+        "bytes": 2097152,
+        "allocations": 1
+      },
+      {
+        "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src\\maus\\domain\\packed.py:231",
+        "bytes": 1920000,
+        "allocations": 40000
+      },
+      {
+        "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src\\maus\\domain\\timeline.py:321",
+        "bytes": 1631008,
+        "allocations": 40001
+      },
+      {
+        "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src\\maus\\domain\\timeline.py:320",
+        "bytes": 961216,
+        "allocations": 1
+      },
+      {
+        "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src\\maus\\domain\\packed.py:223",
+        "bytes": 960000,
+        "allocations": 40000
+      },
+      {
+        "location": "C:\\Users\\ryanf\\github\\_new\\StrawberryMause\\src\\maus\\domain\\packed.py:222",
+        "bytes": 960000,
+        "allocations": 40000
+      }
+    ]
+  },
+  "tuple_membership_work": [
+    {
+      "base_events": 100,
+      "incoming_events": 100,
+      "identifier_comparisons": 10000
+    },
+    {
+      "base_events": 200,
+      "incoming_events": 200,
+      "identifier_comparisons": 40000
+    }
+  ]
+}

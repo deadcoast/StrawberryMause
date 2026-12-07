@@ -1,0 +1,106 @@
+{
+  "renderer": "raster",
+  "qt_version": "6.11.2",
+  "verified_at": "2026-09-14T14:21:30.381286+00:00",
+  "memory": {
+    "before_app": {
+      "working_set_bytes": 41750528,
+      "peak_working_set_bytes": 41750528,
+      "private_bytes": 25862144
+    },
+    "before_overlay": {
+      "working_set_bytes": 54341632,
+      "peak_working_set_bytes": 54341632,
+      "private_bytes": 27303936
+    },
+    "after_renderer_import_and_creation": {
+      "working_set_bytes": 54349824,
+      "peak_working_set_bytes": 54349824,
+      "private_bytes": 27303936
+    },
+    "after_30_paints": {
+      "working_set_bytes": 84361216,
+      "peak_working_set_bytes": 84361216,
+      "private_bytes": 42422272
+    },
+    "after_preview": {
+      "working_set_bytes": 85344256,
+      "peak_working_set_bytes": 85344256,
+      "private_bytes": 43143168
+    }
+  },
+  "paint_count": 30,
+  "elapsed_seconds": 0.5982233000104316,
+  "geometry": [
+    0,
+    0,
+    2560,
+    1440
+  ],
+  "logical_screen": [
+    0,
+    0,
+    2560,
+    1440
+  ],
+  "device_pixel_ratio": 1.0,
+  "gl": {},
+  "framebuffer_rgba": {},
+  "compositor_samples": {
+    "blank": {
+      "physical_point": [
+        153,
+        153
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "hit_underlay": true
+    },
+    "half_alpha": {
+      "physical_point": [
+        220,
+        220
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "hit_underlay": true
+    },
+    "opaque": {
+      "physical_point": [
+        360,
+        220
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "hit_underlay": true
+    }
+  },
+  "gates": {
+    "all_samples_pass_input": true,
+    "transparent_background": false,
+    "half_alpha_composited": false,
+    "opaque_node_visible": false
+  },
+  "source_sha256": {
+    "scripts\\opengl_overlay_poc.py": "89aafe18496d1778d89032eb9097b21d7b34e43635622bfce349fb19f39d6078",
+    "pyproject.toml": "3514364645baefebd968a3df39842e3a94119f289e0ff1abcc19ba954a477e5c",
+    "uv.lock": "ce92bee1f1000c36b9edb0f3160599f94376b4ba48f7df5e233a90a1823eb50f"
+  },
+  "source_stable": true,
+  "preview": ".PACER\\evidence\\opengl-overlay-poc-raster.png",
+  "limitations": [
+    "Standalone renderer POC, not full application acceptance",
+    "No mouse, key, focus or capture input is injected",
+    "GPU memory is not measured; process working set is not adjusted",
+    "Frame count is not a latency or sustained-rate benchmark"
+  ]
+}

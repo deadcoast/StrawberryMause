@@ -1,0 +1,1 @@
+  std::map<uint64_t, std::shared_ptr<Dialog>> dialogs_;

@@ -1,0 +1,34 @@
+{
+  "workload": "synthetic pipeline plus fsynced recording journal; no UI or native capture",
+  "events": 432000,
+  "simulated_rate_hz": 120,
+  "simulated_duration_seconds": 3600.0,
+  "wall_seconds": 24.952714700018987,
+  "process_cpu_seconds": 16.984375,
+  "memory_before": {
+    "working_set_bytes": 23584768,
+    "peak_working_set_bytes": 23584768,
+    "private_bytes": 14548992
+  },
+  "memory_before_snapshot": {
+    "working_set_bytes": 84758528,
+    "peak_working_set_bytes": 98971648,
+    "private_bytes": 77930496
+  },
+  "memory_after": {
+    "working_set_bytes": 88961024,
+    "peak_working_set_bytes": 98971648,
+    "private_bytes": 82137088
+  },
+  "journal_bytes": 83578105,
+  "python": "3.13.12",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "source_sha256": {
+    "src/maus/domain/capture.py": "5b8f47254a87c0ffd7f9e8547a4b42580c2e1c259420c92f35edfcd38462b6e4",
+    "src/maus/domain/session.py": "63e2f855c7265020ec7929a3bd1b3ef08feed9f150a97e5336eb242c2c312f8b",
+    "src/maus/domain/packed.py": "fbbb96a71513c861364944744ce576d7c5019d785b0657e959adf3c22428fb9d",
+    "src/maus/application/recording_journal.py": "b72f0e979ccc5c881f014c18ae6bcf7d4b6f19417e2189912a0e7aef5b9b5e4c",
+    "scripts/benchmark_capture.py": "2be1052aea333d43c07b41d845722c16e6afe24fd9c4ae63a1b9a1f693d169d5"
+  },
+  "acceptance_limitations": "Does not prove native CPU, native120Hz capture, input-to-display latency, or UI memory."
+}

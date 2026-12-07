@@ -28,5 +28,5 @@ Provides a transparent, always-on-top overlay to visualize and adjust captured i
 
 ## Related
 
-- Recording: [../user/Recording-Guide.md](../user/Recording-Guide.md)
+- Recording: [../user/Recording-Guide.md](../../user/Recording-Guide.md)
 - Timeline: [BerryTimeline-Guide.md](./BerryTimeline-Guide.md)

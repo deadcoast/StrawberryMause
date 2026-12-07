@@ -1,34 +1,30 @@
-import { promises as fs } from 'fs';
-import { MausSchema, type Maus } from './schema';
+import { promises as fs } from 'node:fs';
+import { MausSchema, type Maus } from './schema.js';
 
 export async function readMausFile(filePath: string): Promise<Maus> {
   const raw = await fs.readFile(filePath, 'utf-8');
-  const json = JSON.parse(raw);
-  return MausSchema.parse(json);
+  return MausSchema.parse(JSON.parse(raw));
 }
 
+/** Resolution and origin are pixels; duration and event timeSpan are milliseconds.
+ * timeSpan excludes leading/trailing idle time; duration is the full session length.
+ */
 export function summarizeMaus(maus: Maus) {
-  const totalEvents = maus.events.length;
   const typeCounts = new Map<string, number>();
-  let minT = Number.POSITIVE_INFINITY;
-  let maxT = Number.NEGATIVE_INFINITY;
-
   for (const event of maus.events) {
-    typeCounts.set(event.type, (typeCounts.get(event.type) ?? 0) + 1);
-    if (event.t < minT) minT = event.t;
-    if (event.t > maxT) maxT = event.t;
+    const type = event.action.type;
+    typeCounts.set(type, (typeCounts.get(type) ?? 0) + 1);
   }
-
-  const timeSpan = Number.isFinite(minT) && Number.isFinite(maxT) ? maxT - minT : 0;
-
+  const events = maus.events;
   return {
-    width: maus.header.width,
-    height: maus.header.height,
-    grid: maus.header.grid,
-    events: totalEvents,
+    width: maus.header.resolution[0],
+    height: maus.header.resolution[1],
+    origin: maus.header.origin,
+    events: events.length,
     eventTypes: Object.fromEntries(typeCounts),
-    timeSpan,
-    source: maus.metadata?.source ?? null,
-    version: maus.metadata?.version ?? null,
+    timeSpan: events.length ? events[events.length - 1].time - events[0].time : 0,
+    duration: maus.header.duration,
+    author: maus.metadata.author,
+    version: maus.header.version,
   };
 }

@@ -1,0 +1,66 @@
+{
+  "task": "PAC-036",
+  "scope": "Code inspection, fake Python bridge tests, inert exact-production C++ excerpts, compile-only full C++. No DLL loading, HWND creation, COM, hooks or input execution.",
+  "fixes": [
+    {
+      "name": "Help window close leaked hidden dialog ownership",
+      "trigger": "Help has only an accept button, but native WM_CLOSE sends CANCEL and hides it.",
+      "before": "DialogService rejected CANCEL as unavailable and retained dialog ownership; test_window_close_cancels_help_without_a_visible_cancel_button failed.",
+      "after": "Window cancellation is independent of visible buttons; unavailable Save/Discard remain rejected.",
+      "red_tool_chunk": "ce13ab"
+    },
+    {
+      "name": "Completed continuation could later cancel or preview new values after close failure",
+      "trigger": "Accept callback succeeds; native close fails; user Cancel or changed input arrives.",
+      "before": "Cancel invoked on_cancel after success; changed input reopened preview of values the completed dialog could not commit. Two parameterized cases failed.",
+      "after": "Completed dialogs retry close before change/cancel dispatch, preserving once-only completion.",
+      "red_tool_chunk": "13e905"
+    },
+    {
+      "name": "Native input-token retention could leave an untracked reference",
+      "trigger": "Blob ref increment succeeded then token tracking allocation failed.",
+      "before": "Reference count exceeded tracked references plus original upload; rollback could not reclaim the extra reference.",
+      "after": "Blob lookup, tracking push, then ref increment; failed lookup and failed allocation both leave no ownership mutation.",
+      "red_tool_chunks": [
+        "62be14",
+        "fbe59d"
+      ]
+    },
+    {
+      "name": "Native reply token could escape rollback tracking",
+      "trigger": "make_blob succeeded then created-token tracking allocation failed.",
+      "before": "Reply catch could not reclaim the newly created token absent from its tracking list.",
+      "after": "Reserve one slot per field before creating blobs; injected queue capacity failure reclaims every created token.",
+      "red_tool_chunk": "d0c537"
+    }
+  ],
+  "refuted": [
+    "Production numeric formatting/parsing preserves finite double max/min/subnormal, signed zero, UINT64_MAX and INT64_MIN.",
+    "Native list editor codec preserves duplicate/empty entries, CR/LF/backslash/quotes and surrogate UTF16 units; Python chunk/list encoding keeps exact lengths.",
+    "Existing blob upload try/except releases partial uploads after chunk/append/seal failures; native begin cannot return failure after exposing a committed token.",
+    "A positive-default integer form cannot enter negative values with its unsigned field kind, but no current workflow advertises that range; retained as inactive capability observation."
+  ],
+  "validation": {
+    "pytest": ".venv/Scripts/python.exe -m pytest tests/test_native_dialogs.py tests/test_native_packets.py tests/test_native_source_review.py -m \"not native\" -o addopts=\"\" -q",
+    "passed": 48,
+    "deselected_native": 1,
+    "inert_cpp_scenarios": 20,
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "pyright": "0 errors, 0 warnings, 0 informations",
+    "git_diff_check": "passed",
+    "compile_command": ".venv/Scripts/python.exe scripts/build_native.py --output .artifacts/native/dialog-final-build",
+    "compile_manifest": ".artifacts\\native\\dialog-final-build\\build.json",
+    "matched_manifest_sources": 24,
+    "source_fingerprint": "21bba90ba1b040af91301015924e741897bab8ebe85ea69b2482b65255a86045",
+    "dll_sha256": "fb60cc454795fa5bffec50b6e90541b1648162916ddd50fdefaaed0a0fad8396",
+    "dll_loaded": false
+  },
+  "sources": {
+    "src/maus/ui/windows/dialogs.py": "a247e70f6c114eef0a3a59f356e28fc7d4c73882973a07e0f75ce12001b22a67",
+    "src/maus/native/windows/dialogs.cpp": "bdf2db789129f4ad588c29a3edabab975b7188414f58607f7f1244c1050c78c7",
+    "tests/test_native_dialogs.py": "cf6db3ad4bd33b7381fbf6eceae637b66d6258700a9b8cf046b16294adbdd82d",
+    "tests/test_native_source_review.py": "653175c07d555821cb0f9e2d87cf7ee3d847a4bdd8fadedbb4e1e6cb8bb97252",
+    "tests/native/source_review_probe.cpp": "c0812656063b7c48ff0b125822e17b41633801530649d6a02ad167295368523a"
+  }
+}

@@ -1,44 +1,59 @@
 # Editing Guide
 
-## Overview
+Stop recording or playback before editing. Paused playback retains its current
+input state, so stop it before changing the session.
 
-Edit, insert, move, and delete events on the timeline with precision.
+## BerryTimeline
 
-## Timeline Basics
+The three tracks represent left, right, and middle mouse buttons. Click a node
+to select it; Ctrl-click or Command-click toggles individual nodes. Shift-drag
+makes a selection rectangle. Drag selected nodes horizontally to request one
+undoable time change. Clicking alone never snaps or moves a node.
 
-- Zoom: mouse wheel or pinch
-- Pan: click-drag background
-- Select: click node; multi-select with Shift
+Choose a visible window of **1s, 5s, 10s, 30s, 1m, or 5m**, or use **+ / −** while
+the timeline has focus. The wheel pans through time; the scrollbar changes the
+visible range. Click the ruler or empty timeline to seek. Left/Right arrows
+select and seek to the previous/next event. **Snap** sets the time interval;
+choose **Snap off** to move without that alignment.
 
-## Node Editing
+Tab/Shift+Tab traverse nodes, leaving the timeline at either end. Ctrl+Left/Right
+(Command on macOS) nudges the selected group by 1 ms; Shift+Left/Right uses 100 ms.
+These fixed steps preserve relative timing and do not use the mouse-drag Snap value.
 
-- Move: drag node horizontally (time) or adjust vertical track if applicable
-- Insert: double-click timeline to add a node
-- Delete: select node → Delete key or context menu
-- Snap: enable snap-to-grid for precise timing
+## Event properties
 
-## Drag Paths
+Select one event, adjust its time in milliseconds, action, button, modifiers,
+or normalized X/Y coordinates, and select **Apply event**. X and Y range from
+0 to 1 within the chosen display. A `click` is mouse-down; pair it with a
+`release` when designing a complete click.
 
-- Drag segments appear as connected nodes.
-- Adjust intermediate points to refine path shape and timing.
+Enter on a selected timeline node focuses Properties. Escape cancels unapplied
+property changes and returns to the timeline, or cancels a drag before release.
 
-## Properties Panel
+**Edit → Insert event** adds an event at the current position. **Delete selected**
+or Delete removes selected events. Undo/Redo use the platform's standard keys:
+Ctrl+Z / Ctrl+Y on Windows and Command+Z / Shift+Command+Z on macOS.
 
-- Time (ms from start)
-- Type (click/drag/release)
-- Button and modifiers
-- Grid position (read-only or advanced mode)
+## BerryWindow
 
-## Undo/Redo
+Enable **Overlay**, then **Edit on overlay**. Drag a visible event node to change
+its normalized screen position. The change is submitted on release. **Grid** and
+**Opacity** affect feedback, not captured data. Input operations make the overlay
+click-through; stopping returns control to editing.
 
-- Cmd+Z / Shift+Cmd+Z
+**View → High contrast** uses black/white timeline and overlay marks. Filled and
+hollow circles, diamonds, and plus signs distinguish press, release, drag, and move
+without depending on color; square frames identify selected events.
 
-## Saving Changes
+**View → Node size** adjusts the diameter from 8 to 20 logical pixels (12 by
+default), and **View → Path width** adjusts connecting strokes from 1 to 4 pixels
+(1 by default). The settings affect the timeline and overlay; larger nodes have
+larger hit targets. These presentation choices last for the current application
+session and do not alter recorded coordinates or timing.
 
-- Save `.maus` after edits or use Save As to keep versions.
+## Save
 
-## Related
-
-- Playback validation: [Playback-Guide.md](./Playback-Guide.md)
-- File format reference: [File-Format.md](../reference/File-Format.md)
-- Shortcuts list: [Shortcuts.md](./Shortcuts.md)
+**Save** updates the current `.maus` file; **File → Save as** preserves a separate
+version. Open/new/close operations ask how to handle unsaved edits. See
+[advanced editing](Advanced-Editing.md) for scaling, spacing, and merging, and
+[playback](Playback-Guide.md) to verify the result.

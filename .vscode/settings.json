@@ -40,7 +40,7 @@
     "strings": true
   },
   "editor.parameterHints.enabled": true,
-  "editor.hover.enabled": true,
+  "editor.hover.enabled": "on",
   "editor.hover.delay": 300,
   "editor.lightbulb.enabled": "on",
   "editor.codeActionsOnSave": {
@@ -59,7 +59,7 @@
   "editor.unicodeHighlight.ambiguousCharacters": false,
 
   // ========== WORKBENCH SETTINGS ==========
-  "workbench.colorTheme": "Default Dark Modern",
+  "workbench.colorTheme": "Dark Modern",
   "workbench.iconTheme": "vs-seti",
   "workbench.startupEditor": "welcomePage",
   "workbench.editor.enablePreview": true,

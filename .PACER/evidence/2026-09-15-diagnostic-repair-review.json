@@ -1,0 +1,362 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-09-15T13:00:36.161550+00:00",
+  "active_task": "PAC-011",
+  "active_nodule": "NDL-001",
+  "scope": "Bounded diagnostic repair correction and integrated regression checkpoint for the Windows source continuation; source review remains active.",
+  "changes": [
+    {
+      "pac": "PAC-043",
+      "flow": "Explicit damaged-file repair -> bounded syntax and conservative first-field recovery passes -> compact accepted-event collector -> validated preview -> separately chosen destination",
+      "corrections": [
+        "Replace full read_text/json.loads/raw-segment lists/Event graph with a 64KiB cursor and one framed member/event segment. Standard syntax inspection and tolerant recovery use two passes over the same seekable text stream.",
+        "Preserve first root fields, first valid event IDs, conservative malformed segment boundaries, stable sorting, valid known-version header requirement, duration/checksum correction, ordered loss diagnostics and original source bytes.",
+        "Extract the journal recovery collector into recovery_events.RecoveryEvents; both consumers finalize once. Keep strict session_reader last-root-occurrence behavior separate.",
+        "Drain input so late UTF-8/read failures remain visible. Check malformed root property quotes before decoding to identify the first invalid character.",
+        "Release consumed raw segments and discarded decoded root values before framing their successors."
+      ],
+      "previous_attempts": [
+        "Initial integrity regression suite:7 failures and11 passes; six bounded-read cases and one packed allocation case reproduced the old unbounded path.",
+        "Root found two draft malformed-key diagnostics at184/186 instead of the first invalid character183; both reproduced then passed after the quote check.",
+        "Allocation harness initially called nonexistent Header.to_dict after measurement; corrected to dataclasses.asdict and rerun.",
+        "Independent collector harness initially omitted Action.modifiers; corrected setup and rerun."
+      ],
+      "allocation_comparison": {
+        "scope": "Python allocations inside diagnostic repair; same preexisting 40k-event input with one invalid coordinate; one baseline and one current run",
+        "input_bytes": 4453207,
+        "input_sha256": "32a0ce0b68903591f3f763467cee3ce119b0905bbae33c81324015721756a956",
+        "source_preserved": true,
+        "baseline": {
+          "recovered_events": 39999,
+          "issues": [
+            "Event 1: excluded invalid segment (Grid coordinates must be finite numbers in 0..1)"
+          ],
+          "header": {
+            "version": "1.0",
+            "created": "allocation-review",
+            "duration": 280000,
+            "resolution": [
+              1920,
+              1080
+            ],
+            "origin": [
+              0,
+              0
+            ],
+            "checksum": null
+          },
+          "events_checksum": "sha256:4ddbc5e215f4408ba790d359022da2661df71493694313207255794043eaf197",
+          "retained_bytes": 15565581,
+          "peak_bytes": 37596665,
+          "events_type": "tuple"
+        },
+        "current": {
+          "recovered_events": 39999,
+          "issues": [
+            "Event 1: excluded invalid segment (Grid coordinates must be finite numbers in 0..1)"
+          ],
+          "header": {
+            "version": "1.0",
+            "created": "allocation-review",
+            "duration": 280000,
+            "resolution": [
+              1920,
+              1080
+            ],
+            "origin": [
+              0,
+              0
+            ],
+            "checksum": null
+          },
+          "events_checksum": "sha256:4ddbc5e215f4408ba790d359022da2661df71493694313207255794043eaf197",
+          "retained_bytes": 702708,
+          "peak_bytes": 1319009,
+          "events_type": "PackedEvents"
+        },
+        "source_sha256": {
+          "src/maus/application/integrity.py": "ae858414882573f9880405a6357452e6a1b0d6bdb8f0d12ce200933a9b5e439d",
+          "src/maus/application/repair_reader.py": "fa26059584c0541bedd75ec031dc75163912cac940f9fee9ac4a4a7ed3cd6ae0",
+          "src/maus/application/recovery_events.py": "ff973f480039665953e3e15fa91c8481ee3eacdbfaf6cdb5dbe243e27017ba1f",
+          "src/maus/application/recording_journal.py": "1fb47819984f0bffbdfacd36d0730d85da3d3b60b3c1f69ffbe78a2377953db8"
+        }
+      },
+      "differential_audit": {
+        "scope": "Classify every reported difference after exact candidate/error-type comparison; parser wording and offsets may differ, all loss diagnostics and parser warning counts must agree.",
+        "cases": 4379,
+        "accepted": 2354,
+        "rejected": 2025,
+        "candidate_mismatches": 0,
+        "diagnostic_differences": 1502,
+        "parser_only_differences": 1502,
+        "loss_diagnostic_mismatches": 0,
+        "parser_warning_count_mismatches": 0,
+        "differential_sha256": "8b8f59cc026213745638148d886b09537988f694f9b9d7f3949b6b4821c02b25",
+        "source_sha256": {
+          "src/maus/application/integrity.py": "ae858414882573f9880405a6357452e6a1b0d6bdb8f0d12ce200933a9b5e439d",
+          "src/maus/application/repair_reader.py": "fa26059584c0541bedd75ec031dc75163912cac940f9fee9ac4a4a7ed3cd6ae0",
+          "src/maus/application/recovery_events.py": "ff973f480039665953e3e15fa91c8481ee3eacdbfaf6cdb5dbe243e27017ba1f",
+          "src/maus/application/recording_journal.py": "1fb47819984f0bffbdfacd36d0730d85da3d3b60b3c1f69ffbe78a2377953db8",
+          "tests/test_integrity_stream.py": "c350919263feb2853b4d109965730de0b9871db6c8e99332f0a004cf050dcc11"
+        },
+        "first_cause_regressions": {
+          "test": "tests/test_integrity_stream.py",
+          "malformed_keys": [
+            "0",
+            "1e2"
+          ],
+          "expected_character": 183,
+          "before_characters": [
+            184,
+            186
+          ],
+          "after_characters": [
+            183,
+            183
+          ]
+        }
+      },
+      "independent_review": {
+        "result": "No further supported defect",
+        "framing_comparisons": 112,
+        "framing_scope": "14 malformed/valid documents across8 chunk sizes; exact recovered fields/segments, ordered non-parser loss diagnostics and syntax-warning presence matched preserved source.",
+        "late_utf8_cases": 5,
+        "late_utf8_scope": "Invalid root, stopped parse, closed root, trailing junk and scalar-prefix stop propagate UnicodeDecodeError and preserve bytes.",
+        "injected_read_failure": "Propagates before candidate callbacks; caller-owned stream remains open.",
+        "collector_case": "9300 descending/tied events spanning more than2 sorting runs match stable sorting and exact ID membership.",
+        "source_sha256": {
+          "src/maus/application/integrity.py": "ae858414882573f9880405a6357452e6a1b0d6bdb8f0d12ce200933a9b5e439d",
+          "src/maus/application/recording_journal.py": "1fb47819984f0bffbdfacd36d0730d85da3d3b60b3c1f69ffbe78a2377953db8",
+          "src/maus/application/repair_reader.py": "fa26059584c0541bedd75ec031dc75163912cac940f9fee9ac4a4a7ed3cd6ae0",
+          "src/maus/application/recovery_events.py": "ff973f480039665953e3e15fa91c8481ee3eacdbfaf6cdb5dbe243e27017ba1f"
+        }
+      }
+    }
+  ],
+  "validation": {
+    "command": ".venv/Scripts/python.exe -m pytest tests/test_storage.py tests/test_session_contract.py tests/test_maus_data_map.py tests/test_exports.py tests/test_timeline.py tests/test_packed_events.py tests/test_patterns.py tests/test_playback.py tests/test_extensions.py tests/test_conflicts.py tests/test_controller_operations.py tests/test_native_workflows.py tests/test_native_presenter.py tests/test_native_packets.py tests/test_native_source_review.py tests/test_video_backend.py tests/test_recording_pause.py tests/test_recording_service.py tests/test_capture_view.py tests/test_native_dialogs.py tests/test_video_scene.py tests/test_cli.py tests/test_cli_smoke.py tests/test_native_app.py tests/test_build_contract.py tests/test_event_pipeline_accuracy.py tests/test_session_reader.py tests/test_journal_recovery.py tests/test_native_view.py tests/test_integrity_stream.py -o addopts= -m 'not macos_legacy and not native' -k 'not export_cli_creates_real_artifact_outside_checkout' --junitxml=.artifacts/source-loading/pac011-combined.xml -q",
+    "report": ".artifacts/source-loading/pac011-combined.xml",
+    "modules": [
+      "tests/test_storage.py",
+      "tests/test_session_contract.py",
+      "tests/test_maus_data_map.py",
+      "tests/test_exports.py",
+      "tests/test_timeline.py",
+      "tests/test_packed_events.py",
+      "tests/test_patterns.py",
+      "tests/test_playback.py",
+      "tests/test_extensions.py",
+      "tests/test_conflicts.py",
+      "tests/test_controller_operations.py",
+      "tests/test_native_workflows.py",
+      "tests/test_native_presenter.py",
+      "tests/test_native_packets.py",
+      "tests/test_native_source_review.py",
+      "tests/test_video_backend.py",
+      "tests/test_recording_pause.py",
+      "tests/test_recording_service.py",
+      "tests/test_capture_view.py",
+      "tests/test_native_dialogs.py",
+      "tests/test_video_scene.py",
+      "tests/test_cli.py",
+      "tests/test_cli_smoke.py",
+      "tests/test_native_app.py",
+      "tests/test_build_contract.py",
+      "tests/test_event_pipeline_accuracy.py",
+      "tests/test_session_reader.py",
+      "tests/test_journal_recovery.py",
+      "tests/test_native_view.py",
+      "tests/test_integrity_stream.py"
+    ],
+    "passed": 668,
+    "deselected": 11,
+    "junit": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "668",
+      "time": "81.535",
+      "timestamp": "2026-09-15T05:57:00.450854-07:00",
+      "hostname": "homeone"
+    },
+    "static_checks": {
+      "files": [
+        "src/maus/application/controller.py",
+        "src/maus/application/export.py",
+        "src/maus/application/integrity.py",
+        "src/maus/application/publication.py",
+        "src/maus/application/recording_journal.py",
+        "src/maus/application/storage.py",
+        "src/maus/application/video.py",
+        "src/maus/domain/session.py",
+        "src/maus/domain/timeline.py",
+        "src/maus/domain/patterns.py",
+        "src/maus/ui/windows/bridge.py",
+        "src/maus/ui/windows/presenter.py",
+        "src/maus/ui/windows/workflows.py",
+        "tests/test_storage.py",
+        "tests/test_session_contract.py",
+        "tests/test_maus_data_map.py",
+        "tests/test_exports.py",
+        "tests/test_timeline.py",
+        "tests/test_packed_events.py",
+        "tests/test_patterns.py",
+        "tests/test_playback.py",
+        "tests/test_extensions.py",
+        "tests/test_conflicts.py",
+        "tests/test_controller_operations.py",
+        "tests/test_native_workflows.py",
+        "tests/test_native_presenter.py",
+        "tests/test_native_packets.py",
+        "tests/test_native_source_review.py",
+        "tests/test_video_backend.py",
+        "src/maus/application/recording.py",
+        "src/maus/application/recording_control.py",
+        "src/maus/application/capture_view.py",
+        "src/maus/domain/capture.py",
+        "src/maus/application/playback.py",
+        "src/maus/ui/windows/dialogs.py",
+        "src/maus/ui/windows/blob.py",
+        "tests/test_recording_pause.py",
+        "tests/test_recording_service.py",
+        "tests/test_capture_view.py",
+        "tests/test_native_dialogs.py",
+        "src/maus/application/video_scene.py",
+        "tests/test_video_scene.py",
+        "src/maus/cli.py",
+        "src/maus/ui/windows/app.py",
+        "src/maus/ui/windows/loader.py",
+        "tests/test_cli.py",
+        "tests/test_cli_smoke.py",
+        "tests/test_native_app.py",
+        "tests/test_build_contract.py",
+        "tests/test_event_pipeline_accuracy.py",
+        "src/maus/python/core/event_pipeline.py",
+        "src/maus/application/session_reader.py",
+        "src/maus/domain/packed.py",
+        "src/maus/application/extensions.py",
+        "src/maus/ui/windows/view.py",
+        "src/maus/ui/event_index.py",
+        "tests/test_session_reader.py",
+        "tests/test_journal_recovery.py",
+        "tests/test_native_view.py",
+        "src/maus/application/repair_reader.py",
+        "src/maus/application/recovery_events.py",
+        "tests/test_integrity_stream.py"
+      ],
+      "ruff_check": {
+        "exit_code": 0,
+        "result": "All checks passed"
+      },
+      "ruff_format_check": {
+        "exit_code": 0,
+        "result": "62 files already formatted"
+      },
+      "pyright": {
+        "exit_code": 0,
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    "native_artifact_identity": {
+      "scope": "Read-only manifest/source/PE identity verification; no library load",
+      "source_count": 24,
+      "dll_sha256": "ec795b1c6c053c75b56d235b3b67db7565e6985dc4f187fdb51cf8b403d2e2e5",
+      "architecture": "win_amd64",
+      "abi_version": 65536,
+      "manifest": ".artifacts/native/accessibility-final-build/build.json"
+    }
+  },
+  "limits": [
+    "Allocation measurements cover Python allocations inside each named operation with preexisting inputs, not total process memory or a speedup claim.",
+    "The differential changes parser wording/offset presentation in1502 cases; all candidate/error outcomes, loss diagnostics and syntax-warning counts match.",
+    "Earlier evidence retains its measured source identities; this record supersedes journal file identity after the collector extraction without rewriting history.",
+    "The668 selected tests include26 inert C++ scenarios with external calls stubbed; combined tests establish only their selected code boundaries."
+  ],
+  "source_sha256": {
+    "src/maus/application/controller.py": "25773755ebd73056f31c22dbadf3548da670917b585a6264195ed6ba0a1ce703",
+    "src/maus/application/export.py": "29526fd8f0245a2bbc2c59f8cd6188bf4a80b1e1275ea380d6f940cb9d2704e1",
+    "src/maus/application/integrity.py": "ae858414882573f9880405a6357452e6a1b0d6bdb8f0d12ce200933a9b5e439d",
+    "src/maus/application/publication.py": "084abaf33425444f246f47fcdf645b8b692c03e455165c6f7348a82227363fd4",
+    "src/maus/application/recording_journal.py": "1fb47819984f0bffbdfacd36d0730d85da3d3b60b3c1f69ffbe78a2377953db8",
+    "src/maus/application/storage.py": "2425ed2d868e14c0d568b9fb7bc40e9e152331a60d6b9b2c99e16f2cd31be7a7",
+    "src/maus/application/video.py": "4e22fb4a12969e314c2d38a5c6c87e12a83497ecf1b319e132dc98b94cde6df0",
+    "src/maus/domain/session.py": "9e783f2db81d7407e4d4cf70103641a888189a23409774fcf6f129e83d488181",
+    "src/maus/domain/timeline.py": "9076cacd3a2ca5738eee98c96a0d1693d4828cbcfed9e558027d788d298b78c9",
+    "src/maus/domain/patterns.py": "860b0cf05db3b433c3ceff83505fd653a958f686e0a51ab045cf57b33e3d197d",
+    "src/maus/ui/windows/bridge.py": "e5ed596781fa2ac9473b13c44d55037fbd4468b86a0ff725a18c113c0fe559ef",
+    "src/maus/ui/windows/presenter.py": "2dff6c3cfa6037470505b482f04b7066dc9a8cd3e7ae353ce27309e13b01eb61",
+    "src/maus/ui/windows/workflows.py": "c33e08be8faf9250ae66a438bf06a64bf506e9a12368c09b1c874c9042b86c29",
+    "tests/test_storage.py": "df66b5359e943fe6f154abbd90734873db72f55af9a4944dac8f1953853ea16d",
+    "tests/test_session_contract.py": "cbf54603557c3584137720c06eaef474506429a8b36ebef532de83b2f723248f",
+    "tests/test_maus_data_map.py": "5db49d8ac0da2b88031a418019be0145eb24b51a54d53c4d8d1d62271d012ef7",
+    "tests/test_exports.py": "96a026d76f01206c4e0a2ae65e477b451ebdbf0c3b5d3548fba2f1fcc7e35704",
+    "tests/test_timeline.py": "1709cff02577d80c4bc0026dcf36009117ca1048b87c5cbc6b42d0a879f9ecd1",
+    "tests/test_packed_events.py": "267c4b89e944558701a1db2d960436e32e4c9047b3f8998399614c4cdbdccaff",
+    "tests/test_patterns.py": "11842a1df205320403835916096cdbf28864dcef6d924a5136dcaf71af08c077",
+    "tests/test_playback.py": "d06fe6cebc28ade5805868ca128e309979cde0d6a56d92a4c2fcafa98212bbe6",
+    "tests/test_extensions.py": "c4975962c1abc438b868e047d34731e254a906d1447c4c9d56188457105ebaf5",
+    "tests/test_conflicts.py": "08e30777d18649b931763e45219cd8e3440136769fda8fb692de1f184da0de4a",
+    "tests/test_controller_operations.py": "19311c2286539e8faff502609b2ab90e17f8b157eb4ff5afaebe6e24fc629be2",
+    "tests/test_native_workflows.py": "90969adfa40058de8e5f72272254b9f7d9bfd8965a11ca7542ccc4461c58f61c",
+    "tests/test_native_presenter.py": "337c016ed72e57c94398e396b1fe0ded2603946764bc91cdb36243dc3d68b907",
+    "tests/test_native_packets.py": "d80f42478ced0ed0ce29bcabb450c0ddac932d26a62a7ff609e1e5356e8194c5",
+    "tests/test_native_source_review.py": "23d7f52d05790526ab671aaebc7c5247eb161892bd41dcd5820d58177f60c2c2",
+    "tests/test_video_backend.py": "90ed55aa0d5395617a6f7297a9c24a0fcf1e8469e6fb47ccc99c06963ff99825",
+    "src/maus/application/recording.py": "334230a48bb52d6368ec9faa74e6eeabcc5e7c06a70cb05431d0891918cf6ad4",
+    "src/maus/application/recording_control.py": "8534b6ddbe2571795039e833ba7f62a2c5f44fd50757c34045088def84a5a919",
+    "src/maus/application/capture_view.py": "80608189a48953063826e2edbe7e8ef060b3b710cffcb82f622e4e9f596018d5",
+    "src/maus/domain/capture.py": "9ba76ca6d83e4d4e45df710ca59f5927758e71d755fa977132e2887c2ade6c8c",
+    "src/maus/application/playback.py": "02a8cf61f6a9f321195cf1ab380269562b1d19cf5027286f44793acb5c176abd",
+    "src/maus/ui/windows/dialogs.py": "a247e70f6c114eef0a3a59f356e28fc7d4c73882973a07e0f75ce12001b22a67",
+    "src/maus/ui/windows/blob.py": "28958cedcda4002c8c762c14b01ca60b0a2e30a50de3a1c9f8c3f12b51b54cab",
+    "src/maus/native/windows/dialogs.cpp": "bdf2db789129f4ad588c29a3edabab975b7188414f58607f7f1244c1050c78c7",
+    "tests/test_recording_pause.py": "72ef84e80f7e3744fd8e77712ef288ec7a053c43c103fdb6ff2b41d6d1a28747",
+    "tests/test_recording_service.py": "7fec4985ee30e0d1509482e24790d9e01f28484f3a026e1a5f499ae425dc49d0",
+    "tests/test_capture_view.py": "32612380849dd5e692cbcf91725e938d184b28b3c3085419fd6224b5d0272025",
+    "tests/test_native_dialogs.py": "cf6db3ad4bd33b7381fbf6eceae637b66d6258700a9b8cf046b16294adbdd82d",
+    "tests/native/source_review_probe.cpp": "694fbedf3b730ccb547d16e62dbdf8e2b70e4f1f1d6bf5550b27ce8f2ceb6b76",
+    "src/maus/application/video_scene.py": "bab020a345624d95cbdb889700c5d45cb096cef0eedb67dcdbe7552139bf6ae1",
+    "tests/test_video_scene.py": "f1b7095779503e9b3784c580368cbe44ffebd96e6aa253b26af1e7bdb1af18f5",
+    "src/maus/cli.py": "a2dc4db2ae1ade0bbc7730d54e4a13d3d214787170e3168b3ba209c3b9d265b3",
+    "src/maus/ui/windows/app.py": "f85683d5ce417d511c97d8ac29000272fc9eac5e99e0467c72f520429dfe3edd",
+    "src/maus/ui/windows/loader.py": "eb40a2c2964402c54dcf5bd3e46dd6034b698ef4cc69e87162613ef3e6224e69",
+    "tests/test_cli.py": "9714853aaac185b25648da20eab6353382dfbfdb97c02faa3753c546dccd5338",
+    "tests/test_cli_smoke.py": "158e973dff4fd2a2dc08c45274d4010f5af3cead0c06a8436e38864270c8204e",
+    "tests/test_native_app.py": "9da8f7d34b3b294cc8b5d1c4e0352756f9278c1f15cec3b76731fd248abe74b4",
+    "tests/test_build_contract.py": "e0a375a35cd699a87180214108ef0e6d3d38cb4dd2a16652892669167249f41c",
+    "tests/test_event_pipeline_accuracy.py": "4352114b36e3caa249d10815a73b6c22a20547d44d8d81f74fcfaf5275a05cec",
+    "src/maus/python/core/event_pipeline.py": "d59001f96f92e10c8887f862fc6b02e5dfcc0316982f0973f2c2f425d581cc8d",
+    "src/maus/application/session_reader.py": "598e502c4f40d1eaebee03711cdfb3e90dc987e91e576fbe64483d475eeebce9",
+    "src/maus/domain/packed.py": "d2226450ee9e82a311b4d2e467bb2337e32ae8bc24183ff92f385a253d224a24",
+    "src/maus/application/extensions.py": "ec74ed5ba86cdbb1d68b10643e9338801d067f7f6110f03f7da0404c8b7ff9f7",
+    "src/maus/native/windows/accessibility.cpp": "eafd4f765250121687ac8f108712e6def266e6695c6ae583092d8af5084f08f3",
+    "src/maus/native/windows/accessibility.h": "1dbd6d4e72cf1f18165d5f06ca42a9c24a9ffe69e4b6eaf6fecf4e82b5b8d3a3",
+    "src/maus/ui/windows/view.py": "1c5531940faa916a5e5a8a8226da14c72a81a94c5e64e451d354598400225eb1",
+    "src/maus/ui/event_index.py": "740fb0aeba88dffeaf72ef0900cd3bf110f82315419a0d5ca3b203de96b1d34d",
+    "tests/test_session_reader.py": "dbc10a0b3a58b322693106f87c616ce1271f25ada5052194751223d5938ec58d",
+    "tests/test_journal_recovery.py": "f0ff3ba5671c1cceae475490ca93cf223add631035eafd5afd767a836ba69742",
+    "tests/test_native_view.py": "ccd8b72fec4f2df02850f8c74b618daaf01eebe922cabd099a0f34b64d9fa541",
+    "Docs/user/support/Performance.md": "74b92ebffceffe962e0152a76b4fcaec538fa5858b069b88bafff3894ccdb642",
+    "src/maus/application/repair_reader.py": "fa26059584c0541bedd75ec031dc75163912cac940f9fee9ac4a4a7ed3cd6ae0",
+    "src/maus/application/recovery_events.py": "ff973f480039665953e3e15fa91c8481ee3eacdbfaf6cdb5dbe243e27017ba1f",
+    "tests/test_integrity_stream.py": "c350919263feb2853b4d109965730de0b9871db6c8e99332f0a004cf050dcc11"
+  },
+  "evidence_sha256": {
+    ".artifacts/source-loading/pac043-integrity-before.py": "058411e4a64a6f117458a9da79e820fb99ddacdf2c523fddd7abe12ef4d71046",
+    ".artifacts/source-loading/repair-baseline.json": "16dcf8d3451e99f51476a5684fd871560355b0a0faa933e94b328479f93e7900",
+    ".artifacts/source-loading/repair_allocations.py": "ac7bef1ecb4475693799f7975b1d5066eff39f21be11faf2378fe5acd0a085d9",
+    ".artifacts/source-loading/repair_allocations.json": "805f089e3db8ac636f9672f70d3817e878bce7a79f3f26eadf191fe389ebb45c",
+    ".artifacts/source-loading/repair_differential.py": "5333dfb46bb912f37cc32d2ef126703de0ceef19328fea5bed41eb68d195f946",
+    ".artifacts/source-loading/repair_differential.json": "8b8f59cc026213745638148d886b09537988f694f9b9d7f3949b6b4821c02b25",
+    ".artifacts/source-loading/repair_diagnostic_audit.py": "51daf9c13fb9e9bfe7d6a39d8e3b13f88cf0a962d9c15e9b2e6dc0f73d31e37a",
+    ".artifacts/source-loading/repair_diagnostic_audit.json": "a8c94abea8744f0109f09e04f01e4f87f4a0af32c07ee7870a557aa7ff8a5ee1",
+    ".artifacts/source-loading/pac043-verification.md": "126d335cab4ae18b8a84a62cd7ef3aa3782a81b3432ad99ab629af26d332111d",
+    ".artifacts/source-loading/repair-green.xml": "a1c88e494f3d3cb9078f771d506018b7222359a832da86c4a3ff9315e3914d68",
+    ".artifacts/source-loading/pac011-combined.xml": "45c49e0c911e64200c4825ab3c2aea06060304dc31e40559f7dacd3906ec91ca",
+    ".artifacts/source-loading/pac011-native-identity.json": "83cd0152652be4a49582f4e802de8956c0052f643a812e03b6702e0d1453ca59",
+    ".PACER/evidence/2026-09-15-compact-storage-accessibility-review.json": "2157d80053f109fd10028c3ae1fb27e5f2c2aedd7574cd3f19345737c337f472",
+    ".PACER/evidence/2026-09-15-compact-transform-pattern-review.json": "a56a9688ea49b1248185cdd3e3856577da078905f36c6bb68ca405f8f318f5a5"
+  }
+}

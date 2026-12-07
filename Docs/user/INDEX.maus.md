@@ -8,7 +8,7 @@ User Documentation Index
 - Editing Guide: [Editing-Guide.md](./Editing-Guide.md)
 - Advanced Editing: [Advanced-Editing.md](./Advanced-Editing.md)
 - Playback Guide: [Playback-Guide.md](./Playback-Guide.md)
-- Shortcuts: [Shortcuts.md](./Shortcuts.md)
+- Shortcuts: [Shortcuts.md](../project_design/keybinds/Keybinds.md)
 - Troubleshooting: [Troubleshooting.md](./Troubleshooting.md)
 - FAQ: [FAQ.md](./FAQ.md)
 
@@ -76,7 +76,7 @@ End-user guides and documentation for StrawberryMaus.
   - Error messages
   - Tags: [#Troubleshooting] [#Errors] [#Solutions]
 
-- [Shortcuts.md](./Shortcuts.md)
+- [Shortcuts.md](../project_design/keybinds/Keybinds.md)
   - Keyboard shortcuts
   - Quick actions
   - Productivity tips
@@ -120,10 +120,10 @@ graph LR
 
 ### idex_links
 
-- Parent: [../INDEX.md](../INDEX.md)
-- Module Guides: [../modules/INDEX.md](../modules/INDEX.md)
-- Support: [../support/INDEX.md](../support/INDEX.md)
-- Reference: [../reference/INDEX.md](../reference/INDEX.md)
+- Parent: [../INDEX.md](../INDEX.maus.md)
+- Module Guides: [../modules/INDEX.md](../project_design/modules/INDEX.maus.md)
+- Support: [../support/INDEX.md](support/INDEX.maus.md)
+- Reference: [../reference/INDEX.md](../project_design/reference/INDEX.maus.md)
 
 ### maus_tags
 

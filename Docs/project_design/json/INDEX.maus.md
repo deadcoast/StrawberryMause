@@ -45,6 +45,6 @@ import implementationSchema from './implementation_guide.json';
 
 ### Related-Links
 
-- Parent: [../INDEX.md](../INDEX.md)
+- Parent: [../INDEX.md](../../INDEX.maus.md)
 - Export Schemas: [../reference/Export-Schemas.md](../reference/Export-Schemas.md)
 - File Format: [../reference/File-Format.md](../reference/File-Format.md)

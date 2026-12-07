@@ -1,0 +1,48 @@
+{
+  "workload": "synthetic pipeline plus fsynced recording journal; no native capture",
+  "qt_desktop": true,
+  "qt_platform": "offscreen",
+  "trusted_journal": true,
+  "events": 432000,
+  "simulated_rate_hz": 120,
+  "simulated_duration_seconds": 3600.0,
+  "wall_seconds": 57.91408700001193,
+  "process_cpu_seconds": 48.859375,
+  "memory_before_qt": {
+    "working_set_bytes": 23580672,
+    "peak_working_set_bytes": 23580672,
+    "private_bytes": 14413824
+  },
+  "memory_before": {
+    "working_set_bytes": 58982400,
+    "peak_working_set_bytes": 58982400,
+    "private_bytes": 32399360
+  },
+  "memory_before_snapshot": {
+    "working_set_bytes": 108441600,
+    "peak_working_set_bytes": 111484928,
+    "private_bytes": 83820544
+  },
+  "memory_after": {
+    "working_set_bytes": 112824320,
+    "peak_working_set_bytes": 112824320,
+    "private_bytes": 88088576
+  },
+  "journal_bytes": 83578105,
+  "python": "3.13.12",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "source_sha256": {
+    "src/maus/domain/capture.py": "5b8f47254a87c0ffd7f9e8547a4b42580c2e1c259420c92f35edfcd38462b6e4",
+    "src/maus/domain/session.py": "63e2f855c7265020ec7929a3bd1b3ef08feed9f150a97e5336eb242c2c312f8b",
+    "src/maus/domain/packed.py": "fbbb96a71513c861364944744ce576d7c5019d785b0657e959adf3c22428fb9d",
+    "src/maus/application/recording_journal.py": "1d3d3b382049652125b33c1f6534200edf4aa6d3df7aa0847ac8f493497f8b99",
+    "scripts/benchmark_capture.py": "f81ab54502b633e53061cbeee0fa9d5c6461b9070f4572393eeffed0a5a60de1",
+    "src/maus/application/controller.py": "1b16c36dddf9a00159417dfb896c645818edc94391e32c94bcec053099014e90",
+    "src/maus/ui/app.py": "56ae265b5f970e26f821a417611949add7d17975c8caad29b4e73f5a189475fb",
+    "src/maus/ui/window.py": "3024a7e84466129f0f9efa190578d4fc6642c9d36b2ff259df5e6bec6f3ebf48",
+    "src/maus/ui/timeline.py": "f4bc361164d4bc745f51bb2b2e856eaeb6b73a43af41a46141544ad84b5664ad",
+    "src/maus/ui/overlay.py": "7b63582959c0278e974e1d85401a800833843928ea4a4c5ed9bd5060b1acc98f",
+    "src/maus/ui/event_index.py": "740fb0aeba88dffeaf72ef0900cd3bf110f82315419a0d5ca3b203de96b1d34d"
+  },
+  "acceptance_limitations": "Does not prove native CPU, native120Hz capture, input-to-display latency. Qt mode is offscreen mechanical view integration, not native desktop interaction."
+}

@@ -1,0 +1,91 @@
+{
+  "verified_at": "2026-09-14T14:34:54.773703+00:00",
+  "qt_version": "6.11.2",
+  "renderer": "Win32 GDI WM_PAINT layered color-key +global alpha192",
+  "abi_sizes": {
+    "pointer": 8,
+    "WNDCLASSEXW": 80,
+    "PAINTSTRUCT": 72
+  },
+  "geometry": [
+    0,
+    0,
+    2560,
+    1440
+  ],
+  "memory": {
+    "before_app": {
+      "working_set_bytes": 41697280,
+      "peak_working_set_bytes": 41697280,
+      "private_bytes": 25665536
+    },
+    "before_overlay": {
+      "working_set_bytes": 54472704,
+      "peak_working_set_bytes": 54472704,
+      "private_bytes": 27406336
+    },
+    "after_30_paints_before_diagnostics": {
+      "working_set_bytes": 69296128,
+      "peak_working_set_bytes": 69296128,
+      "private_bytes": 27475968
+    },
+    "after_diagnostics": {
+      "working_set_bytes": 69328896,
+      "peak_working_set_bytes": 69328896,
+      "private_bytes": 27475968
+    }
+  },
+  "paint_count": 30,
+  "elapsed_seconds": 0.37680680002085865,
+  "process_cpu_seconds": 0.0625,
+  "hit_tests": {
+    "blank": {
+      "point": [
+        153,
+        153
+      ],
+      "hit_underlay": true,
+      "owned_pid": true
+    },
+    "grid": {
+      "point": [
+        160,
+        153
+      ],
+      "hit_underlay": true,
+      "owned_pid": true
+    },
+    "node": {
+      "point": [
+        360,
+        220
+      ],
+      "hit_underlay": true,
+      "owned_pid": true
+    }
+  },
+  "own_window_dc_colorrefs": {
+    "blank": 197121,
+    "grid": 10525334,
+    "node": 5299240
+  },
+  "gates": {
+    "hit_pass": true,
+    "geometry_exact": true
+  },
+  "source_sha256": {
+    "scripts/gdi_overlay_poc.py": "662be682d188e747af935aafadeb6d86d026c3859e30cea5dc66f1aab95a783a",
+    "pyproject.toml": "3514364645baefebd968a3df39842e3a94119f289e0ff1abcc19ba954a477e5c",
+    "uv.lock": "ce92bee1f1000c36b9edb0f3160599f94376b4ba48f7df5e233a90a1823eb50f"
+  },
+  "source_stable": true,
+  "limitations": [
+    "POC only; uniform alpha and color key do not preserve per-pixel AA, independent fading ripples, or production rendering semantics",
+    "No composited screen reads or visual transparency acceptance",
+    "Process working set/peak are unadjusted; DWM/GPU allocation not measured",
+    "No input injection, desktop enumeration or production changes",
+    "30 forced paints are not rate/latency/CPU acceptance"
+  ],
+  "window_destroyed": true,
+  "cleanup_errors": []
+}

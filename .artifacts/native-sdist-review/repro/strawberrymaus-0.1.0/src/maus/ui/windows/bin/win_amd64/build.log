@@ -1,0 +1,8 @@
+host.cpp
+controls.cpp
+timeline.cpp
+dialogs.cpp
+frame.cpp
+overlay.cpp
+Generating Code...
+   Creating library C:\Users\ryanf\github\_new\StrawberryMause\.artifacts\native-sdist-review\repro\strawberrymaus-0.1.0\src\maus\ui\windows\bin\win_amd64\maus-compile-fl2nhrvu\maus_host.lib and object C:\Users\ryanf\github\_new\StrawberryMause\.artifacts\native-sdist-review\repro\strawberrymaus-0.1.0\src\maus\ui\windows\bin\win_amd64\maus-compile-fl2nhrvu\maus_host.exp

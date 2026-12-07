@@ -1,0 +1,21 @@
+{
+  "verified_at": "2026-09-14T11:36:19.120923+00:00",
+  "platform": "win32",
+  "proof": "real Windows SendInput -> passive hook -> normalization -> atomic save -> edit/undo/redo -> reopen -> scheduler -> owned Qt target",
+  "monitors": 2,
+  "capture_events": 5,
+  "capture_action_types": [
+    "click",
+    "drag",
+    "move",
+    "release"
+  ],
+  "target_press_count": 2,
+  "target_release_count": 2,
+  "owned_input_released": true,
+  "limitations": [
+    "Programmatic native loopback, not physical-device timing proof",
+    "macOS execution not exercised",
+    "Performance budgets not measured by this check"
+  ]
+}

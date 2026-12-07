@@ -1,0 +1,18 @@
+{
+  "source_sha256": {
+    "src\\maus\\native\\windows\\accessibility.cpp": "de0035249bcdbbb78e97e5b3e6c0192e49364550a8a77609054ae8a3cff52a87",
+    "tests\\native\\accessibility_probe.cpp": "363d73476c5dbf2d25b1df53c3ae338315ffda191205224c958d58fa63b96c53",
+    "scripts\\native\\build_accessibility_probe.py": "e7bd1960084603d17a0d19c7433e529fe266860991fd8039670b2b4d988e0df3",
+    "src\\maus\\native\\windows\\accessibility.h": "8ea785a98c7e2dfee56a92505c85f0b798e4b940fa48cde4b072a39a4b8f7c22",
+    "src\\maus\\native\\windows\\host_api.h": "a0ec890e510d78ad3e2261c709a6d674c7621a1d541b2b57c11c3c284993c523",
+    "src\\maus\\native\\windows\\abi.h": "060970f9512dcf39219d17f20d47ceed12ac1ce71cf08e0b7816191b3241282a",
+    "build_support\\windows.json": "f68c8e30323c1951f47b6f1cf22330f133e8775faa7ad29b31bbc2f87b22342f"
+  },
+  "source_stable": true,
+  "compile_exit_code": 0,
+  "exit_code": 0,
+  "visible_windows": false,
+  "input_injected": false,
+  "actual_host_dll": false,
+  "output": "130 UIA COM/owner-queue assertions passed; hidden owned HWNDs only; no injected input\n"
+}

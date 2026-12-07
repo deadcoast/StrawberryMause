@@ -23,4 +23,4 @@ Extend StrawberryMaus with pre/post-capture hooks, playback transforms, and cust
 
 ## Related
 
-- Architecture plugin spec: [../sys-architecture.md](../sys-architecture.md#extension_capabilities)
+- Architecture plugin spec: [../sys-architecture.md](../../sys-architecture.md#extension_capabilities)
