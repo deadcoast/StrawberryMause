@@ -35,7 +35,7 @@
 
 ### Core System
 
-[SystemArchitecture](Docs/sys-architecture.md) | tag: [#SystemArchitecture]  
+[SystemArchitecture](Docs/sys-architecture.md) | tag: [#SystemArchitecture]
 [ImplementationGuide](Docs/project_design/json/implementation_guide.md) | tag: [#ImplementationGuide]
 [ImplementationGuide.json](Docs/project_design/json/implementation_guide.json) | tag: [#ImplementationGuide.json]
 [AIInstructionSet](Docs/AI-Collaberation-Guide.md) | tag: [#AIInstructionSet]
@@ -43,7 +43,7 @@
 ### Data & Flow
 
 [DataFlowSpec](Docs/sys-architecture.md#data_flow_spec) |  tag: [#DataFlowSpec]
-[MathGridSystem](Docs/sys-architecture.md#mathematical_grid) | tag: [#MathGridSystem]  
+[MathGridSystem](Docs/sys-architecture.md#mathematical_grid) | tag: [#MathGridSystem]
 [TimelineInterface](Docs/sys-architecture.md#timeline_interface) | tag: [#TimelineInterface]
 [Timeline Interface Implementation](Docs/project_design/json/implementation_guide.md#timeline-interface-implementation) | tag: [#TimelineInterface]
 
@@ -54,19 +54,19 @@
 
 ### Backend Modules
 
-[MathMausModule](Docs/project_design/architecture/MathMaus.md) | tag: [#MathMaus]  
+[MathMausModule](Docs/project_design/architecture/MathMaus.md) | tag: [#MathMaus]
 [MausDataMap](Docs/project_design/architecture/MausDataMap.md) | tag: [#MausDataMap]
 
 ### System Specs
 
-[PerformanceSpecs](Docs/sys-architecture.md#performance_specs) | tag: [#PerformanceSpecs]  
-[PlatformIntegration](Docs/sys-architecture.md#platform_integration) | tag: [#PlatformIntegration]  
+[PerformanceSpecs](Docs/sys-architecture.md#performance_specs) | tag: [#PerformanceSpecs]
+[PlatformIntegration](Docs/sys-architecture.md#platform_integration) | tag: [#PlatformIntegration]
 [VisualDesign](Docs/sys-architecture.md#visual_design_spec) | tag: [#VisualDesign]
 
 ### Development
 
-[Extensions](Docs/sys-architecture.md#extension_capabilities) | tag: [#Extensions]  
-[VersionControl](Docs/sys-architecture.md#version_control) | tag: [#VersionControl]  
+[Extensions](Docs/sys-architecture.md#extension_capabilities) | tag: [#Extensions]
+[VersionControl](Docs/sys-architecture.md#version_control) | tag: [#VersionControl]
 [Roadmap](Docs/sys-architecture.md#dev_roadmap) | tag: [#Roadmap]
 
 ---
@@ -231,7 +231,7 @@
 ### By Feature
 
 | Feature | Module | Primary Doc | Architecture Ref |
-|---------|--------|-------------|------------------|
+| --------- | -------- | ------------- | ------------------ |
 | Recording | `[berry_window]` | [Recording-Guide.md](./Docs/user/Recording-Guide.md) | [BerryWindow.md](Docs/project_design/architecture/BerryWindow.md) |
 | Timeline | `[berry_timeline]` | [BerryTimeline-Guide.md](Docs/project_design/modules/BerryTimeline-Guide.md) | [BerryTimeline.md](Docs/project_design/architecture/BerryTimeline.md) |
 | Data Processing | `[math_maus]` | [MathMaus.md](Docs/project_design/architecture/MathMaus.md) | [sys-architecture.md#backend_spec](Docs/sys-architecture.md#backend_spec) |
@@ -240,7 +240,7 @@
 ### By Tag Category
 
 | Category | Tags | Usage |
-|----------|------|-------|
+| ---------- | ------ | ------- |
 | Core System | `#SystemArchitecture`, `#CoreArchitecture`, `#Implementation` | System-level documentation |
 | Frontend | `#BerryWindow`, `#BerryTimeline`, `#StrawberryMaus` | UI components |
 | Backend | `#MathMaus`, `#MausDataMap` | Data processing |

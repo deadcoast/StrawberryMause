@@ -35,39 +35,39 @@ graph TD
 - Uses Accessibility permissions and `CGEventTap` when available; otherwise falls back to a stub capture.
 - Emits `RawMouseEvent` instances for downstream processing.
 
-2) Transform → Mathematical Grid
+1) Transform → Mathematical Grid
 
 - Code: `src/maus/python/core/event_pipeline.py`, `src/maus/python/core/mathematic_grid.py`
 - Functions: `pixel_to_normalized`, `normalized_to_grid`, `map_timestamp_to_timeline`
 - Maps pixels to normalized coordinates, then to a configurable grid and timeline.
 
-3) Structure → `.maus` Data Model
+1) Structure → `.maus` Data Model
 
 - Code: `src/maus/python/core/maus_data_map.py`
 - Dataclasses: `Header`, `Event`, `Grid`, `Action`, `Metadata`, `MausDataMap`
 - Methods: `MausDataMap.to_json()` / `MausDataMap.from_json()`
 - Output: portable `.maus` JSON artifact, the cross-language contract.
 
-4) Operate → CLIs (Python)
+1) Operate → CLIs (Python)
 
 - `scripts/capture_pipeline.py`: capture (real/stub/auto) → `.maus` file
 - `scripts/maus_validate.py`: schema + round-trip validation
 - `scripts/maus_playback.py`: time-ordered log playback of events
 
-5) Understand → Reasoning & Analysis (Python)
+1) Understand → Reasoning & Analysis (Python)
 
 - Reasoner: `src/maus/python/core/neural_symbolic_reasoner.py`
   - Integrates `BayesianRuleExtractor` (`src/maus/python/analysis/bayesian_extractor.py`)
   - Integrates `SemanticConfigAnalyzer` (`src/maus/python/core/semantic_config.py`)
   - Lazy-trains from `Docs/` and caches `build/models/bayes_tags.json`.
 
-6) Compare Structure → AST Differential (Python)
+1) Compare Structure → AST Differential (Python)
 
 - Code: `src/maus/python/analysis/ast_diff.py`
 - CLI: `scripts/ast_diff_cli.py old.json new.json`
 - Computes structural deltas and prioritizes insertions.
 
-7) Quality Gate → CI
+1) Quality Gate → CI
 
 - Workflow: `.github/workflows/ci.yml`
 - Lint: Ruff; Tests: Pytest; OS: macOS + Ubuntu
